@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { ArrowUpRight, ArrowRight, Github, Linkedin, Code2, MonitorCog, Database, Shield, Network, Layers3, Terminal, Globe2 } from 'lucide-react';
 
 const projects = [
@@ -19,7 +20,18 @@ function ProjectVisual({type}){return <div className={'project-art '+type}>
  {type==='vision'&&<><div className="scan-grid"/><div className="face-frame"><i/><i/><i/><i/><div className="face-oval"/></div><div className="scan-line"/><span className="vision-label">DETECTION / ACTIVE</span><span className="art-index">CV / 002</span></>}
  {type==='browser'&&<><div className="browser-window"><div className="window-bar"><i/><i/><i/><span>utharam://home</span></div><div className="browser-mark">U<span>.</span></div><div className="browser-lines"><i/><i/><i/></div><div className="browser-search">Search or enter address <ArrowUpRight size={12}/></div></div><span className="art-index">UB / 003</span></>}
  </div>}
-export default function App(){return <main className="resume-site" id="top">
+export default function App(){
+ useEffect(()=>{
+  const targets = document.querySelectorAll('.intro-band, .aero-section-head, .aero-project, .approach-top, .approach-steps article, .experience-card, .skill-card, .education-detail, .aero-contact > h2');
+  targets.forEach((el,index)=>{ el.classList.add('motion-ready'); el.style.setProperty('--motion-delay', (index % 4) * 90 + 'ms'); });
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { targets.forEach(el=>el.classList.add('is-visible')); return; }
+  const observer = new IntersectionObserver(entries=>{
+   entries.forEach(entry=>{ if(entry.isIntersecting){ entry.target.classList.add('is-visible'); observer.unobserve(entry.target); } });
+  },{threshold:0.14,rootMargin:'0px 0px -35px 0px'});
+  targets.forEach(el=>observer.observe(el));
+  return ()=>observer.disconnect();
+ },[]);
+ return <main className="resume-site" id="top">
  <header className="nav"><a className="brand" href="#top">PB<span>®</span></a><div className="nav-role">ENGINEERING / SYSTEMS / IDEAS</div><nav><a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a></nav><a className="nav-cta" href="#contact">Let’s talk <ArrowUpRight size={14}/></a></header>
  <section className="aero-hero"><div className="hero-kicker"><span className="live-dot"/> INDEPENDENTLY CURIOUS · PROFESSIONALLY TECHNICAL</div><h1>Hey, I’m Parthiv.<br/>I make <em>technology</em><br/>work for people<span className="hero-period">.</span></h1><div className="hero-bottom"><p>Network operations by day, building things by curiosity. I’m interested in the space where reliable systems meet thoughtful software.</p><a href="#work" className="round-link">Explore my work <span><ArrowDownIcon/></span></a></div><div className="hero-note"><span>BASED IN HYDERABAD, INDIA</span><span>SCROLL TO EXPLORE ↓</span><span>AVAILABLE FOR GOOD CONVERSATIONS</span></div></section>
  <section className="intro-band"><div className="intro-label">A LITTLE BIT<br/>ABOUT MY WORK</div><div className="intro-copy">I work across <strong>enterprise network operations</strong> and <strong>software development</strong> — bringing a practical mindset to complex systems, and a curious one to the things I build.</div></section>
