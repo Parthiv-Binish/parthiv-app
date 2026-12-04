@@ -20,13 +20,16 @@ This prototype uses third-party assets as visual inputs. Re-check each asset's l
 
 These are approved sourcing candidates for later scene work; no model from these libraries is bundled in this loading-screen prototype.
 
-- Poly Haven — HDRIs, textures and 3D models under CC0.
-  - https://polyhaven.com/license
+- **Poly Haven — Street Lamp 01**, a CC0 street-light model for a later environment scene.
+  - https://polyhaven.com/a/street_lamp_01
+- **Poly Haven — Urban Street 01**, a CC0 urban-street HDRI candidate for lighting and environment studies.
+  - https://polyhaven.com/a/urban_street_01
+- Poly Haven license: https://polyhaven.com/license
 - ambientCG — materials, models and HDRIs under CC0.
   - https://docs.ambientcg.com/license/
 - Sketchfab — only individual assets with a verified commercial-use license will be considered; creator attribution will be retained where required.
   - https://sketchfab.com/licenses
 
-## Visual treatment
+## Original artwork and visual treatment
 
-The grain, gradients, framing, typography composition, parallax and interface graphics in the prototype are authored in CSS/React for this project.
+The illustrated figure is an original inline SVG created for this prototype. The grain, gradients, framing, typography composition, parallax and interface graphics are authored in CSS/React for this project.
