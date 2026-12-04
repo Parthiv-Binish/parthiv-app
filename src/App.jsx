@@ -52,13 +52,13 @@ function ScrollMonogram(){
    shape.holes.push(hole);
    const geometry=new THREE.ExtrudeGeometry(shape,{depth:.62,bevelEnabled:true,bevelSegments:5,steps:1,bevelSize:.09,bevelThickness:.09,curveSegments:24});
    geometry.center();
-   const material=new THREE.MeshStandardMaterial({color:0x9db9b0,metalness:.72,roughness:.2});
+   const material=new THREE.MeshStandardMaterial({color:0xd9d8d1,metalness:.38,roughness:.34});
    const letter=new THREE.Mesh(geometry,material);
    scene.add(letter);
-   const accentMat=new THREE.MeshStandardMaterial({color:0xc58a5b,metalness:.82,roughness:.22});
+   const accentMat=new THREE.MeshStandardMaterial({color:0x9e4335,metalness:.48,roughness:.3});
    const knot=new THREE.Mesh(new THREE.TorusKnotGeometry(.48,.105,120,16,2,3),accentMat);
    knot.position.set(2.35,1.15,-.5); knot.scale.setScalar(.72); scene.add(knot);
-   const ringMat=new THREE.MeshStandardMaterial({color:0x6f9f99,metalness:.8,roughness:.24});
+   const ringMat=new THREE.MeshStandardMaterial({color:0xaaa9a1,metalness:.58,roughness:.34});
    const ring=new THREE.Mesh(new THREE.TorusGeometry(2.55,.018,12,160),ringMat);
    ring.rotation.set(.9,.25,.3); ring.position.z=-1.1; scene.add(ring);
    const orbGeo=new THREE.IcosahedronGeometry(.16,1);
@@ -72,13 +72,13 @@ function ScrollMonogram(){
    // Procedural Japanese garden assets: sculpted branches, blossom clusters,
    // bamboo, moss stones, distant mountains and a gentle petal drift.
    const garden=new THREE.Group(); scene.add(garden);
-   const barkMat=new THREE.MeshStandardMaterial({color:0x5c5145,roughness:.92});
+   const barkMat=new THREE.MeshStandardMaterial({color:0x393936,roughness:.96});
    const blossomMats=[
-    new THREE.MeshStandardMaterial({color:0xe8e1d4,roughness:.7}),
-    new THREE.MeshStandardMaterial({color:0xc99591,roughness:.68}),
-    new THREE.MeshStandardMaterial({color:0xf1e9df,roughness:.62})
+    new THREE.MeshStandardMaterial({color:0xe5e2d9,roughness:.78}),
+    new THREE.MeshStandardMaterial({color:0xb8b4ac,roughness:.78}),
+    new THREE.MeshStandardMaterial({color:0xf1eee6,roughness:.76})
    ];
-   const centerMat=new THREE.MeshStandardMaterial({color:0xc28b63,roughness:.65});
+   const centerMat=new THREE.MeshStandardMaterial({color:0x9e4335,roughness:.7});
    const petalGeo=new THREE.SphereGeometry(1,9,7);
    function blossom(x,y,z,scale=1){
     const cluster=new THREE.Group(); cluster.position.set(x,y,z); cluster.scale.setScalar(scale);
@@ -104,8 +104,8 @@ function ScrollMonogram(){
    branch([[-1.95,1.2,-1.3],[-1.6,1.8,-1.35],[-1.2,2.15,-1.4]],.035);
    [[-3.9,1.7],[-3.45,2.35],[-2.95,.9],[-2.3,1.5],[-1.45,2.12],[-.95,1.3],[-3.05,-.05]].forEach((p,i)=>blossom(p[0],p[1],-1.05,(i%3===0)?1.05:.78));
    // Bamboo grove at the far edge: segmented green canes and fine leaves.
-   const bambooMat=new THREE.MeshStandardMaterial({color:0x587a68,roughness:.78});
-   const bambooJointMat=new THREE.MeshStandardMaterial({color:0x9ba987,roughness:.8});
+   const bambooMat=new THREE.MeshStandardMaterial({color:0x525b54,roughness:.88});
+   const bambooJointMat=new THREE.MeshStandardMaterial({color:0xaaa99f,roughness:.88});
    for(let i=0;i<5;i++){
     const x=3.5+i*.22, height=3.3+(i%3)*.45;
     const cane=new THREE.Mesh(new THREE.CylinderGeometry(.045,.075,height,8),bambooMat);
@@ -121,8 +121,8 @@ function ScrollMonogram(){
     }
    }
    // Moss-covered stones anchor the lower edge of the composition.
-   const stoneMat=new THREE.MeshStandardMaterial({color:0x68776b,roughness:1});
-   const mossMat=new THREE.MeshStandardMaterial({color:0x71856d,roughness:1});
+   const stoneMat=new THREE.MeshStandardMaterial({color:0x77766f,roughness:1});
+   const mossMat=new THREE.MeshStandardMaterial({color:0x96958b,roughness:1});
    for(let i=0;i<4;i++){
     const stone=new THREE.Mesh(new THREE.IcosahedronGeometry(.38+(i%2)*.12,1),stoneMat);
     stone.position.set(-3.4+i*2.05,-2.35,-.9); stone.scale.set(1.25,.62,.8); garden.add(stone);
@@ -130,7 +130,7 @@ function ScrollMonogram(){
     moss.position.set(stone.position.x+.08,-2.12,-.62); moss.scale.set(1.4,.34,.8); garden.add(moss);
    }
    // Layered mountain silhouettes, kept low-contrast behind the 3D letter.
-   const mountainMat=new THREE.MeshStandardMaterial({color:0x344b4b,roughness:1,flatShading:true});
+   const mountainMat=new THREE.MeshStandardMaterial({color:0x414542,roughness:1,flatShading:true});
    for(let i=0;i<4;i++){
     const mountain=new THREE.Mesh(new THREE.ConeGeometry(1.55+(i%2)*.5,2.5+(i%3)*.35,5),mountainMat);
     mountain.position.set(-4.3+i*2.8,-1.15,-4.8-i*.15); mountain.rotation.y=.3+i*.6; garden.add(mountain);
@@ -138,7 +138,7 @@ function ScrollMonogram(){
    // Individual petals float through the scene with gentle, non-linear motion.
    const driftPetals=[];
    const driftGeo=new THREE.SphereGeometry(1,8,6);
-   const driftMat=new THREE.MeshStandardMaterial({color:0xe5c9bd,roughness:.58,side:THREE.DoubleSide});
+   const driftMat=new THREE.MeshStandardMaterial({color:0xe2ded5,roughness:.7,side:THREE.DoubleSide});
    for(let i=0;i<26;i++){
     const petal=new THREE.Mesh(driftGeo,driftMat);
     petal.scale.set(.075,.032,.012);
@@ -194,7 +194,7 @@ function ScrollMonogram(){
  },[]);
  return <section className="scroll-monogram" aria-label="Scroll-driven 3D Parthiv monogram">
   <div className="monogram-sticky">
-   <div className="monogram-copy"><span>余白 · SCROLL STUDY / 001</span><h2>A little<br/>more <em>dimension.</em></h2><p>Systems thinker. Curious builder. Finding beauty in the details.</p></div>
+   <div className="monogram-copy"><span>余白 · SCROLL STUDY / 001</span><h2>Beyond the<br/><em>surface.</em></h2><p>A quiet study in form, movement and the details behind good systems.</p></div>
    <div className="monogram-stage" ref={host}><div className="monogram-fallback">P</div></div>
    <div className="monogram-foot"><span>PARTHIV BINISH®</span><span>KEEP SCROLLING TO TURN THE FORM ↓</span><span>立体 · 3D</span></div>
   </div>
@@ -214,10 +214,10 @@ export default function App(){
  },[]);
  return <main className="resume-site" id="top">
  <header className="nav"><a className="brand" href="#top">PB<span>®</span></a><div className="nav-role">ENGINEERING / SYSTEMS / IDEAS</div><nav><a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a></nav><a className="nav-cta" href="#contact">Let’s talk <ArrowUpRight size={14}/></a></header>
- <section className="aero-hero"><div className="hero-kicker"><span className="live-dot"/> INDEPENDENTLY CURIOUS · PROFESSIONALLY TECHNICAL</div><h1>Hey, I’m Parthiv.<br/>I make <em>technology</em><br/>work for people<span className="hero-period">.</span></h1><div className="hero-bottom"><p>Network operations by day, building things by curiosity. I’m interested in the space where reliable systems meet thoughtful software.</p><a href="#work" className="round-link">Explore my work <span><ArrowDownIcon/></span></a></div><div className="hero-note"><span>BASED IN HYDERABAD, INDIA</span><span>SCROLL TO EXPLORE ↓</span><span>AVAILABLE FOR GOOD CONVERSATIONS</span></div></section>
+ <section className="aero-hero"><div className="hero-kicker"><span className="live-dot"/> SYSTEMS THINKING · SOFTWARE BUILDING · ALWAYS CURIOUS</div><h1>I build things<br/>that make <em>sense.</em><span className="hero-period">.</span></h1><div className="hero-bottom"><p>An infrastructure engineer with a developer’s curiosity. I work between reliable systems, useful software and the details that make digital experiences feel considered.</p><a href="#work" className="round-link">Explore my work <span><ArrowDownIcon/></span></a></div><div className="hero-note"><span>BASED IN HYDERABAD, INDIA</span><span>SCROLL TO EXPLORE ↓</span><span>AVAILABLE FOR GOOD CONVERSATIONS</span></div></section>
  <ScrollMonogram/>
  <section className="intro-band"><div className="intro-label">A LITTLE BIT<br/>ABOUT MY WORK</div><div className="intro-copy">I work across <strong>enterprise network operations</strong> and <strong>software development</strong> — bringing a practical mindset to complex systems, and a curious one to the things I build.</div></section>
- <section className="work-section aero-work" id="work"><div className="aero-section-head"><div><span className="eyebrow">01 / SELECTED WORK</span><h2>Things I’ve<br/><em>put into the world.</em></h2></div><p>Small collection of experiments and builds. Every project includes a direct link to its source code.</p></div><div className="aero-project-grid">{projects.map(p=><article className={'aero-project '+p.visual} key={p.n}><a className="project-visual-link" href={p.href} target="_blank" rel="noreferrer" aria-label={'Open '+p.name+' source code'}><ProjectVisual type={p.visual}/></a><div className="aero-project-meta"><span>{p.n} / {p.kind}</span><span>{p.year}</span></div><div className="aero-project-title"><h3>{p.name}</h3><a href={p.href} target="_blank" rel="noreferrer" aria-label={'View '+p.name+' on GitHub'}><Github size={17}/><ArrowUpRight size={14}/></a></div><p>{p.desc}</p><div className="project-tags">{p.stack.map(t=><span key={t}>{t}</span>)}</div></article>)}</div><div className="all-code"><span>MORE CODE, MORE EXPERIMENTS</span><External href="https://github.com/Parthiv-Binish">Explore GitHub</External></div></section>
+ <section className="work-section aero-work" id="work"><div className="aero-section-head"><div><span className="eyebrow">01 / SELECTED WORK</span><h2>Selected work.<br/><em>Made with intent.</em></h2></div><p>A few experiments across software and systems. Open a project to explore its source.</p></div><div className="aero-project-grid">{projects.map(p=><article className={'aero-project '+p.visual} key={p.n}><a className="project-visual-link" href={p.href} target="_blank" rel="noreferrer" aria-label={'Open '+p.name+' source code'}><ProjectVisual type={p.visual}/></a><div className="aero-project-meta"><span>{p.n} / {p.kind}</span><span>{p.year}</span></div><div className="aero-project-title"><h3>{p.name}</h3><a href={p.href} target="_blank" rel="noreferrer" aria-label={'View '+p.name+' on GitHub'}><Github size={17}/><ArrowUpRight size={14}/></a></div><p>{p.desc}</p><div className="project-tags">{p.stack.map(t=><span key={t}>{t}</span>)}</div></article>)}</div><div className="all-code"><span>MORE CODE, MORE EXPERIMENTS</span><External href="https://github.com/Parthiv-Binish">Explore GitHub</External></div></section>
  <section className="approach-section" id="about"><div className="approach-top"><span className="eyebrow">02 / MY APPROACH</span><h2>Curiosity first.<br/><em>Clarity always.</em></h2><p>I like understanding how things work before deciding how they should work better.</p></div><div className="approach-steps">{steps.map(([n,t,d])=><article key={n}><span>{n}</span><h3>{t}<ArrowUpRight size={17}/></h3><p>{d}</p></article>)}</div></section>
  <section className="experience-section aero-experience" id="experience"><div className="aero-section-head"><div><span className="eyebrow">03 / PROFESSIONAL EXPERIENCE</span><h2>Learning from<br/><em>real-world systems.</em></h2></div><p>Enterprise infrastructure teaches you to think clearly, communicate well and stay calm when things matter.</p></div><article className="experience-card"><div className="exp-top"><span>08.2025 — PRESENT</span><span className="exp-current"><i/> CURRENT ROLE</span></div><div className="exp-content"><div><h3>Tata Consultancy Services</h3><h4>Infrastructure Support Engineer · Network Operations · TMNA Project</h4><p>Monitor network health, review alerts and incidents, coordinate with site teams and ISPs/vendors, and support troubleshooting, escalation and service restoration for enterprise connectivity.</p></div><div className="exp-side"><span>THE EVERYDAY</span><b>Observe.<br/>Investigate.<br/>Restore.</b></div></div><div className="tools-panel"><div className="tools-heading"><span>PLATFORMS & TECHNOLOGIES</span><span>TOOLS USED IN THE ENVIRONMENT</span></div><div className="tools-grid">{tools.map(([name,type])=><div className="tool-item" key={name}><b>{name}</b><small>{type}</small></div>)}</div></div></article></section>
  <section className="skills-section" id="skills"><div className="aero-section-head"><div><span className="eyebrow">04 / TOOLKIT</span><h2>Comfortable across<br/><em>the stack.</em></h2></div><p>A growing toolkit across software, data, infrastructure and security fundamentals.</p></div><div className="skills-grid">{skillGroups.map(({icon:Icon,title,items})=><article className="skill-card" key={title}><Icon size={19}/><h3>{title}</h3><p>{items}</p></article>)}</div></section>
