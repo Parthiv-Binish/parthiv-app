@@ -420,3 +420,135 @@ h1,h2,h3,h4,.brand,.intro-copy,.aero-project-title h3,.approach-steps h3,.exp-co
 @media (max-width: 700px) {
   .scroll-monogram { height: 125vh; }
 }
+
+
+/* Chirackal + GreenGrid case-study artwork */
+.project-art.clinic {
+  background: #e5e0d4;
+  background-image:
+    linear-gradient(rgba(91,83,68,.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(91,83,68,.07) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+.clinic-sheet {
+  position: relative;
+  width: min(68%, 390px);
+  min-height: 218px;
+  padding: 20px 22px;
+  background: #f8f5ec;
+  border: 1px solid #c9c0ad;
+  box-shadow: 0 24px 55px rgba(54,47,35,.16);
+  transform: rotate(-2deg);
+  transition: transform .7s cubic-bezier(.2,.7,.2,1);
+}
+.aero-project:hover .clinic-sheet { transform: translateY(-8px) rotate(0deg); }
+.clinic-sheet > span {
+  font: 8px 'IBM Plex Mono', monospace;
+  letter-spacing: .13em;
+  color: #77705f;
+}
+.clinic-cross {
+  position: absolute;
+  right: 22px;
+  top: 35px;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  background: #6d8875;
+  color: #fffdf5;
+  font: 300 42px/1 'DM Sans', sans-serif;
+}
+.clinic-lines { display: grid; gap: 8px; width: 52%; margin-top: 28px; }
+.clinic-lines i { display: block; height: 5px; background: #d9d3c5; }
+.clinic-lines i:nth-child(2) { width: 78%; }
+.clinic-lines i:nth-child(3) { width: 91%; }
+.clinic-lines i:nth-child(4) { width: 58%; }
+.clinic-record {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 12px;
+  border-top: 1px solid #ddd6c8;
+}
+.clinic-record b {
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  background: #e4e9df;
+  color: #526d5a;
+  font: 600 10px 'IBM Plex Mono', monospace;
+}
+.clinic-record span {
+  font: 7px/1.6 'IBM Plex Mono', monospace;
+  letter-spacing: .08em;
+  color: #77705f;
+}
+.clinic .art-index { color: #6d6a5c; }
+
+.project-art.solar {
+  background: #dce5dc;
+  background-image:
+    linear-gradient(rgba(48,79,62,.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(48,79,62,.08) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+.solar-grid {
+  position: absolute;
+  width: 360px;
+  height: 220px;
+  left: 12%;
+  bottom: 10%;
+  transform: perspective(440px) rotateX(54deg) rotateZ(-18deg);
+  border: 1px solid #6d8e78;
+  background:
+    linear-gradient(rgba(220,238,220,.25) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(220,238,220,.25) 1px, transparent 1px),
+    linear-gradient(135deg, #355d4b, #203e35);
+  background-size: 34px 34px, 34px 34px, auto;
+  box-shadow: 0 24px 45px rgba(31,61,44,.2);
+}
+.solar-sun {
+  position: absolute;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  right: 17%;
+  top: 13%;
+  background: #e7b66f;
+  box-shadow: 0 0 0 18px rgba(231,182,111,.15), 0 0 60px rgba(231,182,111,.25);
+}
+.solar-readout {
+  position: absolute;
+  z-index: 2;
+  top: 19%;
+  left: 10%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #f5f2e8;
+  background: #29483a;
+  padding: 17px 20px;
+  box-shadow: 0 14px 35px rgba(26,54,39,.18);
+}
+.solar-readout span,.solar-readout small {
+  font: 7px 'IBM Plex Mono', monospace;
+  letter-spacing: .12em;
+  color: #b8c9b9;
+}
+.solar-readout b {
+  font: 700 27px/.9 'Syne', sans-serif;
+  letter-spacing: -.06em;
+}
+.solar .art-index { color: #496653; }
+.aero-project:hover .solar-grid { transform: perspective(440px) rotateX(54deg) rotateZ(-14deg) translateY(-5px); }
+.solar-grid { transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+
+@media(max-width:600px) {
+  .clinic-sheet { width: 76%; min-height: 205px; }
+  .solar-grid { width: 78%; height: 180px; left: 11%; }
+  .solar-readout { left: 7%; top: 18%; }
+  .solar-sun { right: 10%; width: 86px; height: 86px; }
+}
