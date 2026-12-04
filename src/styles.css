@@ -519,3 +519,166 @@ h1,h2,h3,h4,.brand,.intro-copy,.aero-project-title h3,.approach-steps h3,.exp-co
 @media(prefers-reduced-motion:reduce) {
  .aero-hero::after,.monogram-sticky::before,.monogram-sticky::after { animation:none; }
 }
+
+
+/* Sakura editorial direction — restrained, warm and readable */
+:root {
+  --paper:#f8f2ef;
+  --ink:#272126;
+  --muted:#776b6e;
+  --line:#e6d8d7;
+  --accent:#c8758b;
+  --sakura:#e8aab8;
+  --wash:#f0e2e1;
+}
+html,body,.resume-site { background:var(--paper); color:var(--ink); }
+body { font-family:'DM Sans','Zen Kaku Gothic New',sans-serif; }
+h1,h2,h3,h4,.brand,.intro-copy,.aero-project-title h3,.approach-steps h3,.exp-content h3,.education-detail h3 {
+  font-family:'Syne','Zen Kaku Gothic New',sans-serif !important;
+}
+.aero-hero { position:relative; isolation:isolate; background:radial-gradient(ellipse at 82% 20%,#f2dce2 0,transparent 34%),var(--paper); }
+.aero-hero:after {
+  content:'桜';
+  position:absolute; z-index:-1; right:8%; top:12%;
+  color:#dca2b0; opacity:.13; font:400 clamp(150px,24vw,330px)/1 'Noto Serif JP',serif;
+  pointer-events:none;
+}
+.hero-kicker,.eyebrow,.intro-label,.hero-note,.aero-project-meta,.all-code>span,.exp-top,.tools-heading,.education-detail>span,.education-detail small {
+  font-family:'IBM Plex Mono','Zen Kaku Gothic New',monospace;
+}
+.aero-hero h1 em,.hero-period,.brand span { color:var(--accent); }
+.aero-section-head h2 em,.approach-top h2 em,.education-section h2 em { color:#b77c8a; }
+.live-dot,.exp-current i { background:var(--accent); }
+.nav { border-color:var(--line); }
+.nav nav a:hover,.nav-cta:hover { color:var(--accent); }
+.nav-cta { border-color:#cda6af; }
+.intro-band,.approach-section,.skills-section { background:var(--wash); }
+.intro-copy strong { text-decoration-color:var(--sakura); }
+.round-link span { border-color:#cda6af; }
+.round-link:hover span { background:var(--accent); border-color:var(--accent); color:white; }
+.valo { background:#eadfe9; }
+.vision { background:#e4e9df; }
+.browser { background:#efe1d9; }
+.art-orbit { border-color:#c79aaa; }
+.aero-contact { background:#292126; }
+.aero-contact .eyebrow { color:#e3b9c3; }
+.aero-contact h2 em { color:#e5a9b8; }
+.contact-button:hover { background:#e7b3bf; color:#292126; border-color:#e7b3bf; }
+.project-tags span,.education-cert { border-color:#e1cfd1; }
+.skill-card { background:#f7eeed; border-color:#e4d4d5; }
+.experience-card { background:#fcf8f5; }
+.tools-panel { background:transparent; }
+.monogram-sticky {
+  position:sticky; top:0; height:100svh; min-height:620px;
+  overflow:hidden; background:#292126; color:#f8f2ef;
+}
+.scroll-monogram { position:relative; height:260vh; background:#292126; }
+.monogram-stage { position:absolute; inset:0; display:grid; place-items:center; pointer-events:none; }
+.monogram-stage canvas { width:100%; height:100%; display:block; }
+.monogram-copy { position:absolute; z-index:2; left:10%; top:22%; max-width:320px; pointer-events:none; }
+.monogram-copy>span,.monogram-foot { font:9px 'IBM Plex Mono',monospace; letter-spacing:.12em; color:#d7a6b2; }
+.monogram-copy h2 { font:600 clamp(38px,5vw,65px)/.98 'Syne',sans-serif; letter-spacing:-.07em; margin:25px 0 15px; }
+.monogram-copy h2 em { font-style:normal; color:#e6a9b8; }
+.monogram-copy p { color:#d5c9ca; font-size:12px; line-height:1.8; max-width:260px; }
+.monogram-foot { position:absolute; z-index:2; bottom:28px; left:10%; right:10%; display:flex; justify-content:space-between; color:#c9a9b0; }
+.monogram-fallback { display:none; color:#e6a9b8; font:700 45vw 'Syne',sans-serif; }
+@media(max-width:700px) {
+ .aero-hero:after { right:-3%; top:10%; font-size:210px; }
+ .monogram-sticky { min-height:560px; }
+ .monogram-copy { left:6%; top:12%; }
+ .monogram-copy h2 { font-size:42px; }
+ .monogram-foot { left:6%; right:6%; bottom:18px; font-size:7px; gap:10px; }
+ .monogram-foot span:nth-child(2) { max-width:110px; text-align:center; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .scroll-monogram { height:100svh; }
+ .monogram-sticky { position:relative; }
+}
+
+
+/* Japanese editorial, not a pink theme: ink, mineral teal, warm paper and persimmon */
+:root {
+ --paper:#f1efe8; --ink:#18262a; --muted:#68777a; --line:#d7d9d1;
+ --accent:#b86f43; --sakura:#6d9991; --wash:#e4e9e3;
+}
+html,body,.resume-site { background:var(--paper)!important; color:var(--ink)!important; }
+.aero-hero { background:radial-gradient(ellipse at 82% 18%,#dce8e2 0,transparent 34%),var(--paper)!important; }
+.aero-hero:after { content:'余白'; color:#71938c; opacity:.11; }
+.aero-hero h1 em,.hero-period,.brand span { color:#b86f43!important; }
+.aero-section-head h2 em,.approach-top h2 em,.education-section h2 em { color:#648b83!important; }
+.nav,.project-tags span,.education-cert { border-color:var(--line)!important; }
+.nav-cta { border-color:#9aada6!important; }
+.nav nav a:hover,.nav-cta:hover { color:#b86f43!important; }
+.intro-band,.approach-section,.skills-section { background:#e4e9e3!important; }
+.round-link span { border-color:#8da69e!important; }
+.round-link:hover span { background:#648b83!important; border-color:#648b83!important; }
+.valo { background:#dce5df!important; }
+.vision { background:#e4e5db!important; }
+.browser { background:#e9dfd4!important; }
+.art-orbit { border-color:#819f96!important; }
+.scan-line { background:#b86f43!important; }
+.aero-contact { background:#18262a!important; }
+.aero-contact .eyebrow { color:#a8c4bb!important; }
+.aero-contact h2 em { color:#d08a5a!important; }
+.contact-button:hover { background:#b86f43!important; color:#fff!important; border-color:#b86f43!important; }
+.skill-card { background:#f6f4ed!important; border-color:#d5ddd6!important; }
+.experience-card { background:#f8f6f0!important; }
+.monogram-sticky,.scroll-monogram { background:#18262a!important; }
+.monogram-copy>span,.monogram-foot { color:#d18a58!important; }
+.monogram-copy h2 em { color:#8fb6aa!important; }
+.monogram-copy p { color:#c5d0c9!important; }
+.monogram-fallback { color:#8fb6aa!important; }
+.monogram-stage:before,.monogram-stage:after {
+ content:''; position:absolute; border:1px solid #8fb6aa33; border-radius:50%;
+ width:min(62vw,680px); aspect-ratio:1; pointer-events:none;
+}
+.monogram-stage:after { width:min(78vw,850px); border-style:dashed; opacity:.5; }
+.aero-project,.skill-card,.approach-steps article { transform-style:preserve-3d; transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s; }
+.aero-project:hover { transform:perspective(900px) rotateX(2deg) rotateY(-2deg) translateY(-7px); }
+.skill-card:hover { transform:perspective(800px) rotateX(3deg) translateY(-5px); box-shadow:0 18px 35px #18262a12; }
+.project-art { perspective:900px; }
+.project-art .valo-window,.project-art .browser-window,.project-art .face-frame { transform:translateZ(24px) rotateY(-7deg); transition:transform .55s cubic-bezier(.2,.7,.2,1); }
+.aero-project:hover .project-art .valo-window,.aero-project:hover .project-art .browser-window,.aero-project:hover .project-art .face-frame { transform:translateZ(55px) rotateY(0deg) rotateX(2deg); }
+@media(prefers-reduced-motion:reduce) {
+ .aero-project,.skill-card,.approach-steps article,.project-art .valo-window,.project-art .browser-window,.project-art .face-frame { transition:none!important; transform:none!important; }
+}
+
+
+/* Restore the pre-sakura ink, mineral teal and warm-paper palette */
+:root { --paper:#f1efe8; --ink:#18262a; --muted:#68777a; --line:#d7d9d1; --accent:#b86f43; --sakura:#6d9991; --wash:#e4e9e3; --blue:#b86f43; --lime:#b86f43; }
+html,body,.resume-site { background:var(--paper)!important; color:var(--ink)!important; }
+.aero-hero { background:radial-gradient(ellipse at 82% 18%,#dce8e2 0,transparent 34%),var(--paper)!important; }
+.aero-hero:after,.aero-hero::after,.education-section:after,.education-section::after,.monogram-sticky:before,.monogram-sticky::before,.monogram-sticky:after,.monogram-sticky::after { content:none!important; display:none!important; }
+.hero-note span:first-child::before { content:none!important; }
+.aero-hero h1 em,.hero-period,.brand span { color:#b86f43!important; }
+.aero-section-head h2 em,.approach-top h2 em,.education-section h2 em { color:#648b83!important; }
+.nav,.project-tags span,.education-cert { border-color:var(--line)!important; }
+.nav-cta { border-color:#9aada6!important; color:var(--ink)!important; }
+.nav nav a:hover,.nav-cta:hover { color:#b86f43!important; }
+.intro-band,.approach-section,.skills-section { background:#e4e9e3!important; }
+.round-link span { border-color:#8da69e!important; }
+.round-link:hover span { background:#648b83!important; border-color:#648b83!important; }
+.valo { background:#dce5df!important; }
+.vision { background:#e4e5db!important; }
+.browser { background:#e9dfd4!important; }
+.art-orbit { border-color:#819f96!important; }
+.scan-line { background:#b86f43!important; }
+.aero-contact { background:#18262a!important; color:#f1efe8!important; }
+.aero-contact .eyebrow { color:#a8c4bb!important; }
+.aero-contact h2 em { color:#d08a5a!important; }
+.contact-button:hover { background:#b86f43!important; color:#fff!important; border-color:#b86f43!important; }
+.skill-card { background:#f6f4ed!important; border-color:#d5ddd6!important; }
+.experience-card { background:#f8f6f0!important; }
+.monogram-sticky,.scroll-monogram { background:#18262a!important; color:#f1efe8!important; }
+.monogram-copy>span,.monogram-foot { color:#d18a58!important; }
+.monogram-copy h2 em,.monogram-fallback { color:#8fb6aa!important; }
+.monogram-copy p { color:#c5d0c9!important; }
+.monogram-stage:before,.monogram-stage:after { content:''; position:absolute; border:1px solid #8fb6aa33; border-radius:50%; width:min(62vw,680px); aspect-ratio:1; pointer-events:none; }
+.monogram-stage:after { width:min(78vw,850px); border-style:dashed; opacity:.5; }
+.aero-project,.skill-card,.approach-steps article { transform-style:preserve-3d; transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s; }
+.aero-project:hover { transform:perspective(900px) rotateX(2deg) rotateY(-2deg) translateY(-7px); }
+.skill-card:hover { transform:perspective(800px) rotateX(3deg) translateY(-5px); box-shadow:0 18px 35px #18262a12; }
+.project-art { perspective:900px; }
+.project-art .valo-window,.project-art .browser-window,.project-art .face-frame { transform:translateZ(24px) rotateY(-7deg); transition:transform .55s cubic-bezier(.2,.7,.2,1); }
+.aero-project:hover .project-art .valo-window,.aero-project:hover .project-art .browser-window,.aero-project:hover .project-art .face-frame { transform:translateZ(55px) rotateY(0deg) rotateX(2deg); }
+@media(prefers-reduced-motion:reduce) { .aero-project,.skill-card,.approach-steps article,.project-art .valo-window,.project-art .browser-window,.project-art .face-frame { transition:none!important; transform:none!important; } }
