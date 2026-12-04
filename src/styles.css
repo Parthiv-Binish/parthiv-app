@@ -413,3 +413,10 @@ h1,h2,h3,h4,.brand,.intro-copy,.aero-project-title h3,.approach-steps h3,.exp-co
 @media(prefers-reduced-motion:reduce) {
  .scroll-monogram { height:100vh; }
 }
+
+
+/* Tighten the scroll study so the next section follows the 3D scene sooner. */
+.scroll-monogram { height: 130vh; }
+@media (max-width: 700px) {
+  .scroll-monogram { height: 125vh; }
+}
