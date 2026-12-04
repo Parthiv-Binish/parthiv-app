@@ -9,3 +9,89 @@
 .contact-section{background:#17233c;color:#fff;padding:70px 9% 24px}.contact-eyebrow{font:9px 'DM Mono';letter-spacing:.13em;color:#a7b8e8}.contact-section h2{font:600 clamp(60px,8vw,105px)/.92 'Space Grotesk';letter-spacing:-.085em;margin:60px 0 40px}.contact-section h2 em{font-style:normal;color:#91a9f3}.contact-bottom{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:60px}.contact-bottom p{font-size:12px;line-height:1.8;color:#bdc7d9;max-width:340px;margin:0}.contact-button{display:flex;align-items:center;gap:25px;background:#fff;color:#17233c;padding:15px 17px;font-size:10px;font-weight:700}.contact-button:hover{background:#dce5ff}.contact-section footer{border-top:1px solid #3c4960;padding-top:16px;display:flex;justify-content:space-between;font:8px 'DM Mono';letter-spacing:.1em;color:#aebbd1}.contact-section footer a{display:flex;align-items:center;gap:6px}
 @media(max-width:800px){.nav{padding:0 5%;gap:20px}.nav-role{display:none}.nav nav{margin-left:auto}.hero{padding:55px 6% 20px;grid-template-columns:1fr  .85fr;gap:25px}.hero h1{font-size:clamp(48px,8vw,70px)}.hero-visual{height:350px}.work-section,.experience-section,.capabilities{padding:75px 6%}.proof-strip{padding:25px 6%}.experience-card{padding:27px}.capabilities{gap:0 5%}}
 @media(max-width:600px){.nav{height:62px;padding:0 5%;gap:12px}.brand{font-size:21px}.nav nav{gap:13px}.nav nav a{font-size:9px}.nav-cta{font-size:8px;padding:8px}.hero{display:flex;flex-direction:column;align-items:stretch;padding:48px 6% 20px}.hero-copy{padding-bottom:10px}.hero-pre{margin-top:35px}.hero h1{font-size:clamp(55px,13vw,76px)}.hero-desc{font-size:12px}.hero-visual{height:300px;margin-top:12px}.hero-foot{font-size:7px;gap:10px;flex-wrap:wrap}.proof-strip{grid-template-columns:1fr 1fr;gap:20px}.proof-strip>div:not(.proof-note){border:0}.proof-note{text-align:left}.work-section,.experience-section,.capabilities{padding:65px 6%}.section-intro{display:block;margin-bottom:32px}.section-intro .eyebrow{display:block;margin-bottom:20px}.section-intro h2{font-size:46px}.section-intro>p{margin-top:17px}.project-row{grid-template-columns:32px 58px 1fr 25px;gap:11px;padding:20px 0}.project-symbol{width:54px;height:54px;font-size:19px}.project-content h3{font-size:18px}.project-content p{font-size:10px}.project-meta{font-size:7px;gap:7px;flex-wrap:wrap}.project-link{width:27px;height:27px}.experience-card{grid-template-columns:1fr;padding:23px}.exp-marker{grid-column:auto}.exp-side{border-left:0;border-top:1px solid var(--line);padding:20px 0 0}.capabilities{display:block}.capability{grid-template-columns:22px 90px 1fr 15px;gap:8px}.capability b{font-size:8px}.capability p{font-size:9px}.education{border-left:0;border-top:1px solid var(--line);padding:25px 0;margin-top:25px}.contact-section{padding:55px 6% 22px}.contact-section h2{font-size:65px;margin:50px 0 30px}.contact-bottom{align-items:flex-start;flex-direction:column;padding-bottom:42px}.contact-section footer{font-size:7px;gap:10px}}
+
+
+/* Global layout safeguards */
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
+html {
+  min-width: 320px;
+  overflow-x: clip;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+  isolation: isolate;
+}
+
+.resume-site {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+svg {
+  flex-shrink: 0;
+}
+
+@media (max-width: 380px) {
+  .nav {
+    gap: 8px;
+  }
+
+  .nav nav {
+    gap: 9px;
+  }
+
+  .nav nav a {
+    font-size: 8px;
+  }
+
+  .nav-cta {
+    gap: 4px;
+    padding: 7px 6px;
+  }
+
+  .project-row {
+    grid-template-columns: 24px 44px minmax(0, 1fr) 22px;
+    gap: 8px;
+  }
+
+  .project-symbol {
+    width: 44px;
+    height: 44px;
+    font-size: 16px;
+  }
+
+  .project-content h3 {
+    font-size: 16px;
+  }
+
+  .project-content p {
+    overflow-wrap: anywhere;
+  }
+
+  .capability {
+    grid-template-columns: 18px 78px minmax(0, 1fr) 14px;
+    gap: 6px;
+  }
+}
