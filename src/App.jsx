@@ -52,27 +52,13 @@ function ScrollMonogram(){
    shape.holes.push(hole);
    const geometry=new THREE.ExtrudeGeometry(shape,{depth:.62,bevelEnabled:true,bevelSegments:5,steps:1,bevelSize:.09,bevelThickness:.09,curveSegments:24});
    geometry.center();
-   const material=new THREE.MeshStandardMaterial({color:0xd9d8d1,metalness:.38,roughness:.34});
+   const material=new THREE.MeshStandardMaterial({color:0xf04b32,metalness:.32,roughness:.26});
    const letter=new THREE.Mesh(geometry,material);
    scene.add(letter);
-   const accentMat=new THREE.MeshStandardMaterial({color:0x9e4335,metalness:.48,roughness:.3});
-   const knot=new THREE.Mesh(new THREE.TorusKnotGeometry(.48,.105,120,16,2,3),accentMat);
-   knot.position.set(2.35,1.15,-.5); knot.scale.setScalar(.72); scene.add(knot);
-   const ringMat=new THREE.MeshStandardMaterial({color:0xaaa9a1,metalness:.58,roughness:.34});
-   const ring=new THREE.Mesh(new THREE.TorusGeometry(2.55,.018,12,160),ringMat);
-   ring.rotation.set(.9,.25,.3); ring.position.z=-1.1; scene.add(ring);
-   const orbGeo=new THREE.IcosahedronGeometry(.16,1);
-   const orbs=[];
-   for(let i=0;i<9;i++){
-    const orb=new THREE.Mesh(orbGeo,ringMat);
-    const angle=i/9*Math.PI*2;
-    orb.position.set(Math.cos(angle)*3.05,Math.sin(angle)*2.1,-.25);
-    scene.add(orb); orbs.push(orb);
-   }
-   scene.add(new THREE.HemisphereLight(0xe8eee9,0x182a32,2.1));
+   scene.add(new THREE.HemisphereLight(0xfff1df,0x27232a,2.1));
    const key=new THREE.DirectionalLight(0xffffff,4.2); key.position.set(-3,5,7); scene.add(key);
-   const rim=new THREE.PointLight(0xd18a58,24,18); rim.position.set(4,-2,4); scene.add(rim);
-   const fill=new THREE.PointLight(0x78b6ac,18,16); fill.position.set(-4,-1,-3); scene.add(fill);
+   const rim=new THREE.PointLight(0xff8b68,30,18); rim.position.set(4,-2,4); scene.add(rim);
+   const fill=new THREE.PointLight(0x8796ff,18,16); fill.position.set(-4,-1,-3); scene.add(fill);
    const resize=()=>{
     const w=root.clientWidth||window.innerWidth,h=root.clientHeight||window.innerHeight;
     renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix();
@@ -90,18 +76,6 @@ function ScrollMonogram(){
     progress += (target-progress)*.085;
     const p=progress;
     letter.rotation.set(.12+Math.sin(p*Math.PI)*.28,-.32+p*1.85,.08+Math.sin(p*Math.PI*2)*.06);
-    knot.rotation.set(p*1.8,.4+p*2.4,p*.8);
-    knot.position.x=2.35-Math.sin(p*Math.PI)*.8;
-    ring.rotation.z=.3+p*1.35;
-    orbs.forEach((orb,i)=>{ const angle=i/9*Math.PI*2+p*1.4; orb.position.set(Math.cos(angle)*3.05,Math.sin(angle)*2.1,-.25+Math.sin(angle*2)*.18); });
-    driftPetals.forEach(({mesh,seed})=>{
-     mesh.position.y -= .006+(seed%4)*.0015;
-     mesh.position.x += Math.sin(p*5+seed)*.0018;
-     mesh.rotation.z += .008+(seed%3)*.002;
-     if(mesh.position.y < -3.1){ mesh.position.y=3.1; mesh.position.x=-4.8+(seed%9)*1.2; }
-    });
-    flowerClusters.forEach(({mesh,phase,baseScale})=>{\n     mesh.rotation.z=Math.sin(p*2.2+phase)*.12;\n     const bloom=1+Math.sin(p*2.8+phase)*.045;\n     mesh.scale.setScalar(baseScale*bloom);\n    });
-
     letter.position.x=-.12+Math.sin(p*Math.PI)*.72;
     letter.position.y=(p-.5)*1.05;
     const s=1+Math.sin(p*Math.PI)*.12; letter.scale.setScalar(s);
@@ -117,9 +91,9 @@ function ScrollMonogram(){
  },[]);
  return <section className="scroll-monogram" aria-label="Scroll-driven 3D Parthiv monogram">
   <div className="monogram-sticky">
-   <div className="monogram-copy"><span>SCROLL STUDY / 001</span><h2>Beyond the<br/><em>surface.</em></h2><p>A quiet study in form, movement and the details behind good systems.</p></div>
+   <div className="monogram-copy"><span>SCROLL STUDY / 001</span><h2>A little<br/>more <em>dimension.</em></h2><p>Systems thinker. Curious builder. Always in motion.</p></div>
    <div className="monogram-stage" ref={host}><div className="monogram-fallback">P</div></div>
-   <div className="monogram-foot"><span>PARTHIV BINISH®</span><span>KEEP SCROLLING TO TURN THE FORM ↓</span><span>FORM · 3D</span></div>
+   <div className="monogram-foot"><span>PARTHIV BINISH®</span><span>KEEP SCROLLING TO TURN THE FORM ↓</span><span>3D / WEBGL</span></div>
   </div>
  </section>;
 }
@@ -137,10 +111,10 @@ export default function App(){
  },[]);
  return <main className="resume-site" id="top">
  <header className="nav"><a className="brand" href="#top">PB<span>®</span></a><div className="nav-role">ENGINEERING / SYSTEMS / IDEAS</div><nav><a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a></nav><a className="nav-cta" href="#contact">Let’s talk <ArrowUpRight size={14}/></a></header>
- <section className="aero-hero"><div className="hero-kicker"><span className="live-dot"/> SYSTEMS THINKING · SOFTWARE BUILDING · ALWAYS CURIOUS</div><h1>I build things<br/>that make <em>sense.</em><span className="hero-period">.</span></h1><div className="hero-bottom"><p>An infrastructure engineer with a developer’s curiosity. I work between reliable systems, useful software and the details that make digital experiences feel considered.</p><a href="#work" className="round-link">Explore my work <span><ArrowDownIcon/></span></a></div><div className="hero-note"><span>BASED IN HYDERABAD, INDIA</span><span>SCROLL TO EXPLORE ↓</span><span>AVAILABLE FOR GOOD CONVERSATIONS</span></div></section>
+ <section className="aero-hero"><div className="hero-kicker"><span className="live-dot"/> INDEPENDENTLY CURIOUS · PROFESSIONALLY TECHNICAL</div><h1>Hey, I’m Parthiv.<br/>I make <em>technology</em><br/>work for people<span className="hero-period">.</span></h1><div className="hero-bottom"><p>Network operations by day, building things by curiosity. I’m interested in the space where reliable systems meet thoughtful software.</p><a href="#work" className="round-link">Explore my work <span><ArrowDownIcon/></span></a></div><div className="hero-note"><span>BASED IN HYDERABAD, INDIA</span><span>SCROLL TO EXPLORE ↓</span><span>AVAILABLE FOR GOOD CONVERSATIONS</span></div></section>
  <ScrollMonogram/>
  <section className="intro-band"><div className="intro-label">A LITTLE BIT<br/>ABOUT MY WORK</div><div className="intro-copy">I work across <strong>enterprise network operations</strong> and <strong>software development</strong> — bringing a practical mindset to complex systems, and a curious one to the things I build.</div></section>
- <section className="work-section aero-work" id="work"><div className="aero-section-head"><div><span className="eyebrow">01 / SELECTED WORK</span><h2>Selected work.<br/><em>Made with intent.</em></h2></div><p>A few experiments across software and systems. Open a project to explore its source.</p></div><div className="aero-project-grid">{projects.map(p=><article className={'aero-project '+p.visual} key={p.n}><a className="project-visual-link" href={p.href} target="_blank" rel="noreferrer" aria-label={'Open '+p.name+' source code'}><ProjectVisual type={p.visual}/></a><div className="aero-project-meta"><span>{p.n} / {p.kind}</span><span>{p.year}</span></div><div className="aero-project-title"><h3>{p.name}</h3><a href={p.href} target="_blank" rel="noreferrer" aria-label={'View '+p.name+' on GitHub'}><Github size={17}/><ArrowUpRight size={14}/></a></div><p>{p.desc}</p><div className="project-tags">{p.stack.map(t=><span key={t}>{t}</span>)}</div></article>)}</div><div className="all-code"><span>MORE CODE, MORE EXPERIMENTS</span><External href="https://github.com/Parthiv-Binish">Explore GitHub</External></div></section>
+ <section className="work-section aero-work" id="work"><div className="aero-section-head"><div><span className="eyebrow">01 / SELECTED WORK</span><h2>Things I’ve<br/><em>put into the world.</em></h2></div><p>Small collection of experiments and builds. Every project includes a direct link to its source code.</p></div><div className="aero-project-grid">{projects.map(p=><article className={'aero-project '+p.visual} key={p.n}><a className="project-visual-link" href={p.href} target="_blank" rel="noreferrer" aria-label={'Open '+p.name+' source code'}><ProjectVisual type={p.visual}/></a><div className="aero-project-meta"><span>{p.n} / {p.kind}</span><span>{p.year}</span></div><div className="aero-project-title"><h3>{p.name}</h3><a href={p.href} target="_blank" rel="noreferrer" aria-label={'View '+p.name+' on GitHub'}><Github size={17}/><ArrowUpRight size={14}/></a></div><p>{p.desc}</p><div className="project-tags">{p.stack.map(t=><span key={t}>{t}</span>)}</div></article>)}</div><div className="all-code"><span>MORE CODE, MORE EXPERIMENTS</span><External href="https://github.com/Parthiv-Binish">Explore GitHub</External></div></section>
  <section className="approach-section" id="about"><div className="approach-top"><span className="eyebrow">02 / MY APPROACH</span><h2>Curiosity first.<br/><em>Clarity always.</em></h2><p>I like understanding how things work before deciding how they should work better.</p></div><div className="approach-steps">{steps.map(([n,t,d])=><article key={n}><span>{n}</span><h3>{t}<ArrowUpRight size={17}/></h3><p>{d}</p></article>)}</div></section>
  <section className="experience-section aero-experience" id="experience"><div className="aero-section-head"><div><span className="eyebrow">03 / PROFESSIONAL EXPERIENCE</span><h2>Learning from<br/><em>real-world systems.</em></h2></div><p>Enterprise infrastructure teaches you to think clearly, communicate well and stay calm when things matter.</p></div><article className="experience-card"><div className="exp-top"><span>08.2025 — PRESENT</span><span className="exp-current"><i/> CURRENT ROLE</span></div><div className="exp-content"><div><h3>Tata Consultancy Services</h3><h4>Infrastructure Support Engineer · Network Operations · TMNA Project</h4><p>Monitor network health, review alerts and incidents, coordinate with site teams and ISPs/vendors, and support troubleshooting, escalation and service restoration for enterprise connectivity.</p></div><div className="exp-side"><span>THE EVERYDAY</span><b>Observe.<br/>Investigate.<br/>Restore.</b></div></div><div className="tools-panel"><div className="tools-heading"><span>PLATFORMS & TECHNOLOGIES</span><span>TOOLS USED IN THE ENVIRONMENT</span></div><div className="tools-grid">{tools.map(([name,type])=><div className="tool-item" key={name}><b>{name}</b><small>{type}</small></div>)}</div></div></article></section>
  <section className="skills-section" id="skills"><div className="aero-section-head"><div><span className="eyebrow">04 / TOOLKIT</span><h2>Comfortable across<br/><em>the stack.</em></h2></div><p>A growing toolkit across software, data, infrastructure and security fundamentals.</p></div><div className="skills-grid">{skillGroups.map(({icon:Icon,title,items})=><article className="skill-card" key={title}><Icon size={19}/><h3>{title}</h3><p>{items}</p></article>)}</div></section>
