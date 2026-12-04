@@ -56,12 +56,12 @@ function ScrollMonogram(){
    shape.holes.push(hole);
    const geometry=new THREE.ExtrudeGeometry(shape,{depth:.62,bevelEnabled:true,bevelSegments:5,steps:1,bevelSize:.09,bevelThickness:.09,curveSegments:24});
    geometry.center();
-   const material=new THREE.MeshStandardMaterial({color:0xf04b32,metalness:.32,roughness:.26});
+   const material=new THREE.MeshStandardMaterial({color:0x3157d5,metalness:.42,roughness:.22});
    const letter=new THREE.Mesh(geometry,material);
    scene.add(letter);
    scene.add(new THREE.HemisphereLight(0xfff1df,0x27232a,2.1));
    const key=new THREE.DirectionalLight(0xffffff,4.2); key.position.set(-3,5,7); scene.add(key);
-   const rim=new THREE.PointLight(0xff8b68,30,18); rim.position.set(4,-2,4); scene.add(rim);
+   const rim=new THREE.PointLight(0x8fa6ff,30,18); rim.position.set(4,-2,4); scene.add(rim);
    const fill=new THREE.PointLight(0x8796ff,18,16); fill.position.set(-4,-1,-3); scene.add(fill);
    const resize=()=>{
     const w=root.clientWidth||window.innerWidth,h=root.clientHeight||window.innerHeight;
