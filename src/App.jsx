@@ -1,4 +1,5 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
+import * as THREE from 'three';
 import { ArrowUpRight, ArrowRight, Github, Linkedin, Code2, MonitorCog, Database, Shield, Network, Layers3, Terminal, Globe2 } from 'lucide-react';
 
 const projects = [
@@ -20,6 +21,83 @@ function ProjectVisual({type}){return <div className={'project-art '+type}>
  {type==='vision'&&<><div className="scan-grid"/><div className="face-frame"><i/><i/><i/><i/><div className="face-oval"/></div><div className="scan-line"/><span className="vision-label">DETECTION / ACTIVE</span><span className="art-index">CV / 002</span></>}
  {type==='browser'&&<><div className="browser-window"><div className="window-bar"><i/><i/><i/><span>utharam://home</span></div><div className="browser-mark">U<span>.</span></div><div className="browser-lines"><i/><i/><i/></div><div className="browser-search">Search or enter address <ArrowUpRight size={12}/></div></div><span className="art-index">UB / 003</span></>}
  </div>}
+
+function ScrollMonogram(){
+ const host = useRef(null);
+ useEffect(()=>{
+  const root=host.current;
+  if(!root) return;
+  let renderer,frame,observer;
+  try{
+   const scene=new THREE.Scene();
+   const camera=new THREE.PerspectiveCamera(34,1,.1,100);
+   camera.position.set(0,0,9.5);
+   renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'high-performance'});
+   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6));
+   renderer.setClearColor(0x000000,0);
+   renderer.outputColorSpace=THREE.SRGBColorSpace;
+   renderer.toneMapping=THREE.ACESFilmicToneMapping;
+   renderer.toneMappingExposure=1.25;
+   renderer.domElement.setAttribute('aria-hidden','true');
+   root.appendChild(renderer.domElement);
+   const shape=new THREE.Shape();
+   shape.moveTo(-1.35,-2.25); shape.lineTo(-1.35,2.25); shape.lineTo(.35,2.25);
+   shape.bezierCurveTo(1.72,2.25,2.28,1.56,2.28,.52);
+   shape.bezierCurveTo(2.28,-.52,1.72,-1.18,.35,-1.18);
+   shape.lineTo(-.28,-1.18); shape.lineTo(-.28,-2.25); shape.closePath();
+   const hole=new THREE.Path();
+   hole.moveTo(.18,-.28); hole.lineTo(.18,1.28); hole.lineTo(.48,1.28);
+   hole.bezierCurveTo(1.12,1.28,1.35,.98,1.35,.5);
+   hole.bezierCurveTo(1.35,.02,1.12,-.28,.48,-.28); hole.closePath();
+   shape.holes.push(hole);
+   const geometry=new THREE.ExtrudeGeometry(shape,{depth:.62,bevelEnabled:true,bevelSegments:5,steps:1,bevelSize:.09,bevelThickness:.09,curveSegments:24});
+   geometry.center();
+   const material=new THREE.MeshStandardMaterial({color:0xf04b32,metalness:.32,roughness:.26});
+   const letter=new THREE.Mesh(geometry,material);
+   scene.add(letter);
+   scene.add(new THREE.HemisphereLight(0xfff1df,0x27232a,2.1));
+   const key=new THREE.DirectionalLight(0xffffff,4.2); key.position.set(-3,5,7); scene.add(key);
+   const rim=new THREE.PointLight(0xff8b68,30,18); rim.position.set(4,-2,4); scene.add(rim);
+   const fill=new THREE.PointLight(0x8796ff,18,16); fill.position.set(-4,-1,-3); scene.add(fill);
+   const resize=()=>{
+    const w=root.clientWidth||window.innerWidth,h=root.clientHeight||window.innerHeight;
+    renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix();
+   };
+   resize(); window.addEventListener('resize',resize);
+   let progress=0,target=0;
+   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+   const onScroll=()=>{
+    const rect=root.getBoundingClientRect();
+    target=reduced?0:THREE.MathUtils.clamp(-rect.top/(rect.height-window.innerHeight),0,1);
+   };
+   window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+   const tick=()=>{
+    frame=requestAnimationFrame(tick);
+    progress += (target-progress)*.085;
+    const p=progress;
+    letter.rotation.set(.12+Math.sin(p*Math.PI)*.28,-.32+p*1.85,.08+Math.sin(p*Math.PI*2)*.06);
+    letter.position.x=-.12+Math.sin(p*Math.PI)*.72;
+    letter.position.y=(p-.5)*1.05;
+    const s=1+Math.sin(p*Math.PI)*.12; letter.scale.setScalar(s);
+    renderer.render(scene,camera);
+   };
+   tick();
+   return ()=>{
+    cancelAnimationFrame(frame); window.removeEventListener('resize',resize); window.removeEventListener('scroll',onScroll);
+    geometry.dispose(); material.dispose(); renderer.dispose();
+    if(renderer.domElement.parentNode===root) root.removeChild(renderer.domElement);
+   };
+  }catch(e){ root.classList.add('webgl-fallback'); }
+ },[]);
+ return <section className="scroll-monogram" aria-label="Scroll-driven 3D Parthiv monogram">
+  <div className="monogram-sticky">
+   <div className="monogram-copy"><span>SCROLL STUDY / 001</span><h2>A little<br/>more <em>dimension.</em></h2><p>Systems thinker. Curious builder. Always in motion.</p></div>
+   <div className="monogram-stage" ref={host}><div className="monogram-fallback">P</div></div>
+   <div className="monogram-foot"><span>PARTHIV BINISH®</span><span>KEEP SCROLLING TO TURN THE FORM ↓</span><span>3D / WEBGL</span></div>
+  </div>
+ </section>;
+}
+
 export default function App(){
  useEffect(()=>{
   const targets = document.querySelectorAll('.intro-band, .aero-section-head, .aero-project, .approach-top, .approach-steps article, .experience-card, .skill-card, .education-detail, .aero-contact > h2');
@@ -34,6 +112,7 @@ export default function App(){
  return <main className="resume-site" id="top">
  <header className="nav"><a className="brand" href="#top">PB<span>®</span></a><div className="nav-role">ENGINEERING / SYSTEMS / IDEAS</div><nav><a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a></nav><a className="nav-cta" href="#contact">Let’s talk <ArrowUpRight size={14}/></a></header>
  <section className="aero-hero"><div className="hero-kicker"><span className="live-dot"/> INDEPENDENTLY CURIOUS · PROFESSIONALLY TECHNICAL</div><h1>Hey, I’m Parthiv.<br/>I make <em>technology</em><br/>work for people<span className="hero-period">.</span></h1><div className="hero-bottom"><p>Network operations by day, building things by curiosity. I’m interested in the space where reliable systems meet thoughtful software.</p><a href="#work" className="round-link">Explore my work <span><ArrowDownIcon/></span></a></div><div className="hero-note"><span>BASED IN HYDERABAD, INDIA</span><span>SCROLL TO EXPLORE ↓</span><span>AVAILABLE FOR GOOD CONVERSATIONS</span></div></section>
+ <ScrollMonogram/>
  <section className="intro-band"><div className="intro-label">A LITTLE BIT<br/>ABOUT MY WORK</div><div className="intro-copy">I work across <strong>enterprise network operations</strong> and <strong>software development</strong> — bringing a practical mindset to complex systems, and a curious one to the things I build.</div></section>
  <section className="work-section aero-work" id="work"><div className="aero-section-head"><div><span className="eyebrow">01 / SELECTED WORK</span><h2>Things I’ve<br/><em>put into the world.</em></h2></div><p>Small collection of experiments and builds. Every project includes a direct link to its source code.</p></div><div className="aero-project-grid">{projects.map(p=><article className={'aero-project '+p.visual} key={p.n}><a className="project-visual-link" href={p.href} target="_blank" rel="noreferrer" aria-label={'Open '+p.name+' source code'}><ProjectVisual type={p.visual}/></a><div className="aero-project-meta"><span>{p.n} / {p.kind}</span><span>{p.year}</span></div><div className="aero-project-title"><h3>{p.name}</h3><a href={p.href} target="_blank" rel="noreferrer" aria-label={'View '+p.name+' on GitHub'}><Github size={17}/><ArrowUpRight size={14}/></a></div><p>{p.desc}</p><div className="project-tags">{p.stack.map(t=><span key={t}>{t}</span>)}</div></article>)}</div><div className="all-code"><span>MORE CODE, MORE EXPERIMENTS</span><External href="https://github.com/Parthiv-Binish">Explore GitHub</External></div></section>
  <section className="approach-section" id="about"><div className="approach-top"><span className="eyebrow">02 / MY APPROACH</span><h2>Curiosity first.<br/><em>Clarity always.</em></h2><p>I like understanding how things work before deciding how they should work better.</p></div><div className="approach-steps">{steps.map(([n,t,d])=><article key={n}><span>{n}</span><h3>{t}<ArrowUpRight size={17}/></h3><p>{d}</p></article>)}</div></section>
