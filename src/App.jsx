@@ -69,48 +69,6 @@ function ScrollMonogram(){
     orb.position.set(Math.cos(angle)*3.05,Math.sin(angle)*2.1,-.25);
     scene.add(orb); orbs.push(orb);
    }
-   // Minimal sakura animation: floating blossoms and drifting petals only.
-   const flowerGroup=new THREE.Group(); scene.add(flowerGroup);
-   const blossomMats=[
-    new THREE.MeshStandardMaterial({color:0xe5e2d9,roughness:.78}),
-    new THREE.MeshStandardMaterial({color:0xb8b4ac,roughness:.78}),
-    new THREE.MeshStandardMaterial({color:0xf1eee6,roughness:.76})
-   ];
-   const centerMat=new THREE.MeshStandardMaterial({color:0x9e4335,roughness:.7});
-   const petalGeo=new THREE.SphereGeometry(1,10,8);
-   const flowerClusters=[];
-   function blossom(x,y,z,scale=1,phase=0){
-    const cluster=new THREE.Group();
-    cluster.position.set(x,y,z); cluster.scale.setScalar(scale);
-    for(let j=0;j<5;j++){
-     const angle=j/5*Math.PI*2;
-     const petal=new THREE.Mesh(petalGeo,blossomMats[j%blossomMats.length]);
-     petal.position.set(Math.cos(angle)*.105,Math.sin(angle)*.105,0);
-     petal.scale.set(.105,.062,.035); petal.rotation.z=angle;
-     cluster.add(petal);
-    }
-    const core=new THREE.Mesh(new THREE.SphereGeometry(.045,8,6),centerMat);
-    core.position.z=.045; cluster.add(core);
-    flowerGroup.add(cluster);
-    flowerClusters.push({mesh:cluster,phase,baseScale:scale});
-   }
-   [
-    [-3.65,1.65,-1.1,.9],[-2.75,.9,-1.25,.72],[-1.75,2.0,-1.45,.82],
-    [2.85,1.75,-1.35,.88],[3.55,.85,-1.5,.72],[2.55,-.45,-1.2,.68],
-    [-3.4,-1.05,-.95,.66],[3.45,-1.65,-1.2,.78],[-1.8,-1.75,-1.35,.62],
-    [.95,2.15,-1.6,.58]
-   ].forEach((p,i)=>blossom(p[0],p[1],p[2],p[3],i*.8));
-   // Individual sakura petals drift slowly across the frame.
-   const driftPetals=[];
-   const driftGeo=new THREE.SphereGeometry(1,8,6);
-   const driftMat=new THREE.MeshStandardMaterial({color:0xe2ded5,roughness:.7,side:THREE.DoubleSide});
-   for(let i=0;i<30;i++){
-    const petal=new THREE.Mesh(driftGeo,driftMat);
-    petal.scale.set(.075,.032,.012);
-    petal.position.set(-4.8+(i%10)*1.05,-2.8+((i*7)%13)*.43,-.1-((i%4)*.55));
-    petal.rotation.z=i*.7; scene.add(petal);
-    driftPetals.push({mesh:petal,seed:i});
-   }
    scene.add(new THREE.HemisphereLight(0xe8eee9,0x182a32,2.1));
    const key=new THREE.DirectionalLight(0xffffff,4.2); key.position.set(-3,5,7); scene.add(key);
    const rim=new THREE.PointLight(0xd18a58,24,18); rim.position.set(4,-2,4); scene.add(rim);
@@ -159,9 +117,9 @@ function ScrollMonogram(){
  },[]);
  return <section className="scroll-monogram" aria-label="Scroll-driven 3D Parthiv monogram">
   <div className="monogram-sticky">
-   <div className="monogram-copy"><span>余白 · SCROLL STUDY / 001</span><h2>Beyond the<br/><em>surface.</em></h2><p>A quiet study in form, movement and the details behind good systems.</p></div>
+   <div className="monogram-copy"><span>SCROLL STUDY / 001</span><h2>Beyond the<br/><em>surface.</em></h2><p>A quiet study in form, movement and the details behind good systems.</p></div>
    <div className="monogram-stage" ref={host}><div className="monogram-fallback">P</div></div>
-   <div className="monogram-foot"><span>PARTHIV BINISH®</span><span>KEEP SCROLLING TO TURN THE FORM ↓</span><span>立体 · 3D</span></div>
+   <div className="monogram-foot"><span>PARTHIV BINISH®</span><span>KEEP SCROLLING TO TURN THE FORM ↓</span><span>FORM · 3D</span></div>
   </div>
  </section>;
 }
