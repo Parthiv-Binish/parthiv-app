@@ -1,65 +1,7 @@
-import { useState } from 'react';
-import { ArrowUpRight, ArrowRight, Github, Menu, X } from 'lucide-react';
-
+import { ArrowDownRight, ArrowUpRight, Github, MoveUpRight } from 'lucide-react';
 const projects = [
-  { id:'01', name:'VALO Community', field:'COMMUNITY / PRODUCT', copy:'Exploring a digital space for shared interests, participation, and connection.', theme:'valo', stamp:'V', detail:'COMMUNITY' },
-  { id:'02', name:'NetPulse', field:'NETWORKS / SYSTEMS', copy:'A dashboard concept focused on making network information easier to read and respond to.', theme:'netpulse', stamp:'NP', detail:'NETWORK STATUS' },
-  { id:'03', name:'GreenGrid Solar', field:'WEB / SUSTAINABILITY', copy:'A web concept exploring how clean-energy information can be presented more clearly.', theme:'greengrid', stamp:'G', detail:'SOLAR / ENERGY' }
-];
-
-export default function App() {
-  const [menu,setMenu] = useState(false);
-  return <div className="portfolio">
-    <aside className="profile">
-      <div className="profile-top"><a className="monogram" href="#home">PB<span>®</span></a><span className="availability"><i/> AVAILABLE FOR CONVERSATIONS</span></div>
-      <div className="profile-main" id="home">
-        <p className="micro">HELLO, I'M</p>
-        <h1>Parthiv<br/><span>Binish.</span></h1>
-        <p className="role">Technology professional<br/>with a builder’s mindset.</p>
-        <p className="bio">I’m interested in how technology works, how products come together, and how thoughtful design makes complex things feel simple.</p>
-        <a className="profile-cta" href="#work">Explore selected work <ArrowRight size={16}/></a>
-      </div>
-      <div className="profile-bottom">
-        <div className="profile-meta"><span>BASED IN</span><b>Hyderabad, India</b></div>
-        <div className="profile-meta"><span>FOCUS</span><b>Technology · Product · Web</b></div>
-        <div className="profile-links"><a href="https://github.com/Parthiv-Binish" target="_blank" rel="noreferrer"><Github size={16}/> GITHUB <ArrowUpRight size={13}/></a><a href="#contact">CONTACT <ArrowUpRight size={13}/></a></div>
-        <span className="copyright">© 2026 PARTHIV BINISH</span>
-      </div>
-    </aside>
-
-    <main className="content">
-      <header className="content-header">
-        <span className="header-index">PORTFOLIO <b>—</b> 2026</span>
-        <button className="mobile-menu" onClick={()=>setMenu(!menu)} aria-label="Toggle menu">{menu?<X/>:<Menu/>}</button>
-        <nav className={menu?'content-nav open':'content-nav'}><a href="#work" onClick={()=>setMenu(false)}>Work <sup>01</sup></a><a href="#about" onClick={()=>setMenu(false)}>About <sup>02</sup></a><a href="#contact" onClick={()=>setMenu(false)}>Contact <sup>03</sup></a></nav>
-      </header>
-
-      <section className="work-area" id="work">
-        <div className="section-heading"><div><span className="section-no">01 / SELECTED WORK</span><h2>Some things<br/>I’ve been making<span>.</span></h2></div><p>Projects and explorations<br/>across a few areas of interest.</p></div>
-        <div className="work-stack">
-          {projects.map(p=><article className="work-card" key={p.id}>
-            <div className={'work-art '+p.theme}>
-              <span className="art-index">{p.id} / FIELD NOTE</span>
-              {p.theme==='valo'&&<><div className="valo-orbit"/><div className="valo-core">V<span>+</span></div><div className="valo-caption">FIND YOUR PEOPLE.</div></>}
-              {p.theme==='netpulse'&&<><div className="pulse-top">LIVE SYSTEM / OVERVIEW</div><div className="pulse-line"><i/><i/><i/><i/><i/><i/><i/><i/><i/></div><div className="pulse-data"><b>99.8<span>%</span></b><small>NETWORK HEALTH</small></div><div className="pulse-bottom">LATENCY <b>12 MS</b> &nbsp; UPTIME <b>30D</b></div></>}
-              {p.theme==='greengrid'&&<><div className="sun-disc"/><div className="solar-panel"><i/><i/><i/><i/><i/><i/><i/><i/><i/></div><div className="green-word">POWER<br/>A BETTER<br/>TOMORROW.</div></>}
-            </div>
-            <div className="work-description"><div className="work-title-line"><span className="work-field">{p.field}</span><span className="work-id">{p.id}</span></div><h3>{p.name}</h3><p>{p.copy}</p><span className="work-type">{p.detail}</span></div>
-          </article>)}
-        </div>
-        <div className="work-end"><span>END OF CURRENT INDEX</span><span>MORE TO COME ↘</span></div>
-      </section>
-
-      <section className="about-area" id="about">
-        <div className="section-no">02 / A LITTLE CONTEXT</div>
-        <div className="about-layout"><h2>From keeping<br/>systems running<br/>to <em>building what’s next.</em></h2><div className="about-text"><p className="about-lead">My perspective comes from both sides of technology: the systems people rely on, and the products they interact with.</p><p>In network operations at Tata Consultancy Services, I’ve developed an appreciation for reliability, careful observation, and clear communication. Alongside that experience, I build and explore ideas across web and product design.</p><p>I hold a Bachelor of Computer Applications and continue to learn by making, experimenting, and improving the details.</p><div className="timeline"><div><span>EDUCATION</span><b>Bachelor of Computer Applications</b></div><div><span>EXPERIENCE</span><b>Tata Consultancy Services · Network Operations</b></div><div><span>INTERESTS</span><b>Product thinking, frontend, systems</b></div></div></div></div>
-      </section>
-
-      <section className="contact-area" id="contact">
-        <span className="section-no">03 / GET IN TOUCH</span>
-        <div className="contact-layout"><h2>Have a good<br/>problem?</h2><div><p>I’m open to interesting conversations, collaborative ideas, and opportunities to keep building.</p><a className="contact-link" href="https://github.com/Parthiv-Binish" target="_blank" rel="noreferrer">Connect on GitHub <ArrowUpRight size={18}/></a></div></div>
-        <footer className="content-footer"><span>PARTHIV BINISH / PERSONAL PORTFOLIO</span><a href="#home">BACK TO TOP ↑</a></footer>
-      </section>
-    </main>
-  </div>;
-}
+{n:'01',name:'CHIRACKAL',type:'PROJECT / DIGITAL',note:'A project in progress. More of the story will appear here as it takes shape.',cls:'chirackal',mark:'C.',tag:'IN PROGRESS'},
+{n:'02',name:'VALO COMMUNITY',type:'COMMUNITY / PRODUCT',note:'Exploring how a digital community can bring people and shared interests together.',cls:'valo',mark:'V',tag:'CONCEPT'},
+{n:'03',name:'GREENGRID SOLAR',type:'WEB / ENERGY',note:'A web exploration around making clean-energy information easier to understand.',cls:'greengrid',mark:'G',tag:'EXPLORATION'}];
+function Project({p}){return <article className={'project '+p.cls}><div className="project-visual"><span className="project-number">{p.n} — {p.type}</span><span className="project-mark">{p.mark}</span><span className="project-tag">{p.tag}</span><span className="visual-cross">✳</span></div><div className="project-info"><div><h3>{p.name}</h3><p>{p.note}</p></div><span className="project-arrow"><MoveUpRight size={21}/></span></div></article>}
+export default function App(){return <main className="site" id="top"><header className="topbar"><a className="wordmark" href="#top">PARTHIV<span>®</span></a><div className="top-meta"><span>INDEPENDENT TECHNOLOGIST</span><i/><span>HYDERABAD, IN</span></div><a className="top-contact" href="#contact">LET’S TALK <ArrowUpRight size={14}/></a></header><section className="hero"><div className="hero-kicker"><span>PORTFOLIO / 2026</span><span>BUILDING AT THE INTERSECTION OF</span></div><h1>Curiosity<br/>into <span className="hero-outline">creation</span><b>.</b></h1><div className="hero-bottom"><p className="hero-intro">I’m Parthiv Binish — a technology professional drawn to systems, digital products, and the details that make things work.</p><a className="scroll-cue" href="#selected">SCROLL TO EXPLORE <ArrowDownRight size={17}/></a><div className="hero-index">PB<br/>/ 001</div></div><div className="hero-stamp">PB<span>✳</span></div></section><div className="ticker"><div>THINK / BUILD / LEARN / REPEAT / THINK / BUILD / LEARN / REPEAT /&nbsp;</div></div><section className="selected" id="selected"><div className="section-head"><div><span className="eyebrow">01 — SELECTED WORK</span><h2>Things in<br/>the making<span> ↘</span></h2></div><p>A collection of projects, ideas<br/>and experiments along the way.</p></div><div className="project-grid">{projects.map(p=><Project key={p.n} p={p}/>)}</div></section><section className="manifesto" id="about"><span className="eyebrow">02 — THE PERSON BEHIND THE PIXELS</span><div className="manifesto-grid"><h2>Good work<br/>starts with<br/><em>good questions.</em></h2><div className="manifesto-copy"><p className="manifesto-lead">I like understanding what happens behind the screen just as much as what happens on it.</p><p>Working in network operations at Tata Consultancy Services has shaped how I think about reliability, troubleshooting, and the systems people depend on. Outside that, I explore web experiences and product ideas by building and learning hands-on.</p><div className="facts"><div><span>NOW</span><b>Network Operations · TCS</b></div><div><span>STUDIED</span><b>Bachelor of Computer Applications</b></div><div><span>INTO</span><b>Technology / Product / Design</b></div></div></div></div></section><section className="contact" id="contact"><div className="contact-top"><span className="eyebrow">03 — YOUR TURN</span><span>HAVE SOMETHING IN MIND?</span></div><h2>Let’s make<br/><em>it matter.</em><a href="https://github.com/Parthiv-Binish" target="_blank" rel="noreferrer" aria-label="GitHub"><ArrowUpRight size={38}/></a></h2><div className="contact-foot"><span>PARTHIV BINISH © 2026</span><a href="https://github.com/Parthiv-Binish" target="_blank" rel="noreferrer"><Github size={15}/> GITHUB <ArrowUpRight size={13}/></a><a href="#top">BACK TO TOP ↑</a></div></section></main>}
