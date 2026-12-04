@@ -69,80 +69,45 @@ function ScrollMonogram(){
     orb.position.set(Math.cos(angle)*3.05,Math.sin(angle)*2.1,-.25);
     scene.add(orb); orbs.push(orb);
    }
-   // Procedural Japanese garden assets: sculpted branches, blossom clusters,
-   // bamboo, moss stones, distant mountains and a gentle petal drift.
-   const garden=new THREE.Group(); scene.add(garden);
-   const barkMat=new THREE.MeshStandardMaterial({color:0x393936,roughness:.96});
+   // Minimal sakura animation: floating blossoms and drifting petals only.
+   const flowerGroup=new THREE.Group(); scene.add(flowerGroup);
    const blossomMats=[
     new THREE.MeshStandardMaterial({color:0xe5e2d9,roughness:.78}),
     new THREE.MeshStandardMaterial({color:0xb8b4ac,roughness:.78}),
     new THREE.MeshStandardMaterial({color:0xf1eee6,roughness:.76})
    ];
    const centerMat=new THREE.MeshStandardMaterial({color:0x9e4335,roughness:.7});
-   const petalGeo=new THREE.SphereGeometry(1,9,7);
-   function blossom(x,y,z,scale=1){
-    const cluster=new THREE.Group(); cluster.position.set(x,y,z); cluster.scale.setScalar(scale);
+   const petalGeo=new THREE.SphereGeometry(1,10,8);
+   const flowerClusters=[];
+   function blossom(x,y,z,scale=1,phase=0){
+    const cluster=new THREE.Group();
+    cluster.position.set(x,y,z); cluster.scale.setScalar(scale);
     for(let j=0;j<5;j++){
-     const a=j/5*Math.PI*2;
+     const angle=j/5*Math.PI*2;
      const petal=new THREE.Mesh(petalGeo,blossomMats[j%blossomMats.length]);
-     petal.position.set(Math.cos(a)*.105,Math.sin(a)*.105,0);
-     petal.scale.set(.105,.062,.035); petal.rotation.z=a;
+     petal.position.set(Math.cos(angle)*.105,Math.sin(angle)*.105,0);
+     petal.scale.set(.105,.062,.035); petal.rotation.z=angle;
      cluster.add(petal);
     }
     const core=new THREE.Mesh(new THREE.SphereGeometry(.045,8,6),centerMat);
-    core.position.z=.045; cluster.add(core); garden.add(cluster);
+    core.position.z=.045; cluster.add(core);
+    flowerGroup.add(cluster);
+    flowerClusters.push({mesh:cluster,phase,baseScale:scale});
    }
-   function branch(points,radius){
-    const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));
-    const mesh=new THREE.Mesh(new THREE.TubeGeometry(curve,28,radius,7,false),barkMat);
-    garden.add(mesh);
-   }
-   // A sweeping old sakura limb frames the monogram without obscuring it.
-   branch([[-4.5,-2.6,-1.4],[-3.9,-1.3,-1.1],[-3.15,.05,-1.2],[-2.1,1.25,-1.25],[-.9,2.05,-1.4]],.105);
-   branch([[-3.25,.0,-1.2],[-3.7,.9,-1.1],[-3.8,1.65,-1.2],[-3.45,2.35,-1.35]],.055);
-   branch([[-2.55,.75,-1.25],[-1.8,.55,-1.25],[-1.25,.72,-1.3],[-.75,1.25,-1.35]],.05);
-   branch([[-1.95,1.2,-1.3],[-1.6,1.8,-1.35],[-1.2,2.15,-1.4]],.035);
-   [[-3.9,1.7],[-3.45,2.35],[-2.95,.9],[-2.3,1.5],[-1.45,2.12],[-.95,1.3],[-3.05,-.05]].forEach((p,i)=>blossom(p[0],p[1],-1.05,(i%3===0)?1.05:.78));
-   // Bamboo grove at the far edge: segmented green canes and fine leaves.
-   const bambooMat=new THREE.MeshStandardMaterial({color:0x525b54,roughness:.88});
-   const bambooJointMat=new THREE.MeshStandardMaterial({color:0xaaa99f,roughness:.88});
-   for(let i=0;i<5;i++){
-    const x=3.5+i*.22, height=3.3+(i%3)*.45;
-    const cane=new THREE.Mesh(new THREE.CylinderGeometry(.045,.075,height,8),bambooMat);
-    cane.position.set(x,-.65,-1.9); cane.rotation.z=(i-2)*.045; garden.add(cane);
-    for(let j=1;j<5;j++){
-     const y=-.65-height/2+j*(height/5);
-     const joint=new THREE.Mesh(new THREE.TorusGeometry(.052,.012,5,10),bambooJointMat);
-     joint.position.set(x,y,-1.9); garden.add(joint);
-    }
-    for(let j=0;j<3;j++){
-     const leaf=new THREE.Mesh(new THREE.ConeGeometry(.035,.62,5),bambooMat);
-     leaf.position.set(x+(j-1)*.22,.8+j*.2,-1.85); leaf.rotation.z=(j-1)*.75; garden.add(leaf);
-    }
-   }
-   // Moss-covered stones anchor the lower edge of the composition.
-   const stoneMat=new THREE.MeshStandardMaterial({color:0x77766f,roughness:1});
-   const mossMat=new THREE.MeshStandardMaterial({color:0x96958b,roughness:1});
-   for(let i=0;i<4;i++){
-    const stone=new THREE.Mesh(new THREE.IcosahedronGeometry(.38+(i%2)*.12,1),stoneMat);
-    stone.position.set(-3.4+i*2.05,-2.35,-.9); stone.scale.set(1.25,.62,.8); garden.add(stone);
-    const moss=new THREE.Mesh(new THREE.SphereGeometry(.19,8,6),mossMat);
-    moss.position.set(stone.position.x+.08,-2.12,-.62); moss.scale.set(1.4,.34,.8); garden.add(moss);
-   }
-   // Layered mountain silhouettes, kept low-contrast behind the 3D letter.
-   const mountainMat=new THREE.MeshStandardMaterial({color:0x414542,roughness:1,flatShading:true});
-   for(let i=0;i<4;i++){
-    const mountain=new THREE.Mesh(new THREE.ConeGeometry(1.55+(i%2)*.5,2.5+(i%3)*.35,5),mountainMat);
-    mountain.position.set(-4.3+i*2.8,-1.15,-4.8-i*.15); mountain.rotation.y=.3+i*.6; garden.add(mountain);
-   }
-   // Individual petals float through the scene with gentle, non-linear motion.
+   [
+    [-3.65,1.65,-1.1,.9],[-2.75,.9,-1.25,.72],[-1.75,2.0,-1.45,.82],
+    [2.85,1.75,-1.35,.88],[3.55,.85,-1.5,.72],[2.55,-.45,-1.2,.68],
+    [-3.4,-1.05,-.95,.66],[3.45,-1.65,-1.2,.78],[-1.8,-1.75,-1.35,.62],
+    [.95,2.15,-1.6,.58]
+   ].forEach((p,i)=>blossom(p[0],p[1],p[2],p[3],i*.8));
+   // Individual sakura petals drift slowly across the frame.
    const driftPetals=[];
    const driftGeo=new THREE.SphereGeometry(1,8,6);
    const driftMat=new THREE.MeshStandardMaterial({color:0xe2ded5,roughness:.7,side:THREE.DoubleSide});
-   for(let i=0;i<26;i++){
+   for(let i=0;i<30;i++){
     const petal=new THREE.Mesh(driftGeo,driftMat);
     petal.scale.set(.075,.032,.012);
-    petal.position.set(-4.8+(i%9)*1.2,-2.8+((i*7)%13)*.43,-.1-((i%4)*.55));
+    petal.position.set(-4.8+(i%10)*1.05,-2.8+((i*7)%13)*.43,-.1-((i%4)*.55));
     petal.rotation.z=i*.7; scene.add(petal);
     driftPetals.push({mesh:petal,seed:i});
    }
@@ -177,7 +142,7 @@ function ScrollMonogram(){
      mesh.rotation.z += .008+(seed%3)*.002;
      if(mesh.position.y < -3.1){ mesh.position.y=3.1; mesh.position.x=-4.8+(seed%9)*1.2; }
     });
-    garden.rotation.y=Math.sin(p*Math.PI)*.025;
+    flowerClusters.forEach(({mesh,phase,baseScale})=>{\n     mesh.rotation.z=Math.sin(p*2.2+phase)*.12;\n     const bloom=1+Math.sin(p*2.8+phase)*.045;\n     mesh.scale.setScalar(baseScale*bloom);\n    });
 
     letter.position.x=-.12+Math.sin(p*Math.PI)*.72;
     letter.position.y=(p-.5)*1.05;
