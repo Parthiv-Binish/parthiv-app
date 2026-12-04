@@ -642,3 +642,185 @@ html,body,.resume-site { background:var(--paper)!important; color:var(--ink)!imp
 @media(prefers-reduced-motion:reduce) {
  .aero-project,.skill-card,.approach-steps article,.project-art .valo-window,.project-art .browser-window,.project-art .face-frame { transition:none!important; transform:none!important; }
 }
+
+
+/* D.A.D.-informed art direction: monochrome editorial, ink landscape, restrained vermilion */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap');
+:root{
+ --paper:#f4f2ec;--ink:#171715;--muted:#77766f;--line:#d5d2c9;
+ --accent:#9e4335;--wash:#e9e7df;--sakura:#aaa99f;
+}
+html,body,.resume-site{background:var(--paper)!important;color:var(--ink)!important}
+body{font-family:'Manrope','DM Sans',sans-serif!important}
+h1,h2,h3,h4,.brand,.intro-copy,.aero-project-title h3,.approach-steps h3,.exp-content h3,.education-detail h3{
+ font-family:'Manrope','DM Sans',sans-serif!important
+}
+.nav{height:82px;padding:0 7.2%;border-color:var(--line)!important;background:var(--paper)}
+.brand{font-size:25px;letter-spacing:-.12em}
+.brand span{color:var(--accent)!important}
+.nav-role,.hero-kicker,.eyebrow,.intro-label,.hero-note,.aero-project-meta,.all-code>span,.exp-top,.tools-heading,.education-detail>span,.education-detail small,.monogram-copy>span,.monogram-foot{
+ font-family:'Space Mono',monospace!important;letter-spacing:.09em
+}
+.nav-role{color:#88867e}
+.nav nav a{font-size:11px;color:#5d5c56}
+.nav nav a:hover,.nav-cta:hover{color:var(--accent)!important}
+.nav-cta{border:1px solid var(--ink)!important;color:var(--ink)!important;border-radius:0;padding:11px 15px}
+.nav-cta:hover{background:var(--ink)!important;color:var(--paper)!important}
+.aero-hero{
+ min-height:calc(100svh - 82px);padding:12vh 9% 25px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+ background:var(--paper)!important;isolation:isolate;position:relative
+}
+.aero-hero:before{
+ content:'';position:absolute;z-index:-1;right:7%;top:12%;width:min(38vw,490px);aspect-ratio:1;
+ background:radial-gradient(ellipse at 50% 55%,#aaa99f30 0 13%,transparent 14%),
+ radial-gradient(ellipse at 42% 45%,#77766f17 0 24%,transparent 54%),
+ radial-gradient(ellipse at 70% 65%,#aaa99f18 0 28%,transparent 60%);
+ filter:blur(14px);pointer-events:none
+}
+.aero-hero:after{content:'静';font:400 clamp(180px,32vw,430px)/1 'Noto Serif JP',serif;color:#171715;opacity:.035;right:7%;top:5%;z-index:-1}
+.hero-kicker{font-size:9px;color:#77766f!important;margin-bottom:48px}
+.live-dot{background:var(--accent)!important;box-shadow:0 0 0 4px #9e43351c}
+.aero-hero h1{
+ font:700 clamp(64px,10.4vw,148px)/.88 'Manrope',sans-serif!important;letter-spacing:-.105em!important;
+ max-width:1100px;margin:0;color:var(--ink);text-wrap:balance
+}
+.aero-hero h1 em{font-style:normal;color:var(--accent)!important}
+.hero-period{color:var(--accent)!important}
+.hero-bottom{width:min(100%,980px);display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-top:55px}
+.hero-bottom p{font-size:13px;line-height:1.9;color:#68675f;max-width:390px;margin:0}
+.round-link{font:600 10px 'Space Mono',monospace;display:flex;align-items:center;gap:18px;white-space:nowrap}
+.round-link span{width:42px;height:42px;border:1px solid #aaa79d;border-radius:50%;display:grid;place-items:center;transition:all .35s}
+.round-link:hover span{background:var(--accent)!important;border-color:var(--accent)!important;transform:rotate(45deg)}
+.hero-note{width:100%;margin-top:75px;padding-top:15px;border-top:1px solid var(--line);color:#8a887f!important;display:flex;justify-content:space-between;font-size:8px}
+.hero-note span:first-child:before{content:'東京 · ';color:var(--accent)}
+.scroll-monogram{height:230vh;background:#171715!important;color:#f4f2ec}
+.monogram-sticky{background:#171715!important;min-height:650px}
+.monogram-copy{left:9%;top:21%;max-width:370px}
+.monogram-copy>span,.monogram-foot{color:#aaa99f!important}
+.monogram-copy h2{font:700 clamp(56px,7vw,96px)/.9 'Manrope',sans-serif!important;letter-spacing:-.09em;margin:32px 0 20px}
+.monogram-copy h2 em{font-style:normal;color:#b6b4aa!important}
+.monogram-copy p{color:#aaa99f;font-size:12px;line-height:1.9}
+.monogram-foot{left:9%;right:9%;border-color:#44433e;font-size:8px}
+.monogram-stage:before,.monogram-stage:after{border-color:#d9d6ca1a}
+.monogram-fallback{color:#b6b4aa!important}
+.intro-band{padding:80px 9%;background:#e9e7df!important;display:grid;grid-template-columns:.55fr 1.45fr;gap:7%}
+.intro-label{font-size:9px;color:#8a887f}
+.intro-copy{font:500 clamp(25px,3.4vw,43px)/1.32 'Manrope',sans-serif!important;letter-spacing:-.055em;color:#252521}
+.intro-copy strong{text-decoration-color:var(--accent)!important;text-decoration-thickness:2px}
+.work-section,.experience-section,.skills-section{padding:130px 9%}
+.aero-section-head{display:grid;grid-template-columns:1.2fr .8fr;align-items:end;gap:40px;margin-bottom:58px}
+.aero-section-head .eyebrow{color:var(--accent)!important;font-size:9px}
+.aero-section-head h2,.approach-top h2,.education-section h2{
+ font:700 clamp(52px,7vw,92px)/.94 'Manrope',sans-serif!important;letter-spacing:-.09em;margin:28px 0 0
+}
+.aero-section-head h2 em,.approach-top h2 em,.education-section h2 em{font-style:normal;color:#8c8b82!important}
+.aero-section-head>p,.approach-top>p{font-size:12px;line-height:1.9;color:#77766f;max-width:340px;margin:0 0 6px}
+.aero-project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 28px}
+.aero-project{min-width:0}
+.project-art{height:clamp(260px,34vw,470px);border-radius:0!important;overflow:hidden}
+.valo{background:#dcdad2!important}.vision{background:#d5d8d1!important}.browser{background:#ded9d0!important}
+.project-art:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(145deg,#ffffff20,transparent 45%,#17171512)}
+.aero-project-meta{color:#85837a!important;font-size:8px;margin-top:17px}
+.aero-project-title h3{font-size:clamp(23px,2.5vw,32px);letter-spacing:-.065em}
+.aero-project-title a{border:1px solid var(--line)!important;border-radius:50%;width:38px;height:38px;display:grid;place-items:center}
+.aero-project>p{font-size:11px;color:#77766f;line-height:1.8;max-width:460px}
+.project-tags span{border:1px solid #d6d3ca!important;color:#77766f!important;border-radius:0;padding:7px 9px;font:8px 'Space Mono',monospace}
+.aero-project:hover{transform:translateY(-5px)!important}
+.all-code{border-top:1px solid var(--line);margin-top:60px;padding-top:20px}
+.all-code>span{color:#89877e}
+.all-code a{font:600 10px 'Space Mono',monospace}
+.approach-section{padding:120px 9%;background:#e9e7df!important}
+.approach-top{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:20px}
+.approach-top .eyebrow{grid-column:1/-1;color:var(--accent)!important}
+.approach-top h2{margin:0}
+.approach-top>p{justify-self:end}
+.approach-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:85px}
+.approach-steps article{border-top:1px solid #c9c6bc!important;padding:18px 0 0}
+.approach-steps article>span{font:9px 'Space Mono',monospace;color:var(--accent)}
+.approach-steps h3{font-size:25px;letter-spacing:-.06em;margin:28px 0 10px}
+.approach-steps h3 svg{float:right;color:#8c8b82}
+.approach-steps p{font-size:11px;line-height:1.8;color:#77766f;max-width:260px}
+.experience-card{background:#eeece5!important;border:1px solid #d8d5cc!important;border-radius:0!important;padding:36px}
+.exp-top{color:#77766f!important}
+.exp-current{color:var(--accent)!important}
+.exp-current i{background:var(--accent)!important}
+.exp-content{padding:35px 0}
+.exp-content>div:first-child h3{font:700 32px 'Manrope',sans-serif!important;letter-spacing:-.07em}
+.exp-content>div:first-child h4{color:var(--accent)!important}
+.exp-side{border-color:#d5d2c9!important}
+.tools-panel{background:transparent!important;border:0!important;border-top:1px solid #d5d2c9!important;padding:25px 0 0!important}
+.tools-heading>span:first-child{color:var(--accent)}
+.tools-grid{gap:0 25px}
+.tool-item{border-color:#d5d2c9!important}
+.tool-item b{font-family:'Manrope',sans-serif!important}
+.skills-section{background:var(--paper)!important}
+.skill-card{background:transparent!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;padding:24px 4px;min-height:170px}
+.skill-card>svg{color:var(--accent)!important}
+.skill-card h3{font-size:17px}
+.skill-card p{font-size:11px;color:#77766f}
+.education-section{padding:110px 9%;background:#e9e7df!important}
+.education-section h2{font-size:clamp(50px,6vw,78px)!important}
+.education-detail{border-left:1px solid #c9c6bc;padding-left:35px}
+.education-detail>span{color:var(--accent)!important}
+.education-detail h3{font-size:25px;letter-spacing:-.06em}
+.education-detail p,.education-detail small{color:#77766f!important}
+.education-cert{border-color:#c9c6bc!important;color:var(--accent)!important}
+.education-section:after{color:var(--accent)!important;opacity:.12}
+.aero-contact{background:#171715!important;color:#f4f2ec!important;padding:100px 9% 26px}
+.aero-contact .eyebrow{color:#aaa99f!important}
+.aero-contact h2{font:700 clamp(62px,9vw,120px)/.9 'Manrope',sans-serif!important;letter-spacing:-.1em;margin:60px 0 50px}
+.aero-contact h2 em{font-style:normal;color:#b6b4aa!important}
+.aero-contact .contact-bottom{border-bottom:1px solid #44433e;padding-bottom:65px}
+.aero-contact .contact-bottom p{color:#aaa99f;font-size:12px;line-height:1.9}
+.contact-button{background:#f4f2ec!important;color:#171715!important;border:1px solid #f4f2ec!important;border-radius:0!important}
+.contact-button:hover{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important}
+.secondary-contact{background:transparent!important;color:#f4f2ec!important;border-color:#77766f!important}
+.aero-contact footer{border-color:#44433e!important;color:#aaa99f!important}
+.motion-ready{transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+@media(max-width:800px){
+ .nav{padding:0 5%;gap:20px}.aero-hero{padding:11vh 6% 25px;min-height:calc(92svh - 62px)}
+ .aero-hero h1{font-size:clamp(58px,11vw,90px)!important}
+ .hero-bottom{margin-top:42px}.hero-note{margin-top:55px}
+ .work-section,.experience-section,.skills-section,.approach-section,.education-section,.aero-contact{padding-left:6%;padding-right:6%}
+ .intro-band{padding:65px 6%}
+ .aero-section-head{gap:25px}
+}
+@media(max-width:600px){
+ .nav{height:64px}.nav nav{gap:12px}.nav nav a{font-size:9px}
+ .aero-hero{min-height:calc(92svh - 64px);padding:75px 6% 22px}
+ .hero-kicker{font-size:7px;margin-bottom:38px}
+ .aero-hero h1{font-size:clamp(52px,13vw,76px)!important;letter-spacing:-.09em!important}
+ .hero-bottom{align-items:flex-start;flex-direction:column;gap:25px;margin-top:35px}
+ .hero-bottom p{font-size:11px;max-width:330px}
+ .hero-note{font-size:6px;gap:8px;flex-wrap:wrap;margin-top:45px}
+ .hero-note span:last-child{display:none}
+ .scroll-monogram{height:170vh}.monogram-sticky{min-height:560px}
+ .monogram-copy{left:6%;top:15%}.monogram-copy h2{font-size:48px!important}
+ .monogram-stage{inset:25% -25% 0 -10%;opacity:.85}
+ .monogram-foot{left:6%;right:6%;bottom:18px;font-size:6px}
+ .intro-band{grid-template-columns:1fr;gap:25px;padding:55px 6%}
+ .intro-copy{font-size:26px!important}
+ .work-section,.experience-section,.skills-section,.approach-section,.education-section,.aero-contact{padding-top:75px;padding-bottom:75px}
+ .aero-section-head{display:block;margin-bottom:35px}
+ .aero-section-head h2,.approach-top h2{font-size:52px!important;margin-top:22px}
+ .aero-section-head>p{margin-top:18px}
+ .aero-project-grid{grid-template-columns:1fr;gap:45px}
+ .project-art{height:300px}
+ .approach-top{display:block}.approach-top>p{margin-top:18px}
+ .approach-steps{grid-template-columns:1fr;gap:22px;margin-top:45px}
+ .approach-steps article{padding-top:15px}
+ .approach-steps h3{font-size:23px;margin:18px 0 8px}
+ .experience-card{padding:22px}
+ .exp-content{padding:25px 0}
+ .exp-content>div:first-child h3{font-size:25px!important}
+ .tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .education-section{grid-template-columns:1fr;gap:30px}
+ .education-detail{padding-left:20px}
+ .aero-contact h2{font-size:clamp(54px,12vw,76px)!important;margin:45px 0 35px}
+ .aero-contact .contact-bottom{flex-direction:column;align-items:flex-start;gap:24px}
+ .aero-contact footer{font-size:6px;gap:12px;flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){
+ .aero-hero h1,.hero-kicker,.hero-bottom,.hero-note{animation:none!important}
+ .aero-project,.skill-card,.approach-steps article{transition:none!important}
+}
