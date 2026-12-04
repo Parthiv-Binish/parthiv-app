@@ -1,128 +1,35 @@
-import { useEffect, useRef } from 'react';
-import * as THREE from 'three';
-import { ArrowUpRight, ArrowRight, Github, Linkedin, Code2, MonitorCog, Database, Shield, Network, Layers3, Terminal, Globe2 } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { ArrowDown, ArrowDownRight, ArrowUpRight, Github, Linkedin, Menu, X, Plus, Minus, ExternalLink, Command, MoveUpRight } from 'lucide-react';
 
 const projects = [
- {n:'01',name:'VALO Community',kind:'WEB PLATFORM',year:'2025',desc:'A community platform for discovering Kick and YouTube streamers.',stack:['React','FastAPI','Supabase'],href:'https://github.com/Parthiv-Binish/valo-community',visual:'valo',label:'LIVE COMMUNITY'},
- {n:'02',name:'Face Detection',kind:'COMPUTER VISION',year:'2024',desc:'A Python and OpenCV project exploring real-time face detection.',stack:['Python','OpenCV'],href:'https://github.com/Parthiv-Binish/Face-Detection',visual:'vision',label:'COMPUTER VISION'},
- {n:'03',name:'Utharam Browser',kind:'DESKTOP SOFTWARE',year:'2024',desc:'A desktop browser experiment built with Python.',stack:['Python'],href:'https://github.com/Parthiv-Binish/Utharam-Browser-PyBrowser-',visual:'browser',label:'DESKTOP / PYTHON'},
- {n:'04',name:'Chirackal Ayurveda Hospital & Pharmacy',kind:'DIGITAL TRANSFORMATION / CASE STUDY',year:'2026',desc:'A client discovery and planning study for digitising paper-based hospital and pharmacy operations, from outpatient workflows to prescription-linked and retail dispensing.',stack:['Business discovery','Workflow design','Privacy & access planning'],href:'https://github.com/Parthiv-Binish/Chirackal-Ayurveda-Hospital-Pharmacy-',visual:'clinic',label:'CLIENT STUDY · PLANNING'},
- {n:'05',name:'GreenGrid Solar Platform',kind:'SOLAR OPERATIONS / CASE STUDY',year:'2026',desc:'A feasibility and solution-design study for a connected solar operations platform covering enquiries, project delivery, finance, service workflows and future device monitoring.',stack:['React + TypeScript','FastAPI','PostgreSQL','IoT architecture'],href:'https://github.com/Parthiv-Binish/Kerala-Solar',visual:'solar',label:'SOLUTION DESIGN · PROPOSED'}
+  { n:'01', name:'Chirackal Ayurveda', type:'Digital experience · Healthcare', year:'2026', description:'A digital presence for an Ayurveda hospital and pharmacy, shaped around clarity, trust and easy access to essential information.', tags:['Web design','Frontend','Healthcare'], href:'https://github.com/Parthiv-Binish/Chirackal-Ayurveda-Hospital-Pharmacy-', tone:'cream', mark:'CA', detail:'A service-led website built to make a traditional healthcare institution feel accessible and current.' },
+  { n:'02', name:'Kerala Solar', type:'Energy · Web platform', year:'2026', description:'A solar-focused platform that brings renewable energy information and digital workflows into one clear experience.', tags:['React','Web platform','Energy'], href:'https://github.com/Parthiv-Binish/Kerala-Solar', tone:'blue', mark:'KS', detail:'A digital project exploring how people discover and engage with solar energy solutions.' },
+  { n:'03', name:'VALO Community', type:'Community · Product', year:'2025', description:'A community platform for discovering Kick and YouTube streamers, with a focus on finding creators and connecting audiences.', tags:['React','FastAPI','Supabase'], href:'https://github.com/Parthiv-Binish/valo-community', tone:'ink', mark:'VC', detail:'A full-stack community product connecting streamer discovery with a modern web interface.' },
+  { n:'04', name:'Face Detection', type:'Computer vision · Exploration', year:'2024', description:'An applied computer-vision project exploring face detection and recognition workflows.', tags:['Python','OpenCV','Computer vision'], href:'https://github.com/Parthiv-Binish/Face-Detection', tone:'sand', mark:'FD', detail:'A practical exploration of image processing and computer vision.' },
+  { n:'05', name:'Utharam Browser', type:'Desktop · Software', year:'2024', description:'A desktop browser experiment built with Python, focused on creating a lightweight browsing experience.', tags:['Python','Desktop'], href:'https://github.com/Parthiv-Binish/Utharam-Browser-PyBrowser-', tone:'paper', mark:'UB', detail:'A hands-on desktop software project.' }
 ];
-const tools=[['ThousandEyes','Network assurance'],['Cisco DNA Center','Network management'],['Cisco vManage','SD-WAN management'],['Datadog','Observability'],['Nagios Core','Infrastructure monitoring'],['ServiceNow','IT service management'],['Liebert SiteScan Web','Data centre monitoring'],['EcoStruxure IT DCE','Data centre infrastructure'],['Infoblox','DNS · DHCP · IPAM']];
-const skillGroups=[
- {icon:Code2,title:'Programming & frontend',items:'C · C++ · JavaScript · Python · PHP · HTML · CSS · React'},
- {icon:MonitorCog,title:'Backend & frameworks',items:'Node.js · NestJS · FastAPI · Django · Flutter · MERN stack'},
- {icon:Database,title:'Databases & developer tools',items:'MySQL · MongoDB · PostgreSQL · Supabase · Redis · Git · VS Code · Android Studio'},
- {icon:Shield,title:'Systems & security',items:'Linux administration · Cybersecurity fundamentals · Cyber Security Analytics'}
+const tools = ['ThousandEyes','Cisco DNA Center','Cisco vManage','Datadog','Nagios Core','ServiceNow','Liebert SiteScan Web','EcoStruxure IT DCE','Infoblox'];
+const skills = [
+ ['Development','JavaScript','Python','C / C++','PHP','React','Node.js','NestJS','FastAPI','Django','Flutter'],
+ ['Data & infrastructure','PostgreSQL','MySQL','MongoDB','Supabase','Redis','Linux','Git'],
+ ['Network operations','Incident management','Network monitoring','Troubleshooting coordination','Service restoration','Vendor & site coordination']
 ];
-const steps=[['01','Understand','Start with the problem, the people and the context.'],['02','Explore','Connect ideas across systems, software and experience.'],['03','Build','Turn a clear direction into something useful and real.']];
-function External({href,children,className=''}){return <a className={className} href={href} target="_blank" rel="noreferrer">{children}<ArrowUpRight size={15}/></a>}
-function ProjectVisual({type}){return <div className={'project-art '+type}>
- {type==='valo'&&<><div className="art-orbit orbit-one"/><div className="art-orbit orbit-two"/><div className="valo-window"><div className="window-bar"><i/><i/><i/><span>valo / discover</span></div><div className="valo-title">Find your<br/><em>community.</em></div><div className="stream-row"><b>V</b><span/><span/><span/></div><div className="stream-row second"><b>▶</b><span/><span/><span/></div></div><span className="art-index">VC / 001</span></>}
- {type==='vision'&&<><div className="scan-grid"/><div className="face-frame"><i/><i/><i/><i/><div className="face-oval"/></div><div className="scan-line"/><span className="vision-label">DETECTION / ACTIVE</span><span className="art-index">CV / 002</span></>}
- {type==='browser'&&<><div className="browser-window"><div className="window-bar"><i/><i/><i/><span>utharam://home</span></div><div className="browser-mark">U<span>.</span></div><div className="browser-lines"><i/><i/><i/></div><div className="browser-search">Search or enter address <ArrowUpRight size={12}/></div></div><span className="art-index">UB / 003</span></>}
- {type==='clinic'&&<><div className="clinic-sheet"><span>CHIRACKAL / CARE SYSTEMS</span><div className="clinic-cross">+</div><div className="clinic-lines"><i/><i/><i/><i/></div><div className="clinic-record"><b>OP</b><span>CONSULTATION<br/>PHARMACY</span></div></div><span className="art-index">CA / 004</span></>}
- {type==='solar'&&<><div className="solar-grid"/><div className="solar-sun"/><div className="solar-panel"><i/><i/><i/><i/><i/><i/></div><div className="solar-readout"><span>ENERGY / SYSTEMS</span><b>GREEN<br/>GRID</b><small>DESIGN STUDY</small></div><span className="art-index">GS / 005</span></>}
- </div>}
-
-function ScrollMonogram(){
- const host = useRef(null);
- useEffect(()=>{
-  const root=host.current;
-  if(!root) return;
-  let renderer,frame,observer;
-  try{
-   const scene=new THREE.Scene();
-   const camera=new THREE.PerspectiveCamera(34,1,.1,100);
-   camera.position.set(0,0,9.5);
-   renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'high-performance'});
-   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6));
-   renderer.setClearColor(0x000000,0);
-   renderer.outputColorSpace=THREE.SRGBColorSpace;
-   renderer.toneMapping=THREE.ACESFilmicToneMapping;
-   renderer.toneMappingExposure=1.25;
-   renderer.domElement.setAttribute('aria-hidden','true');
-   root.appendChild(renderer.domElement);
-   const shape=new THREE.Shape();
-   shape.moveTo(-1.35,-2.25); shape.lineTo(-1.35,2.25); shape.lineTo(.35,2.25);
-   shape.bezierCurveTo(1.72,2.25,2.28,1.56,2.28,.52);
-   shape.bezierCurveTo(2.28,-.52,1.72,-1.18,.35,-1.18);
-   shape.lineTo(-.28,-1.18); shape.lineTo(-.28,-2.25); shape.closePath();
-   const hole=new THREE.Path();
-   hole.moveTo(.18,-.28); hole.lineTo(.18,1.28); hole.lineTo(.48,1.28);
-   hole.bezierCurveTo(1.12,1.28,1.35,.98,1.35,.5);
-   hole.bezierCurveTo(1.35,.02,1.12,-.28,.48,-.28); hole.closePath();
-   shape.holes.push(hole);
-   const geometry=new THREE.ExtrudeGeometry(shape,{depth:.62,bevelEnabled:true,bevelSegments:5,steps:1,bevelSize:.09,bevelThickness:.09,curveSegments:24});
-   geometry.center();
-   const material=new THREE.MeshStandardMaterial({color:0xf04b32,metalness:.32,roughness:.26});
-   const letter=new THREE.Mesh(geometry,material);
-   scene.add(letter);
-   scene.add(new THREE.HemisphereLight(0xfff1df,0x27232a,2.1));
-   const key=new THREE.DirectionalLight(0xffffff,4.2); key.position.set(-3,5,7); scene.add(key);
-   const rim=new THREE.PointLight(0xff8b68,30,18); rim.position.set(4,-2,4); scene.add(rim);
-   const fill=new THREE.PointLight(0x8796ff,18,16); fill.position.set(-4,-1,-3); scene.add(fill);
-   const resize=()=>{
-    const w=root.clientWidth||window.innerWidth,h=root.clientHeight||window.innerHeight;
-    renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix();
-   };
-   resize(); window.addEventListener('resize',resize);
-   let progress=0,target=0;
-   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-   const onScroll=()=>{
-    const rect=root.getBoundingClientRect();
-    target=reduced?0:THREE.MathUtils.clamp(-rect.top/(rect.height-window.innerHeight),0,1);
-   };
-   window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
-   const tick=()=>{
-    frame=requestAnimationFrame(tick);
-    progress += (target-progress)*.085;
-    const p=progress;
-    letter.rotation.set(.12+Math.sin(p*Math.PI)*.28,-.32+p*1.85,.08+Math.sin(p*Math.PI*2)*.06);
-    letter.position.x=-.12+Math.sin(p*Math.PI)*.72;
-    letter.position.y=(p-.5)*1.05;
-    const s=1+Math.sin(p*Math.PI)*.12; letter.scale.setScalar(s);
-    renderer.render(scene,camera);
-   };
-   tick();
-   return ()=>{
-    cancelAnimationFrame(frame); window.removeEventListener('resize',resize); window.removeEventListener('scroll',onScroll);
-    geometry.dispose(); material.dispose(); renderer.dispose();
-    if(renderer.domElement.parentNode===root) root.removeChild(renderer.domElement);
-   };
-  }catch(e){ root.classList.add('webgl-fallback'); }
- },[]);
- return <section className="scroll-monogram" aria-label="Scroll-driven 3D Parthiv monogram">
-  <div className="monogram-sticky">
-   <div className="monogram-copy"><span>SCROLL STUDY / 001</span><h2>A little<br/>more <em>dimension.</em></h2><p>Systems thinker. Curious builder. Always in motion.</p></div>
-   <div className="monogram-stage" ref={host}><div className="monogram-fallback">P</div></div>
-   <div className="monogram-foot"><span>PARTHIV BINISH®</span><span>KEEP SCROLLING TO TURN THE FORM ↓</span><span>3D / WEBGL</span></div>
-  </div>
- </section>;
-}
-
-export default function App(){
- useEffect(()=>{
-  const targets = document.querySelectorAll('.intro-band, .aero-section-head, .aero-project, .approach-top, .approach-steps article, .experience-card, .skill-card, .education-detail, .aero-contact > h2');
-  targets.forEach((el,index)=>{ el.classList.add('motion-ready'); el.style.setProperty('--motion-delay', (index % 4) * 90 + 'ms'); });
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { targets.forEach(el=>el.classList.add('is-visible')); return; }
-  const observer = new IntersectionObserver(entries=>{
-   entries.forEach(entry=>{ if(entry.isIntersecting){ entry.target.classList.add('is-visible'); observer.unobserve(entry.target); } });
-  },{threshold:0.14,rootMargin:'0px 0px -35px 0px'});
-  targets.forEach(el=>observer.observe(el));
-  return ()=>observer.disconnect();
- },[]);
- return <main className="resume-site" id="top">
- <header className="nav"><a className="brand" href="#top">PB<span>®</span></a><div className="nav-role">ENGINEERING / SYSTEMS / IDEAS</div><nav><a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a></nav><a className="nav-cta" href="#contact">Let’s talk <ArrowUpRight size={14}/></a></header>
- <section className="aero-hero"><div className="hero-kicker"><span className="live-dot"/> INDEPENDENTLY CURIOUS · PROFESSIONALLY TECHNICAL</div><h1>Hey, I’m Parthiv.<br/>I make <em>technology</em><br/>work for people<span className="hero-period">.</span></h1><div className="hero-bottom"><p>Network operations by day, building things by curiosity. I’m interested in the space where reliable systems meet thoughtful software.</p><a href="#work" className="round-link">Explore my work <span><ArrowDownIcon/></span></a></div><div className="hero-note"><span>BASED IN HYDERABAD, INDIA</span><span>SCROLL TO EXPLORE ↓</span><span>AVAILABLE FOR GOOD CONVERSATIONS</span></div></section>
- <ScrollMonogram/>
- <section className="intro-band"><div className="intro-label">A LITTLE BIT<br/>ABOUT MY WORK</div><div className="intro-copy">I work across <strong>enterprise network operations</strong> and <strong>software development</strong> — bringing a practical mindset to complex systems, and a curious one to the things I build.</div></section>
- <section className="work-section aero-work" id="work"><div className="aero-section-head"><div><span className="eyebrow">01 / SELECTED WORK</span><h2>Things I’ve<br/><em>put into the world.</em></h2></div><p>Small collection of experiments and builds. Every project includes a direct link to its source code.</p></div><div className="aero-project-grid">{projects.map(p=><article className={'aero-project '+p.visual} key={p.n}><a className="project-visual-link" href={p.href} target="_blank" rel="noreferrer" aria-label={'Open '+p.name+' source code'}><ProjectVisual type={p.visual}/></a><div className="aero-project-meta"><span>{p.n} / {p.kind}</span><span>{p.year}</span></div><div className="aero-project-title"><h3>{p.name}</h3><a href={p.href} target="_blank" rel="noreferrer" aria-label={'View '+p.name+' on GitHub'}><Github size={17}/><ArrowUpRight size={14}/></a></div><p>{p.desc}</p><div className="project-tags">{p.stack.map(t=><span key={t}>{t}</span>)}</div></article>)}</div><div className="all-code"><span>MORE CODE, MORE EXPERIMENTS</span><External href="https://github.com/Parthiv-Binish">Explore GitHub</External></div></section>
- <section className="approach-section" id="about"><div className="approach-top"><span className="eyebrow">02 / MY APPROACH</span><h2>Curiosity first.<br/><em>Clarity always.</em></h2><p>I like understanding how things work before deciding how they should work better.</p></div><div className="approach-steps">{steps.map(([n,t,d])=><article key={n}><span>{n}</span><h3>{t}<ArrowUpRight size={17}/></h3><p>{d}</p></article>)}</div></section>
- <section className="experience-section aero-experience" id="experience"><div className="aero-section-head"><div><span className="eyebrow">03 / PROFESSIONAL EXPERIENCE</span><h2>Learning from<br/><em>real-world systems.</em></h2></div><p>Enterprise infrastructure teaches you to think clearly, communicate well and stay calm when things matter.</p></div><article className="experience-card"><div className="exp-top"><span>08.2025 — PRESENT</span><span className="exp-current"><i/> CURRENT ROLE</span></div><div className="exp-content"><div><h3>Tata Consultancy Services</h3><h4>Infrastructure Support Engineer · Network Operations · TMNA Project</h4><p>Monitor network health, review alerts and incidents, coordinate with site teams and ISPs/vendors, and support troubleshooting, escalation and service restoration for enterprise connectivity.</p></div><div className="exp-side"><span>THE EVERYDAY</span><b>Observe.<br/>Investigate.<br/>Restore.</b></div></div><div className="tools-panel"><div className="tools-heading"><span>PLATFORMS & TECHNOLOGIES</span><span>TOOLS USED IN THE ENVIRONMENT</span></div><div className="tools-grid">{tools.map(([name,type])=><div className="tool-item" key={name}><b>{name}</b><small>{type}</small></div>)}</div></div></article></section>
- <section className="skills-section" id="skills"><div className="aero-section-head"><div><span className="eyebrow">04 / TOOLKIT</span><h2>Comfortable across<br/><em>the stack.</em></h2></div><p>A growing toolkit across software, data, infrastructure and security fundamentals.</p></div><div className="skills-grid">{skillGroups.map(({icon:Icon,title,items})=><article className="skill-card" key={title}><Icon size={19}/><h3>{title}</h3><p>{items}</p></article>)}</div></section>
- <section className="education-section"><div><span className="eyebrow">05 / LEARNING</span><h2>Built on a<br/><em>curious foundation.</em></h2></div><div className="education-detail"><span>2022 — 2025</span><h3>Bachelor of Computer Applications</h3><p>Mahatma Gandhi University</p><small>St. Joseph’s Academy of Higher Education & Research</small><div className="education-cert">CYBER SECURITY ANALYTICS (CCSA)</div></div></section>
- <section className="contact-section aero-contact" id="contact"><span className="eyebrow">06 / CONTACT</span><h2>Have something<br/>interesting in <em>mind?</em></h2><div className="contact-bottom"><p>For opportunities, collaborations, or a problem worth exploring — I’d be glad to hear from you.</p><div className="contact-links"><External href="https://www.linkedin.com/in/parthiv-binish/" className="contact-button"><Linkedin size={16}/> LinkedIn</External><External href="https://github.com/Parthiv-Binish" className="contact-button secondary-contact"><Github size={16}/> GitHub</External></div></div><footer><span>PARTHIV BINISH © 2026</span><span>MADE WITH CURIOSITY IN INDIA</span><a href="#top">BACK TO TOP ↑</a></footer></section>
- </main>}
-function ArrowDownIcon(){return <ArrowRight size={16}/>}
+const legal = {
+ '/privacy-policy':['Privacy policy','This personal portfolio does not provide user accounts, public posting or a contact form. Hosting providers may process technical request data for delivery and security. If you use the optional AI assistant, your messages are sent to the configured AI service to generate a response. Do not submit sensitive or confidential information. External links have their own privacy practices.'],
+ '/terms':['Terms of use','This website presents professional information and personal projects for general informational purposes. Project details may change. Third-party names and marks belong to their respective owners. The website is provided as available, subject to applicable Indian law.'],
+ '/cookie-policy':['Cookie policy','This portfolio does not intentionally use advertising or analytics cookies. Essential browser storage may be used to remember interface preferences. External websites may use their own cookies.'],
+ '/grievance':['Privacy & grievance contact','For a website, privacy or accessibility concern, contact Parthiv through LinkedIn. Include the relevant page URL and a clear description. This is a personal portfolio and not a user-generated-content hosting service.']
+};
+function Out({href,children,className=''}){return <a className={className} href={href} target="_blank" rel="noreferrer">{children}<ArrowUpRight size={15}/></a>}
+function LegalPage({path}){const [title,body]=legal[path];return <main className="legal-page"><a className="wordmark" href="/">PB<span>®</span></a><a className="back-home" href="/">← Back to portfolio</a><p className="eyebrow">INFORMATION / INDIA</p><h1>{title}</h1><p className="legal-copy">{body}</p><p className="legal-date">Last updated · December 2026</p><footer>© {new Date().getFullYear()} Parthiv Binish <a href="https://www.linkedin.com/in/parthiv-binish/">Contact ↗</a></footer></main>}
+function Assistant(){const [open,setOpen]=useState(false),[messages,setMessages]=useState([]),[value,setValue]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState('');const end=useRef(null);useEffect(()=>end.current?.scrollIntoView({behavior:'smooth'}),[messages,open]);async function send(text){const prompt=text.trim();if(!prompt||busy)return;const next=[...messages,{role:'user',content:prompt}].slice(-10);setMessages(next);setValue('');setBusy(true);setError('');try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:next})});const d=await r.json();if(!r.ok)throw new Error(d.error||'Please try again.');setMessages([...next,{role:'assistant',content:d.reply||'I could not form a response just now.'}]);}catch(e){setError(e.message||'Something went wrong.')}finally{setBusy(false)}}return <div className="assistant"><button className="assistant-launch" onClick={()=>setOpen(!open)} aria-label="Open Katzy assistant">{open?<X/>:<span>K<span className="launch-dot">.</span></span>}</button>{open&&<aside className="assistant-panel"><div className="assistant-head"><div><span className="online-dot"/> KATZY / PORTFOLIO GUIDE</div><button onClick={()=>setOpen(false)} aria-label="Close"><X size={17}/></button></div><div className="assistant-messages"><div className="bot-message">Hey! I’m Katzy. Ask me about Parthiv’s work, experience, tools or projects.</div>{messages.map((m,i)=><div key={i} className={m.role==='user'?'user-message':'bot-message'}>{m.content}</div>)}{busy&&<div className="bot-message">Thinking…</div>}{error&&<p className="chat-error">{error}</p>}<div ref={end}/></div><form className="assistant-input" onSubmit={e=>{e.preventDefault();send(value)}}><input value={value} onChange={e=>setValue(e.target.value)} placeholder="Ask something…" maxLength={1200}/><button disabled={busy||!value.trim()}><ArrowUpRight size={18}/></button></form></aside>}</div>}
+function Project({p}){return <article className={'project project-'+p.tone}><div className="project-art"><div className="art-top"><span>PB / SELECTED WORK</span><span>{p.year}</span></div><div className="art-mark">{p.mark}</div><div className="art-bottom"><span>{p.type}</span><span>0{p.n}</span></div><div className="art-orbit orbit-one"/><div className="art-orbit orbit-two"/></div><div className="project-info"><div className="project-meta"><span>{p.n} / {p.type}</span><span>{p.year}</span></div><h3>{p.name}</h3><p>{p.description}</p><div className="tag-row">{p.tags.map(t=><span key={t}>{t}</span>)}</div><Out href={p.href} className="project-link">Explore project <ArrowUpRight size={16}/></Out></div></article>}
+export default function App(){const path=window.location.pathname.replace(/\/$/,'')||'/';const [menu,setMenu]=useState(false),[active,setActive]=useState('');useEffect(()=>{document.title=(legal[path]?.[0]?legal[path][0]+' — ':'')+'Parthiv Binish';if(legal[path])return;const sections=['about','work','experience','capabilities','contact'];const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)setActive(e.target.id)}),{rootMargin:'-35% 0px -55% 0px'});sections.forEach(id=>{const el=document.getElementById(id);if(el)observer.observe(el)});return()=>observer.disconnect()},[path]);if(legal[path])return <LegalPage path={path}/>;return <><div className="site-shell"><header className="site-header"><a className="wordmark" href="#top">PB<span>®</span></a><div className="header-center">INDEPENDENT DIGITAL PRACTICE <i/> INDIA</div><button className="menu-button" onClick={()=>setMenu(!menu)}>{menu?'CLOSE':'MENU'} {menu?<X size={16}/>:<Menu size={16}/>}</button><nav className={menu?'main-nav nav-visible':'main-nav'}>{[['about','About'],['work','Work'],['experience','Experience'],['capabilities','Capabilities'],['contact','Contact']].map(([id,label])=><a className={active===id?'nav-active':''} href={'#'+id} key={id} onClick={()=>setMenu(false)}>{label}<span>↗</span></a>)}</nav></header>
+<section className="hero" id="top"><div className="hero-kicker"><span>PORTFOLIO / 2026</span><span>NETWORK OPERATIONS × SOFTWARE</span></div><div className="hero-title-wrap"><p className="hero-side-note">A PRACTICAL MINDSET.<br/>A DIGITAL CRAFT.</p><h1>Ideas into<br/><em>working</em> systems<span className="hero-period">.</span></h1><div className="hero-index">PB<br/>001—026</div></div><div className="hero-foot"><p>I'm Parthiv Binish — an IT professional working across enterprise network operations and software development.</p><a href="#work" className="scroll-cue"><span>SCROLL TO EXPLORE</span><ArrowDown size={17}/></a><span className="hero-location">BASED IN INDIA · AVAILABLE FOR SELECT WORK</span></div><div className="hero-stamp">DIGITAL<br/>BUILDER<br/><b>✳</b></div></section>
+<div className="ticker" aria-label="Areas of focus"><div className="ticker-track">{Array.from({length:2}).map((_,i)=><span key={i}>NETWORK OPERATIONS <b>✳</b> SOFTWARE DEVELOPMENT <b>✳</b> DIGITAL PRODUCTS <b>✳</b> SYSTEMS THINKING <b>✳</b> </span>)}</div></div>
+<section className="intro-section" id="about"><div className="section-label"><span>01 / THE PERSON</span><span>ABOUT</span></div><div className="intro-grid"><h2>Curious by nature.<br/><em>Practical by design.</em></h2><div className="intro-copy"><p className="intro-lead">I like understanding how things work — from the infrastructure that keeps businesses connected to the software people use every day.</p><p>Currently working in Network Operations at Tata Consultancy Services on the TMNA project. Alongside enterprise operations, I build independent software projects, explore new technologies and turn ideas into useful digital experiences.</p><a className="text-link" href="#experience">A little more about my work <ArrowDownRight size={16}/></a></div></div><div className="intro-aside"><span>01—</span><p>OBSERVE<br/>UNDERSTAND<br/>MAKE IT WORK</p><span>PB / INDIA</span></div></section>
+<section className="work-section" id="work"><div className="section-label"><span>02 / SELECTED WORK</span><span>PROJECT INDEX · 2024—26</span></div><div className="work-heading"><h2>Things I've<br/><em>put into motion.</em></h2><p>A selection of experiments, products and client-focused builds. Each one started with a problem worth solving.</p></div><div className="project-list">{projects.map(p=><Project key={p.n} p={p}/>)}</div><div className="all-work"><span>MORE EXPERIMENTS & CODE</span><Out href="https://github.com/Parthiv-Binish">Browse GitHub <ArrowUpRight size={16}/></Out></div></section>
+<section className="experience-section" id="experience"><div className="section-label"><span>03 / PROFESSIONAL PRACTICE</span><span>EXPERIENCE</span></div><div className="experience-layout"><div className="experience-heading"><p className="eyebrow">CURRENT ROLE / AUG 2025—NOW</p><h2>Keeping<br/>systems<br/><em>connected.</em></h2><div className="experience-number">01</div></div><div className="experience-detail"><div className="company-line"><span className="company-monogram">TCS</span><div><h3>Tata Consultancy Services</h3><p>Infrastructure Support Engineer · Network Operations</p></div><span className="current-pill"><i/> CURRENT</span></div><p className="experience-description">Working on the TMNA project, supporting enterprise network operations through monitoring, incident handling, troubleshooting coordination and service restoration.</p><div className="responsibility-list"><div><span>01</span>Monitor network health, alerts and incidents</div><div><span>02</span>Coordinate with site teams, ISPs and vendors</div><div><span>03</span>Support escalation, troubleshooting and restoration</div></div><h4>TOOLS IN THE DAILY MIX</h4><div className="tool-cloud">{tools.map((t,i)=><span key={t}><small>0{i+1}</small>{t}</span>)}</div></div></div></section>
+<section className="capabilities-section" id="capabilities"><div className="section-label"><span>04 / CAPABILITIES</span><span>TOOLS OF THE TRADE</span></div><div className="capabilities-heading"><h2>Different layers.<br/><em>One connected view.</em></h2><p>From writing interfaces to understanding the infrastructure underneath them.</p></div><div className="capability-list">{skills.map(([title,...items],i)=><article className="capability" key={title}><div className="capability-number">0{i+1}</div><div className="capability-title"><h3>{title}</h3><span>{items.length.toString().padStart(2,'0')} AREAS</span></div><div className="capability-tags">{items.map(item=><span key={item}>{item}</span>)}</div><Plus className="capability-plus" size={19}/></article>)}</div><div className="education-line"><span>EDUCATION / 2022—2025</span><div><strong>Bachelor of Computer Applications</strong><p>Mahatma Gandhi University · St. Joseph’s Academy of Higher Education & Research</p></div><span>CCSA / CYBER SECURITY ANALYTICS</span></div></section>
+<section className="contact-section" id="contact"><div className="section-label"><span>05 / NEXT CHAPTER</span><span>CONTACT</span></div><div className="contact-main"><p className="eyebrow">HAVE SOMETHING IN MIND?</p><h2>Let's make<br/><em>it happen.</em></h2><a className="contact-cta" href="mailto:parthiv.binish@gmail.com">Start a conversation <MoveUpRight size={20}/></a></div><div className="contact-bottom"><p>Open to interesting opportunities, thoughtful collaborations and conversations about technology.</p><div className="social-links"><Out href="https://www.linkedin.com/in/parthiv-binish/"><Linkedin size={16}/> LINKEDIN</Out><Out href="https://github.com/Parthiv-Binish"><Github size={16}/> GITHUB</Out></div></div></section>
+<footer className="site-footer"><a className="wordmark" href="#top">PB<span>®</span></a><span>BUILT WITH INTENTION · INDIA</span><div className="footer-links"><a href="/privacy-policy">PRIVACY</a><a href="/terms">TERMS</a><a href="/cookie-policy">COOKIES</a><a href="/grievance">CONTACT / GRIEVANCE</a></div><span>© {new Date().getFullYear()} PARTHIV BINISH</span><a className="to-top" href="#top">BACK TO TOP ↑</a></footer></div><Assistant/></>}
