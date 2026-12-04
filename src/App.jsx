@@ -52,13 +52,27 @@ function ScrollMonogram(){
    shape.holes.push(hole);
    const geometry=new THREE.ExtrudeGeometry(shape,{depth:.62,bevelEnabled:true,bevelSegments:5,steps:1,bevelSize:.09,bevelThickness:.09,curveSegments:24});
    geometry.center();
-   const material=new THREE.MeshStandardMaterial({color:0xd98e9c,metalness:.32,roughness:.26});
+   const material=new THREE.MeshStandardMaterial({color:0x9db9b0,metalness:.72,roughness:.2});
    const letter=new THREE.Mesh(geometry,material);
    scene.add(letter);
-   scene.add(new THREE.HemisphereLight(0xfff5f3,0x45343d,2.35));
+   const accentMat=new THREE.MeshStandardMaterial({color:0xc58a5b,metalness:.82,roughness:.22});
+   const knot=new THREE.Mesh(new THREE.TorusKnotGeometry(.48,.105,120,16,2,3),accentMat);
+   knot.position.set(2.35,1.15,-.5); knot.scale.setScalar(.72); scene.add(knot);
+   const ringMat=new THREE.MeshStandardMaterial({color:0x6f9f99,metalness:.8,roughness:.24});
+   const ring=new THREE.Mesh(new THREE.TorusGeometry(2.55,.018,12,160),ringMat);
+   ring.rotation.set(.9,.25,.3); ring.position.z=-1.1; scene.add(ring);
+   const orbGeo=new THREE.IcosahedronGeometry(.16,1);
+   const orbs=[];
+   for(let i=0;i<9;i++){
+    const orb=new THREE.Mesh(orbGeo,ringMat);
+    const angle=i/9*Math.PI*2;
+    orb.position.set(Math.cos(angle)*3.05,Math.sin(angle)*2.1,-.25);
+    scene.add(orb); orbs.push(orb);
+   }
+   scene.add(new THREE.HemisphereLight(0xe8eee9,0x182a32,2.1));
    const key=new THREE.DirectionalLight(0xffffff,4.2); key.position.set(-3,5,7); scene.add(key);
-   const rim=new THREE.PointLight(0xf4b8c4,28,18); rim.position.set(4,-2,4); scene.add(rim);
-   const fill=new THREE.PointLight(0xc7a6ae,16,16); fill.position.set(-4,-1,-3); scene.add(fill);
+   const rim=new THREE.PointLight(0xd18a58,24,18); rim.position.set(4,-2,4); scene.add(rim);
+   const fill=new THREE.PointLight(0x78b6ac,18,16); fill.position.set(-4,-1,-3); scene.add(fill);
    const resize=()=>{
     const w=root.clientWidth||window.innerWidth,h=root.clientHeight||window.innerHeight;
     renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix();
@@ -76,6 +90,10 @@ function ScrollMonogram(){
     progress += (target-progress)*.085;
     const p=progress;
     letter.rotation.set(.12+Math.sin(p*Math.PI)*.28,-.32+p*1.85,.08+Math.sin(p*Math.PI*2)*.06);
+    knot.rotation.set(p*1.8,.4+p*2.4,p*.8);
+    knot.position.x=2.35-Math.sin(p*Math.PI)*.8;
+    ring.rotation.z=.3+p*1.35;
+    orbs.forEach((orb,i)=>{ const angle=i/9*Math.PI*2+p*1.4; orb.position.set(Math.cos(angle)*3.05,Math.sin(angle)*2.1,-.25+Math.sin(angle*2)*.18); });
     letter.position.x=-.12+Math.sin(p*Math.PI)*.72;
     letter.position.y=(p-.5)*1.05;
     const s=1+Math.sin(p*Math.PI)*.12; letter.scale.setScalar(s);
@@ -91,9 +109,9 @@ function ScrollMonogram(){
  },[]);
  return <section className="scroll-monogram" aria-label="Scroll-driven 3D Parthiv monogram">
   <div className="monogram-sticky">
-   <div className="monogram-copy"><span>花 · SCROLL STUDY / 001</span><h2>A little<br/>more <em>dimension.</em></h2><p>Systems thinker. Curious builder. Finding beauty in the details.</p></div>
+   <div className="monogram-copy"><span>余白 · SCROLL STUDY / 001</span><h2>A little<br/>more <em>dimension.</em></h2><p>Systems thinker. Curious builder. Finding beauty in the details.</p></div>
    <div className="monogram-stage" ref={host}><div className="monogram-fallback">P</div></div>
-   <div className="monogram-foot"><span>PARTHIV BINISH®</span><span>KEEP SCROLLING TO TURN THE FORM ↓</span><span>桜 · 3D</span></div>
+   <div className="monogram-foot"><span>PARTHIV BINISH®</span><span>KEEP SCROLLING TO TURN THE FORM ↓</span><span>立体 · 3D</span></div>
   </div>
  </section>;
 }
