@@ -519,3 +519,79 @@ h1,h2,h3,h4,.brand,.intro-copy,.aero-project-title h3,.approach-steps h3,.exp-co
 @media(prefers-reduced-motion:reduce) {
  .aero-hero::after,.monogram-sticky::before,.monogram-sticky::after { animation:none; }
 }
+
+
+/* Sakura editorial direction — restrained, warm and readable */
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Noto+Serif+JP:wght@400;500;600;700&display=swap');
+:root {
+  --paper:#f8f2ef;
+  --ink:#272126;
+  --muted:#776b6e;
+  --line:#e6d8d7;
+  --accent:#c8758b;
+  --sakura:#e8aab8;
+  --wash:#f0e2e1;
+}
+html,body,.resume-site { background:var(--paper); color:var(--ink); }
+body { font-family:'DM Sans','Zen Kaku Gothic New',sans-serif; }
+h1,h2,h3,h4,.brand,.intro-copy,.aero-project-title h3,.approach-steps h3,.exp-content h3,.education-detail h3 {
+  font-family:'Syne','Zen Kaku Gothic New',sans-serif !important;
+}
+.aero-hero { position:relative; isolation:isolate; background:radial-gradient(ellipse at 82% 20%,#f2dce2 0,transparent 34%),var(--paper); }
+.aero-hero:after {
+  content:'桜';
+  position:absolute; z-index:-1; right:8%; top:12%;
+  color:#dca2b0; opacity:.13; font:400 clamp(150px,24vw,330px)/1 'Noto Serif JP',serif;
+  pointer-events:none;
+}
+.hero-kicker,.eyebrow,.intro-label,.hero-note,.aero-project-meta,.all-code>span,.exp-top,.tools-heading,.education-detail>span,.education-detail small {
+  font-family:'IBM Plex Mono','Zen Kaku Gothic New',monospace;
+}
+.aero-hero h1 em,.hero-period,.brand span { color:var(--accent); }
+.aero-section-head h2 em,.approach-top h2 em,.education-section h2 em { color:#b77c8a; }
+.live-dot,.exp-current i { background:var(--accent); }
+.nav { border-color:var(--line); }
+.nav nav a:hover,.nav-cta:hover { color:var(--accent); }
+.nav-cta { border-color:#cda6af; }
+.intro-band,.approach-section,.skills-section { background:var(--wash); }
+.intro-copy strong { text-decoration-color:var(--sakura); }
+.round-link span { border-color:#cda6af; }
+.round-link:hover span { background:var(--accent); border-color:var(--accent); color:white; }
+.valo { background:#eadfe9; }
+.vision { background:#e4e9df; }
+.browser { background:#efe1d9; }
+.art-orbit { border-color:#c79aaa; }
+.aero-contact { background:#292126; }
+.aero-contact .eyebrow { color:#e3b9c3; }
+.aero-contact h2 em { color:#e5a9b8; }
+.contact-button:hover { background:#e7b3bf; color:#292126; border-color:#e7b3bf; }
+.project-tags span,.education-cert { border-color:#e1cfd1; }
+.skill-card { background:#f7eeed; border-color:#e4d4d5; }
+.experience-card { background:#fcf8f5; }
+.tools-panel { background:transparent; }
+.monogram-sticky {
+  position:sticky; top:0; height:100svh; min-height:620px;
+  overflow:hidden; background:#292126; color:#f8f2ef;
+}
+.scroll-monogram { position:relative; height:260vh; background:#292126; }
+.monogram-stage { position:absolute; inset:0; display:grid; place-items:center; pointer-events:none; }
+.monogram-stage canvas { width:100%; height:100%; display:block; }
+.monogram-copy { position:absolute; z-index:2; left:10%; top:22%; max-width:320px; pointer-events:none; }
+.monogram-copy>span,.monogram-foot { font:9px 'IBM Plex Mono',monospace; letter-spacing:.12em; color:#d7a6b2; }
+.monogram-copy h2 { font:600 clamp(38px,5vw,65px)/.98 'Syne',sans-serif; letter-spacing:-.07em; margin:25px 0 15px; }
+.monogram-copy h2 em { font-style:normal; color:#e6a9b8; }
+.monogram-copy p { color:#d5c9ca; font-size:12px; line-height:1.8; max-width:260px; }
+.monogram-foot { position:absolute; z-index:2; bottom:28px; left:10%; right:10%; display:flex; justify-content:space-between; color:#c9a9b0; }
+.monogram-fallback { display:none; color:#e6a9b8; font:700 45vw 'Syne',sans-serif; }
+@media(max-width:700px) {
+ .aero-hero:after { right:-3%; top:10%; font-size:210px; }
+ .monogram-sticky { min-height:560px; }
+ .monogram-copy { left:6%; top:12%; }
+ .monogram-copy h2 { font-size:42px; }
+ .monogram-foot { left:6%; right:6%; bottom:18px; font-size:7px; gap:10px; }
+ .monogram-foot span:nth-child(2) { max-width:110px; text-align:center; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .scroll-monogram { height:100svh; }
+ .monogram-sticky { position:relative; }
+}
