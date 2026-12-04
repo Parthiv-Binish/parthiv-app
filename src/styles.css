@@ -824,3 +824,21 @@ h1,h2,h3,h4,.brand,.intro-copy,.aero-project-title h3,.approach-steps h3,.exp-co
  .aero-hero h1,.hero-kicker,.hero-bottom,.hero-note{animation:none!important}
  .aero-project,.skill-card,.approach-steps article{transition:none!important}
 }
+
+
+/* Clean editorial direction — remove Japanese motifs and typography */
+:root{
+ --paper:#f4f2ec;--ink:#171715;--muted:#77766f;--line:#d5d2c9;
+ --accent:#9e4335;--wash:#e9e7df;--sakura:transparent;
+}
+html,body,.resume-site{background:var(--paper)!important;color:var(--ink)!important}
+body{font-family:'Manrope','DM Sans',Arial,sans-serif!important}
+h1,h2,h3,h4,.brand,.intro-copy,.aero-project-title h3,.approach-steps h3,.exp-content h3,.education-detail h3{
+ font-family:'Manrope','DM Sans',Arial,sans-serif!important
+}
+.nav-role,.hero-kicker,.eyebrow,.intro-label,.hero-note,.aero-project-meta,.all-code>span,.exp-top,.tools-heading,.education-detail>span,.education-detail small,.monogram-copy>span,.monogram-foot{
+ font-family:'Space Mono','IBM Plex Mono',monospace!important
+}
+.aero-hero:after,.intro-band:after,.education-section:after{content:none!important;display:none!important}
+.hero-note span:first-child:before{content:none!important;display:none!important}
+.monogram-copy>span{letter-spacing:.09em}
