@@ -176,7 +176,8 @@ export function createServerRoom(canvas) {
   function render() {
     const t = clamp01(currentProgress);
     const position = cameraPath.getPointAt(t);
-    const lookAhead = cameraPath.getPointAt(Math.min(1, t + 0.13));
+    const lookT = t > 0.87 ? Math.max(0, t - 0.13) : Math.min(1, t + 0.13);
+    const lookAhead = cameraPath.getPointAt(lookT);
     camera.position.copy(position);
     camera.lookAt(lookAhead.x, lookAhead.y - 0.22, lookAhead.z);
     renderer.render(scene, camera);
