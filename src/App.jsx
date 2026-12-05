@@ -284,7 +284,7 @@ export default function App() {
           </section>
 
           <section className="paper-section builds-section" id="builds">
-            <SectionHeading number="02" label="BUILDS" title="Work in progress." note="Selected software, infrastructure tools and client discovery work. Repository links distinguish deployed services, prototypes and planning studies." />
+            <SectionHeading number="02" label="BUILDS" title="Work in progress." note="Selected software projects from my previous portfolio." />
             <BuildsList />
           </section>
 
@@ -312,7 +312,7 @@ export default function App() {
         <div className="contact-cable" aria-hidden="true" />
         <p className="eyebrow"><span>05</span> — CONTACT / PLACEHOLDER</p>
         <h2>Have a good<br /><em>signal?</em></h2>
-        <p>For professional opportunities, collaboration and project conversations, reach me by email or through LinkedIn and GitHub.</p>
+        <p>For professional opportunities and collaboration, find me on GitHub or LinkedIn.</p>
         <div className="contact-links">
           {contactLinks.map(link => <a key={link.label} href={link.href} target="_blank" rel="noreferrer">{link.label} ↗</a>)}
         </div>
