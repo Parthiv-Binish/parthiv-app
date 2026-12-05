@@ -358,3 +358,79 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--signal); outlin
   .sections-flow.audience-developer .skills-column { order: 1; }
   .sections-flow.audience-developer .experience-column { order: 2; }
 }
+
+
+/* Persistent section index + keyboard entry point */
+.skip-link {
+  position: fixed;
+  z-index: 30;
+  top: 12px;
+  left: 12px;
+  padding: 12px 15px;
+  transform: translateY(-160%);
+  color: var(--ink);
+  background: var(--paper);
+  font: 11px/1 var(--mono);
+  text-decoration: none;
+}
+.skip-link:focus { transform: translateY(0); }
+.section-nav {
+  position: fixed;
+  z-index: 20;
+  top: 50%;
+  right: 22px;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(-50%);
+  border: 1px solid rgba(239,234,223,.18);
+  background: rgba(15,17,15,.78);
+  backdrop-filter: blur(12px);
+}
+.section-nav a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 88px;
+  padding: 12px 11px;
+  border-bottom: 1px solid rgba(239,234,223,.1);
+  color: rgba(239,234,223,.46);
+  font: 8px/1 var(--mono);
+  letter-spacing: .08em;
+  text-decoration: none;
+  transition: color 160ms ease, background 160ms ease;
+}
+.section-nav a:last-child { border-bottom: 0; }
+.section-nav a > span:first-child { color: rgba(239,234,223,.32); }
+.section-nav a.is-active { color: var(--paper); background: rgba(255,90,31,.1); }
+.section-nav a.is-active > span:first-child { color: var(--signal); }
+.section-nav a:hover { color: var(--paper); }
+@media (max-width: 760px) {
+  .section-nav {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    flex-direction: row;
+    justify-content: space-around;
+    transform: none;
+    border-width: 1px 0 0;
+    border-color: rgba(239,234,223,.18);
+    padding: 0 8px env(safe-area-inset-bottom);
+    background: rgba(15,17,15,.94);
+  }
+  .section-nav a {
+    flex: 1;
+    justify-content: center;
+    gap: 4px;
+    min-width: 0;
+    min-height: 54px;
+    padding: 10px 3px;
+    border: 0;
+    font-size: 7px;
+  }
+  .section-nav-label { letter-spacing: .03em; }
+  .contact-bridge { padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .section-nav a, .skip-link { transition: none; }
+}
