@@ -73,7 +73,7 @@ function BuildsList() {
             <h3>{project.title}</h3>
             <p>{project.description}</p>
             <p className="project-stack">{project.stack}</p>
-            <a className="project-repository" href={project.href} target="_blank" rel="noreferrer">VIEW REPOSITORY ↗</a>
+            <div className="project-links"><a className="project-repository" href={project.href} target="_blank" rel="noreferrer">VIEW REPOSITORY ↗</a>{project.live && <a className="project-repository" href={project.live} target="_blank" rel="noreferrer">LIVE SERVICE ↗</a>}</div>
           </div>
           <span className="build-status">{project.status}</span>
         </article>
