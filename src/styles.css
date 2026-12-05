@@ -343,3 +343,18 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--signal); outlin
 @media (prefers-reduced-motion: reduce) {
   .audience-options button { transition: none; }
 }
+
+
+.sections-flow { display: flex; flex-direction: column; }
+.sections-flow .systems-section { order: 1; }
+.sections-flow .builds-section { order: 2; }
+.sections-flow.audience-client .builds-section,
+.sections-flow.audience-developer .builds-section { order: 1; }
+.sections-flow.audience-client .systems-section,
+.sections-flow.audience-developer .systems-section { order: 2; }
+.sections-flow.audience-developer .experience-column { order: 2; }
+.sections-flow.audience-developer .skills-column { order: 1; }
+@media (max-width: 760px) {
+  .sections-flow.audience-developer .skills-column { order: 1; }
+  .sections-flow.audience-developer .experience-column { order: 2; }
+}
