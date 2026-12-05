@@ -310,7 +310,7 @@ export default function App() {
 
       <section className="contact-bridge" id="contact">
         <div className="contact-cable" aria-hidden="true" />
-        <p className="eyebrow"><span>05</span> — CONTACT / PLACEHOLDER</p>
+        <p className="eyebrow"><span>05</span> — CONTACT / DIRECT LINE</p>
         <h2>Have a good<br /><em>signal?</em></h2>
         <p>For professional opportunities and collaboration, find me on GitHub or LinkedIn.</p>
         <div className="contact-links">
