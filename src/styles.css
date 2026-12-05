@@ -434,3 +434,34 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--signal); outlin
 @media (prefers-reduced-motion: reduce) {
   .section-nav a, .skip-link { transition: none; }
 }
+
+
+/* Verified project repository details and contact links */
+.project-stack { margin-top: 12px !important; color: #8a8376 !important; font: 10px/1.5 var(--mono) !important; }
+.project-repository {
+  display: inline-block;
+  margin-top: 14px;
+  color: #a44a28;
+  font: 9px/1 var(--mono);
+  letter-spacing: .12em;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(164,74,40,.35);
+  padding-bottom: 5px;
+}
+.project-repository:hover { color: var(--ink); border-color: var(--signal); }
+.contact-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.contact-links a {
+  padding: 13px 15px;
+  border: 1px solid rgba(239,234,223,.28);
+  color: var(--paper);
+  font: 9px/1 var(--mono);
+  letter-spacing: .13em;
+  text-decoration: none;
+  transition: border-color 160ms ease, color 160ms ease;
+}
+.contact-links a:hover { color: var(--signal); border-color: var(--signal); }
+.build-row .mono-label { margin: 0 0 11px; font-size: 8px; }
+@media (max-width: 760px) {
+  .build-row { grid-template-columns: 25px minmax(0, 1fr); }
+  .build-status { grid-column: 2; }
+}
