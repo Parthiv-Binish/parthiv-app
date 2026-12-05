@@ -9,6 +9,13 @@ const ports = [
   { id: '04', label: 'NOW', progress: 0.94 }
 ];
 const audiences = ['RECRUITER', 'CLIENT', 'DEVELOPER'];
+const sectionLinks = [
+  { id: 'systems', number: '01', label: 'SYSTEMS' },
+  { id: 'builds', number: '02', label: 'BUILDS' },
+  { id: 'ideas', number: '03', label: 'IDEAS' },
+  { id: 'now', number: '04', label: 'NOW' },
+  { id: 'contact', number: '05', label: 'CONTACT' }
+];
 
 function ScenePoster() {
   return (
@@ -78,6 +85,7 @@ export default function App() {
   const canvasRef = useRef(null);
   const sceneRef = useRef(null);
   const [sceneReady, setSceneReady] = useState(false);
+  const [activeSection, setActiveSection] = useState('systems');
   const [progress, setProgress] = useState(0);
   const [activePort, setActivePort] = useState(0);
   const [audience, setAudience] = useState(() => {
