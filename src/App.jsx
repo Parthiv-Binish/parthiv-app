@@ -139,6 +139,18 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    if (!('IntersectionObserver' in window)) return;
+    const targets = sectionLinks.map(({ id }) => document.getElementById(id)).filter(Boolean);
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.filter(entry => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible) setActiveSection(visible.target.id);
+    }, { rootMargin: '-18% 0px -58% 0px', threshold: [0, 0.15, 0.35, 0.6] });
+    targets.forEach(target => observer.observe(target));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
     try { window.localStorage.setItem('parthiv-audience', audience); } catch { /* Storage is optional. */ }
   }, [audience]);
 
@@ -156,6 +168,15 @@ export default function App() {
 
   return (
     <main className="portfolio-shell">
+      <a className="skip-link" href="#develop">Skip to content</a>
+      <nav className="section-nav" aria-label="On this page">
+        {sectionLinks.map(link => (
+          <a key={link.id} href={`#${link.id}`} className={activeSection === link.id ? 'is-active' : ''}
+            aria-current={activeSection === link.id ? 'location' : undefined}>
+            <span>{link.number}</span><span className="section-nav-label">{link.label}</span>
+          </a>
+        ))}
+      </nav>
       <section className="experience-stage" ref={stageRef} aria-label="Parthiv — Cold Open">
         <div className="scene-pin">
           <ScenePoster />
