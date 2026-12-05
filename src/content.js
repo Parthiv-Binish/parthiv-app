@@ -3,11 +3,25 @@
 
 export const experience = [
   {
-    period: 'AUG 2025 — PRESENT',
-    role: 'Infrastructure Support Engineer',
+    period: 'NOV 2025 — PRESENT',
+    role: 'Programmer',
     organisation: 'Tata Consultancy Services',
     detail: 'Network Operations · TMNA Project. Monitor network health, review alerts and incidents, coordinate with site teams and ISPs/vendors, and support troubleshooting, escalation and service restoration.',
     tags: ['NETWORK OPERATIONS', 'TMNA PROJECT']
+  },
+  {
+    period: 'AUG 2025 — OCT 2025',
+    role: 'Graduate Trainee',
+    organisation: 'Tata Consultancy Services',
+    detail: 'Graduate trainee role at TCS.',
+    tags: ['GRADUATE TRAINING']
+  },
+  {
+    period: 'MAY 2025 — AUG 2025',
+    role: 'Software Development Trainer',
+    organisation: 'Progressive Software Solutions & Training',
+    detail: 'Worked as a software development trainer.',
+    tags: ['SOFTWARE DEVELOPMENT', 'TRAINING']
   }
 ];
 
