@@ -145,8 +145,6 @@ export default function App() {
 
   const heroOpacity = Math.max(0, 1 - progress * 5.1);
   const portOpacity = Math.min(1, Math.max(0, (progress - 0.08) * 6.5));
-  const experienceFirst = audience === 'RECRUITER';
-  const buildsFirst = audience === 'CLIENT' || audience === 'DEVELOPER';
 
   return (
     <main className="portfolio-shell">
@@ -222,6 +220,7 @@ export default function App() {
             </div>
           </div>
 
+          <div className={`sections-flow audience-${audience.toLowerCase()}`}>
           <section className="paper-section systems-section" id="systems">
             <SectionHeading number="01" label="SYSTEMS" title="Keeping things moving." note="Operations experience, the environments I work in, and the tools I use." />
             <div className="systems-layout">
@@ -256,6 +255,8 @@ export default function App() {
             <SectionHeading number="02" label="BUILDS" title="Work in progress." note="Selected builds and technical postmortems. Only verified project details will be published." />
             <BuildsList />
           </section>
+
+          </div>
 
           <section className="paper-section ideas-section" id="ideas">
             <SectionHeading number="03" label="IDEAS" title="Curiosity has infrastructure." note="Areas I keep exploring, testing and learning about." />
