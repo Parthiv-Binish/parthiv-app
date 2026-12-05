@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createServerRoom } from './scene/createServerRoom.js';
-import { certifications, education, experience, interests, projectPlaceholders, skills } from './content.js';
+import { certifications, contactLinks, education, experience, interests, projects, skills } from './content.js';
 
 const ports = [
   { id: '01', label: 'SYSTEMS', progress: 0.12 },
@@ -65,17 +65,20 @@ function ExperienceList() {
 function BuildsList() {
   return (
     <div className="builds-list">
-      {projectPlaceholders.map(project => (
+      {projects.map(project => (
         <article className="build-row" key={project.number}>
           <span className="row-index">{project.number}</span>
           <div className="build-main">
+            <p className="mono-label">{project.kind}</p>
             <h3>{project.title}</h3>
             <p>{project.description}</p>
+            <p className="project-stack">{project.stack}</p>
+            <a className="project-repository" href={project.href} target="_blank" rel="noreferrer">VIEW REPOSITORY ↗</a>
           </div>
           <span className="build-status">{project.status}</span>
         </article>
       ))}
-      <p className="content-footnote">Case studies are being prepared from verified project details. No unverified outcomes or metrics are published.</p>
+      <p className="content-footnote">Statuses distinguish prototypes, ongoing foundations and planning studies from completed production systems.</p>
     </div>
   );
 }
@@ -309,8 +312,11 @@ export default function App() {
         <div className="contact-cable" aria-hidden="true" />
         <p className="eyebrow"><span>05</span> — CONTACT / PLACEHOLDER</p>
         <h2>Have a good<br /><em>signal?</em></h2>
-        <p>Contact details and verified profile links will be connected once supplied.</p>
-        <span className="contact-port">PORT 05 / DISCONNECTED</span>
+        <p>For professional opportunities, collaboration and project conversations, find me on GitHub or LinkedIn.</p>
+        <div className="contact-links">
+          {contactLinks.map(link => <a key={link.label} href={link.href} target="_blank" rel="noreferrer">{link.label} ↗</a>)}
+        </div>
+        <span className="contact-port">PORT 05 / CONNECTED</span>
       </section>
     </main>
   );
