@@ -465,3 +465,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--signal); outlin
   .build-row { grid-template-columns: 25px minmax(0, 1fr); }
   .build-status { grid-column: 2; }
 }
+
+.project-links { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+.project-links .project-repository { margin-right: 0; }
