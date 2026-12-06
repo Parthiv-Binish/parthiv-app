@@ -240,6 +240,7 @@ export default function App({ initialPath = '/' }) {
   const [theme, setTheme] = useState('light');
   const [audience, setAudience] = useState('recruiter');
   const [splashVisible, setSplashVisible] = useState(false);
+  const [isOnline, setIsOnline] = useState(true);
   const route = routeFor(path);
   const activeProject = route.page === 'project' ? builds.find(item => item.slug === route.slug) : null;
   const current = NAV.find(item => item.id === route.page) || ({ service: { label: 'Services' }, now: { label: 'Now' }, resume: { label: 'Résumé' }, project: { label: 'Projects' } }[route.page] || NAV[0]);
@@ -272,14 +273,22 @@ export default function App({ initialPath = '/' }) {
     document.documentElement.dataset.theme = initialTheme;
   }, []);
 
-  const changeAudience = value => { setAudience(value); window.localStorage.setItem('parthiv-audience', value); };
+  const changeAudience = value => { setAudience(value); try { window.localStorage.setItem('parthiv-audience', value); } catch {} };
 
   const toggleTheme = () => {
     const nextTheme = theme === 'dark' ? 'light' : 'dark';
     setTheme(nextTheme);
     document.documentElement.dataset.theme = nextTheme;
-    window.localStorage.setItem('parthiv-theme', nextTheme);
+    try { window.localStorage.setItem('parthiv-theme', nextTheme); } catch {}
   };
+
+  useEffect(() => {
+    const updateOnline = () => setIsOnline(navigator.onLine);
+    updateOnline();
+    window.addEventListener('online', updateOnline);
+    window.addEventListener('offline', updateOnline);
+    return () => { window.removeEventListener('online', updateOnline); window.removeEventListener('offline', updateOnline); };
+  }, []);
 
   useEffect(() => {
     const handleKey = event => {
@@ -313,6 +322,8 @@ export default function App({ initialPath = '/' }) {
   else content = <HomePage audience={audience} onNavigate={navigate}/>;
 
   return <div className="portal-shell">
+    <a className="skip-link" href="#main-content">Skip to content</a>
+    { !isOnline && <div className="offline-banner" role="status">You're offline. Some external links may not be available.</div> }
     <header className="topbar">
       <button className="mobile-menu" aria-expanded={mobileOpen} onClick={() => setMobileOpen(true)} aria-label="Open navigation"><Menu size={20}/></button>
       <a className="brand-mark" href="/" onClick={event => { event.preventDefault(); navigate('/'); }}><span className="brand-symbol">p.</span><span className="brand-name">PARTHIV<span> / PORTFOLIO</span></span></a>
@@ -326,7 +337,7 @@ export default function App({ initialPath = '/' }) {
         <nav aria-label="Primary navigation">{NAV.map(item => <button key={item.id} aria-current={route.page === item.id || (route.page === 'project' && item.id === 'projects') ? 'page' : undefined} className={'nav-item ' + (route.page === item.id || (route.page === 'project' && item.id === 'projects') ? 'active' : '')} onClick={() => navigate(item.path)}>{item.label}</button>)}</nav>
         <div className="sidebar-bottom"><div className="sidebar-presence">PERSONAL PORTFOLIO</div><div className="sidebar-version">PARTHIV.APP</div></div>
       </aside>
-      <main className="main-area">
+      <main className="main-area" id="main-content" tabIndex={-1}>
         <div className="breadcrumb"><span>Parthiv</span><ChevronRight size={13}/><b>{route.page === 'project' ? activeProject?.title || 'Project' : current.label}</b></div>
         <ErrorBoundary key={path}>{content}</ErrorBoundary>
       </main>
