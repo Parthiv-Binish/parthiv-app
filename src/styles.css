@@ -93,7 +93,7 @@
   .mobile-tabbar button.active{background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue)}
   .app-body{min-height:calc(100dvh - 54px);padding-bottom:calc(67px + env(safe-area-inset-bottom))}
   .main-area{padding-bottom:18px}
-  .global-footer{padding-bottom:calc(13px + env(safe-area-inset-bottom))}
+  .global-footer{margin-bottom:calc(64px + env(safe-area-inset-bottom));padding-bottom:calc(13px + env(safe-area-inset-bottom))}
   .contact-layout{grid-template-columns:1fr}
   .discussion-form{padding:16px}
   .discussion-fields{grid-template-columns:1fr;gap:12px}
