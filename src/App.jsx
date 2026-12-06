@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, BriefcaseBusiness, CheckCircle2, ChevronRight, Command, ExternalLink, Github, Linkedin, Menu, Search, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, BriefcaseBusiness, CheckCircle2, ChevronRight, ExternalLink, Menu, Search, X } from 'lucide-react';
 import { builds, catalog, contactLinks, education, experience, skillItems, skills, certifications, knowledge } from './content.js';
 
 const NAV = [
@@ -136,7 +136,7 @@ function KnowledgePage() {
 
 function ContactPage() {
   return <div className="page"><SectionHeading eyebrow="GET IN TOUCH" title="Contact" description="For professional conversations, project enquiries or collaboration, use one of the public profiles below."/>
-    <div className="contact-links">{contactLinks.map(link => <a className="panel contact-link-card" key={link.href} href={link.href} target="_blank" rel="noreferrer"><span>{link.label === 'GITHUB' ? <Github size={20}/> : <Linkedin size={20}/>}</span><div><b>{link.label === 'GITHUB' ? 'GitHub' : 'LinkedIn'}</b><small>{link.href.replace('https://', '')}</small></div><ArrowUpRight size={16}/></a>)}</div>
+    <div className="contact-links">{contactLinks.map(link => <a className="panel contact-link-card" key={link.href} href={link.href} target="_blank" rel="noreferrer"><span><ExternalLink size={20}/></span><div><b>{link.label === 'GITHUB' ? 'GitHub' : 'LinkedIn'}</b><small>{link.href.replace('https://', '')}</small></div><ArrowUpRight size={16}/></a>)}</div>
   </div>;
 }
 
