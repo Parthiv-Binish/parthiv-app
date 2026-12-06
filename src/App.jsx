@@ -289,7 +289,10 @@ export function getMeta(pathname = '/') {
     '/now': ['Now | Parthiv Binish', 'A current snapshot of Parthiv Binish’s focus and priorities.'],
     '/knowledge': ['Knowledge | Parthiv Binish', 'Technical notes and knowledge articles by Parthiv Binish.'],
     '/resume': ['Résumé | Parthiv Binish', 'ATS-friendly résumé for Parthiv Binish.'],
-    '/contact': ['Contact | Parthiv Binish', 'Public professional profiles and contact links for Parthiv Binish.']
+    '/contact': ['Contact | Parthiv Binish', 'Public professional profiles and contact links for Parthiv Binish.'],
+    '/privacy-policy': ['Privacy Policy | Parthiv Binish', 'How parthiv.app handles information, browser storage and privacy requests.'],
+    '/cookie-policy': ['Cookie Policy | Parthiv Binish', 'Browser storage and cookie practices on parthiv.app.'],
+    '/terms': ['Terms of Use | Parthiv Binish', 'Terms for using the parthiv.app portfolio website.']
   };
   if (path === '/404') return ['Page not found | Parthiv Binish', 'The requested page could not be found.'];
   return metadata[path] || ['Page not found | Parthiv Binish', 'The requested page could not be found.'];
@@ -305,7 +308,7 @@ export default function App({ initialPath = '/' }) {
   const [isOnline, setIsOnline] = useState(true);
   const route = routeFor(path);
   const activeProject = route.page === 'project' ? builds.find(item => item.slug === route.slug) : null;
-  const current = NAV.find(item => item.id === route.page) || ({ service: { label: 'Services' }, now: { label: 'Now' }, resume: { label: 'Résumé' }, project: { label: 'Projects' } }[route.page] || NAV[0]);
+  const current = NAV.find(item => item.id === route.page) || ({ service: { label: 'Services' }, now: { label: 'Now' }, resume: { label: 'Résumé' }, project: { label: 'Projects' }, privacy: { label: 'Privacy Policy' }, cookies: { label: 'Cookie Policy' }, terms: { label: 'Terms of Use' } }[route.page] || NAV[0]);
 
   const navigate = nextPath => {
     const next = cleanPath(nextPath);
