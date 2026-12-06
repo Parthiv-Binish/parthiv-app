@@ -1,550 +1,261 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
-  Activity, ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, BriefcaseBusiness,
-  Check, ChevronDown, ChevronRight, Circle, Clock3, Cloud, Code2, Command,
-  Database, ExternalLink, FileDown, FolderKanban, GraduationCap, Grid2X2,
-  Home, Layers3, Mail, Menu, Moon, Monitor, Network, PanelLeftClose,
-  PanelLeftOpen, Search, SearchX, Server, SlidersHorizontal, Sun, Wrench, X
+  Activity, AlertCircle, AlignLeft, ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight,
+  Bell, BookOpen, BriefcaseBusiness, Building2, CalendarDays, Check, CheckCircle2,
+  ChevronDown, ChevronRight, CircleHelp, ClipboardList, Clock3, Command, Contact,
+  Database, Download, ExternalLink, FilePlus2, Filter, Gauge, Grid2X2, Headphones,
+  Home, Inbox, Info, Layers3, ListChecks, Mail, MapPin, Menu, MessageSquare,
+  Monitor, MoreHorizontal, Network, Plus, Search, Send, Server, Settings2,
+  ShieldCheck, SlidersHorizontal, Sparkles, Tag, Ticket, User, UserCheck,
+  Users, Wrench, X, Zap
 } from 'lucide-react';
-import {
-  builds, catalog, changes, certifications, contactLinks, education,
-  experience, interests, knowledge, now, projects, skillItems, skills
-} from './content.js';
+import { builds, changes, certifications, contactLinks, education, experience, skillItems, skills, catalog } from './content.js';
 
-const NAV = [
-  { label: 'Home', href: '/', icon: Home },
-  { label: 'Service Catalog', href: '/catalog', icon: Grid2X2 },
-  { label: 'Builds', href: '/builds', icon: FolderKanban },
-  { label: 'Changes', href: '/changes', icon: Activity },
-  { label: 'Knowledge', href: '/knowledge', icon: BookOpen },
-  { label: 'Skills', href: '/skills', icon: Wrench },
-  { label: 'Now', href: '/now', icon: Clock3 },
-  { label: 'Contact', href: '/contact', icon: Mail }
-];
-const AUDIENCES = ['Recruiter', 'Client', 'Developer'];
-const META = {
-  '/': ['The Workbench — Parthiv Binish', 'A service portal for Parthiv Binish: programmer, infrastructure support engineer and full-stack software builder.'],
-  '/catalog': ['Service Catalog — The Workbench', 'Website development, full-stack development and API development services.'],
-  '/builds': ['Builds — The Workbench', 'A record of software projects and case studies by Parthiv Binish.'],
-  '/changes': ['Changes — The Workbench', 'Professional experience, training and education records.'],
-  '/knowledge': ['Knowledge — The Workbench', 'Notes and articles from the Workbench knowledge base.'],
-  '/skills': ['Configuration Items — The Workbench', 'Tools and technologies grouped by practice area, with related work.'],
-  '/now': ['Now — The Workbench', 'Current focus and recently updated information.'],
-  '/contact': ['Contact — The Workbench', 'Start a project or contact Parthiv Binish.'],
-  '/search': ['Search — The Workbench', 'Search builds, changes, services, skills and knowledge.']
+const STORAGE_KEY = 'parthiv-service-portal-v1';
+const EMAIL = 'parthivbinish2004@gmail.com';
+const GROUPS = ['Network Operations', 'IT Service Desk', 'Application Support', 'Infrastructure', 'Web & Development'];
+const ASSIGNEES = ['Parthiv Binish', 'Network Operations Queue', 'Service Desk Queue', 'Application Support Queue'];
+const LOCATIONS = ['Hyderabad, Telangana', 'Idukki, Kerala', 'Chennai, Tamil Nadu', 'Remote'];
+const CIS = ['Network Operations / TMNA', 'Corporate Network', 'Cisco DNA Center', 'Cisco vManage', 'ThousandEyes', 'Datadog Monitoring', 'Service Portal', 'VALO Community', 'Kerala Solar — GreenGrid', 'Chirackal Ayurveda'];
+const CATEGORIES = {
+  'Network': ['Connectivity', 'Performance', 'Monitoring alert', 'VPN', 'DNS / DHCP', 'Routing / Switching'],
+  'Software': ['Application error', 'Access', 'Deployment', 'Integration', 'Performance'],
+  'Hardware': ['Workstation', 'Server', 'Peripheral', 'Data center'],
+  'Database': ['Availability', 'Performance', 'Backup', 'Access'],
+  'Security': ['Access request', 'Vulnerability', 'Suspicious activity', 'Policy']
 };
-
-function normalizePath(value) {
-  const path = (value || '/').split('?')[0].split('#')[0];
-  if (path === '/') return '/';
-  return path.replace(/\/+$/, '') || '/';
+const initialForm = {
+  caller: 'Parthiv Binish', behalfOf: '', contactEmail: EMAIL, contactPhone: '',
+  location: LOCATIONS[0], ci: CIS[0], category: 'Network', subcategory: 'Connectivity',
+  impact: '2 - Medium', urgency: '2 - Medium', priority: '3 - Moderate',
+  assignmentGroup: 'Network Operations', assignedTo: 'Parthiv Binish',
+  shortDescription: '', description: '', workNotes: '', comments: ''
+};
+const demoIncidents = [
+  { number: 'INC1001042', shortDescription: 'Network monitoring review and alert triage', caller: 'Parthiv Binish', behalfOf: '', contactEmail: EMAIL, contactPhone: '', location: LOCATIONS[0], ci: CIS[0], category: 'Network', subcategory: 'Monitoring alert', impact: '2 - Medium', urgency: '2 - Medium', priority: '3 - Moderate', assignmentGroup: 'Network Operations', assignedTo: 'Parthiv Binish', state: 'In Progress', opened: '2026-12-04 09:42', updated: '2026-12-06 16:10', description: 'Review network health, investigate monitoring alerts and coordinate troubleshooting with site teams and ISP/vendor contacts as required.', workNotes: 'Monitoring context: ThousandEyes, Cisco DNA Center, Datadog and Nagios.', comments: 'Tracking operational observations and next steps.', source: 'Portfolio record' },
+  { number: 'INC1001038', shortDescription: 'Service portal experience and interaction improvements', caller: 'Parthiv Binish', behalfOf: '', contactEmail: EMAIL, contactPhone: '', location: LOCATIONS[0], ci: 'Service Portal', category: 'Software', subcategory: 'Application error', impact: '3 - Low', urgency: '2 - Medium', priority: '4 - Low', assignmentGroup: 'Web & Development', assignedTo: 'Parthiv Binish', state: 'Resolved', opened: '2026-12-02 11:20', updated: '2026-12-05 18:25', description: 'A portfolio service portal improvement record demonstrating incident lifecycle and service management workflows.', workNotes: 'Updated portal interface and record patterns.', comments: 'Resolved in the latest portal update.', source: 'Portfolio record' },
+  { number: 'INC1001029', shortDescription: 'VALO Community application enhancement', caller: 'Parthiv Binish', behalfOf: 'VALO Community users', contactEmail: EMAIL, contactPhone: '', location: 'Remote', ci: 'VALO Community', category: 'Software', subcategory: 'Enhancement', impact: '3 - Low', urgency: '3 - Low', priority: '4 - Low', assignmentGroup: 'Application Support', assignedTo: 'Parthiv Binish', state: 'On Hold', opened: '2026-11-28 14:05', updated: '2026-12-01 10:00', description: 'Community platform for discovering Kick and YouTube streamers. This record represents ongoing product and application work.', workNotes: 'Project record linked to the portfolio build catalogue.', comments: '', source: 'Portfolio record' }
+];
+const demoTasks = [
+  { number: 'TASK100201', title: 'Review network operations monitoring', type: 'Operational task', state: 'In Progress', priority: '2 - High', assignedTo: 'Parthiv Binish', group: 'Network Operations', due: '2026-12-08', related: 'INC1001042' },
+  { number: 'TASK100198', title: 'Document service portal configuration items', type: 'Documentation', state: 'Open', priority: '3 - Moderate', assignedTo: 'Parthiv Binish', group: 'Web & Development', due: '2026-12-10', related: 'Service Portal' },
+  { number: 'TASK100184', title: 'Review VALO Community project record', type: 'Project task', state: 'Completed', priority: '3 - Moderate', assignedTo: 'Parthiv Binish', group: 'Application Support', due: '2026-12-04', related: 'VALO Community' }
+];
+function readStore() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch { return {}; }
 }
-export function getMeta(path) {
-  const clean = normalizePath(path);
-  if (META[clean]) return META[clean];
-  if (clean.startsWith('/builds/')) {
-    const item = builds.find(entry => entry.slug === clean.split('/')[2]);
-    return item ? [item.title + ' — Build Record', item.summary] : ['Record not found — The Workbench', 'The requested build record could not be found.'];
-  }
-  if (clean.startsWith('/changes/')) {
-    const item = changes.find(entry => entry.slug === clean.split('/')[2]);
-    return item ? [item.title + ' — Change Record', item.summary] : ['Record not found — The Workbench', 'The requested change record could not be found.'];
-  }
-  if (clean.startsWith('/knowledge/')) {
-    const item = knowledge.find(entry => entry.slug === clean.split('/')[2]);
-    return item ? [item.title + ' — Knowledge', item.summary] : ['Article not found — The Workbench', 'The requested knowledge article could not be found.'];
-  }
-  return ['Page not found — The Workbench', 'The requested page could not be found.'];
+function usePortalData() {
+  const [saved, setSaved] = useState(readStore);
+  useEffect(() => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch {} }, [saved]);
+  const incidents = saved.incidents || demoIncidents;
+  const tasks = saved.tasks || demoTasks;
+  return { saved, setSaved, incidents, tasks };
 }
-function internalPath(path) {
-  return typeof path === 'string' && path.startsWith('/') && !path.startsWith('//');
+function IconLabel({ icon: Icon, children }) { return <span className="icon-label"><Icon size={15} />{children}</span>; }
+function Status({ value }) {
+  const key = String(value || 'Open').toLowerCase().replaceAll(' ', '-');
+  return <span className={'status status-' + key}><i />{value || 'Open'}</span>;
 }
-function fuzzyMatch(query, value) {
-  const q = query.toLowerCase().trim();
-  const text = String(value || '').toLowerCase();
-  if (!q) return true;
-  if (text.includes(q)) return true;
-  const terms = q.split(/\s+/).filter(Boolean);
-  if (terms.every(term => text.includes(term))) return true;
-  const words = text.split(/[^a-z0-9]+/).filter(Boolean);
-  return terms.every(term => words.some(word => {
-    let index = 0;
-    for (const char of word) {
-      if (char === term[index]) index += 1;
-      if (index === term.length) return true;
-    }
-    return false;
-  }));
+function Field({ label, children, required = false, hint, className = '' }) {
+  return <label className={'field ' + className}><span className="field-label">{label}{required && <b> *</b>}</span>{children}{hint && <small>{hint}</small>}</label>;
 }
-function makeSearchResults(query) {
-  const records = [
-    ...builds.map(item => ({ type: 'Builds', title: item.title, summary: item.summary, href: '/builds/' + item.slug, id: item.id, tags: item.stack })),
-    ...changes.map(item => ({ type: 'Changes', title: item.title, summary: item.summary, href: '/changes/' + item.slug, id: item.id, tags: [item.organisation, item.type] })),
-    ...catalog.map(item => ({ type: 'Services', title: item.title, summary: item.description, href: '/contact?service=' + item.slug, id: item.id, tags: ['service', 'request'] })),
-    ...skillItems.map(item => ({ type: 'Skills', title: item.name, summary: item.group, href: '/skills', id: item.group, tags: [item.group] })),
-    ...knowledge.map(item => ({ type: 'Knowledge', title: item.title, summary: item.summary, href: '/knowledge/' + item.slug, id: 'ARTICLE', tags: [] }))
-  ];
-  return records.filter(item => fuzzyMatch(query, [item.title, item.summary, item.id, ...(item.tags || [])].join(' ')));
+function Select({ value, onChange, options, ...props }) {
+  return <select value={value} onChange={e => onChange(e.target.value)} {...props}>{options.map(item => <option key={item} value={item}>{item}</option>)}</select>;
 }
-function usePersistentState(key, fallback) {
-  const [value, setValue] = useState(fallback);
-  useEffect(() => {
-    try {
-      const stored = window.localStorage.getItem(key);
-      if (stored !== null) setValue(stored);
-    } catch { /* Storage is optional. */ }
-  }, [key]);
-  const setPersisted = useCallback(next => {
-    setValue(previous => {
-      const resolved = typeof next === 'function' ? next(previous) : next;
-      try { window.localStorage.setItem(key, resolved); } catch { /* Storage is optional. */ }
-      return resolved;
-    });
-  }, [key]);
-  return [value, setPersisted];
+function RecordTable({ columns, rows, onOpen, empty = 'No records found.' }) {
+  return <div className="table-wrap"><table><thead><tr>{columns.map(c => <th key={c.key}>{c.label}</th>)}</tr></thead><tbody>
+    {rows.length ? rows.map((row, i) => <tr key={row.number || row.id || i} onClick={() => onOpen && onOpen(row)} tabIndex={onOpen ? 0 : undefined} onKeyDown={e => { if (onOpen && e.key === 'Enter') onOpen(row); }}>
+      {columns.map(c => <td key={c.key}>{c.render ? c.render(row) : row[c.key] || '—'}</td>)}
+    </tr>) : <tr><td colSpan={columns.length} className="empty-cell">{empty}</td></tr>}
+  </tbody></table></div>;
 }
-function IconButton({ label, onClick, children, className = '', title }) {
-  return <button type="button" className={'icon-button ' + className} aria-label={label} title={title || label} onClick={onClick}>{children}</button>;
+function SectionTitle({ eyebrow, title, description, action }) {
+  return <div className="section-title"><div><div className="eyebrow">{eyebrow}</div><h1>{title}</h1>{description && <p>{description}</p>}</div>{action}</div>;
 }
-function InternalLink({ href, navigate, children, className = '', onClick, ...props }) {
-  const handleClick = event => {
-    if (onClick) onClick(event);
-    if (event.defaultPrevented) return;
-    if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0 && internalPath(href)) {
-      event.preventDefault();
-      navigate(href);
-    }
-  };
-  return <a href={href} className={className} onClick={handleClick} {...props}>{children}</a>;
+function TopBar({ onMenu, onSearch, onCreate, onNotifications }) {
+  return <header className="topbar">
+    <button className="mobile-menu" onClick={onMenu} aria-label="Open navigation"><Menu size={20}/></button>
+    <div className="brand-mark"><span className="brand-symbol">p.</span><span className="brand-name">PARTHIV<span> / SERVICE PORTAL</span></span></div>
+    <div className="topbar-center"><button className="global-search" onClick={onSearch}><Search size={16}/><span>Search records, people, services...</span><kbd>⌘ K</kbd></button></div>
+    <div className="topbar-actions"><button className="create-top" onClick={onCreate}><Plus size={16}/> <span>New</span></button><button className="top-icon" onClick={onNotifications} aria-label="Notifications"><Bell size={18}/><i/></button><button className="profile-pill" aria-label="Profile"><span>PB</span><span className="profile-name">Parthiv Binish</span><ChevronDown size={13}/></button></div>
+  </header>;
 }
-function StatusChip({ status }) {
-  if (!status) return <span className="status-chip status-unknown"><Circle size={10} /> Status unspecified</span>;
-  return <span className={'status-chip status-' + status.toLowerCase().replaceAll(' ', '-')}>
-    {status === 'In progress' ? <Activity size={11} /> : status === 'Study' ? <BookOpen size={11} /> : <Circle size={10} />}
-    {status}
-  </span>;
+const NAV_GROUPS = [
+  { label: 'WORKSPACE', items: [{ id: 'home', label: 'Overview', icon: Home }, { id: 'incidents', label: 'Incidents', icon: AlertCircle, count: true }, { id: 'tasks', label: 'My Tasks', icon: ListChecks }, { id: 'requests', label: 'Service Requests', icon: Inbox }] },
+  { label: 'SERVICE MANAGEMENT', items: [{ id: 'catalog', label: 'Service Catalog', icon: Grid2X2 }, { id: 'changes', label: 'Changes', icon: Activity }, { id: 'knowledge', label: 'Knowledge Base', icon: BookOpen }] },
+  { label: 'CONFIGURATION', items: [{ id: 'cmdb', label: 'Configuration Items', icon: Database }, { id: 'groups', label: 'Assignment Groups', icon: Users }, { id: 'people', label: 'People & Contacts', icon: Contact }] }
+];
+function Sidebar({ page, setPage, incidents, collapsed, mobileOpen, closeMobile }) {
+  return <><div className={'sidebar-backdrop ' + (mobileOpen ? 'show' : '')} onClick={closeMobile}/><aside className={'sidebar ' + (collapsed ? 'collapsed ' : '') + (mobileOpen ? 'mobile-open' : '')}>
+    <div className="sidebar-head"><span>APPLICATION NAVIGATOR</span><button onClick={closeMobile} className="mobile-close"><X size={16}/></button></div>
+    <button className="nav-filter" onClick={() => setPage('home')}><Search size={14}/><span>Filter navigator</span><SlidersHorizontal size={13}/></button>
+    {NAV_GROUPS.map(group => <div className="nav-group" key={group.label}><div className="nav-group-label">{group.label}</div>{group.items.map(item => {
+      const Icon = item.icon; return <button key={item.id} className={'nav-item ' + (page === item.id ? 'active' : '')} onClick={() => { setPage(item.id); closeMobile(); }}><Icon size={17}/><span>{item.label}</span>{item.count && incidents.filter(x => x.state !== 'Resolved' && x.state !== 'Closed').length > 0 && <b>{incidents.filter(x => x.state !== 'Resolved' && x.state !== 'Closed').length}</b>}</button>;
+    })}</div>)}
+    <div className="sidebar-bottom"><div className="sidebar-presence"><span className="online-dot"/><span>Personal workspace</span></div><div className="sidebar-version">PARTHIV.APP <span>v2.0</span></div></div>
+  </aside></>;
 }
-function PageHeader({ eyebrow, title, description, action }) {
-  return <div className="page-header">
-    <div><p className="eyebrow">{eyebrow}</p><h1>{title}</h1>{description && <p className="page-description">{description}</p>}</div>
-    {action && <div className="page-header-action">{action}</div>}
-  </div>;
-}
-function EmptyState({ icon: Icon = SearchX, title, children }) {
-  return <div className="empty-state"><span className="empty-icon"><Icon size={22} /></span><h3>{title}</h3><p>{children}</p></div>;
-}
-function SectionLabel({ children, aside }) {
-  return <div className="section-label"><span>{children}</span>{aside && <span className="section-label-aside">{aside}</span>}</div>;
-}
-function RecordRow({ item, href, navigate, type, meta }) {
-  return <InternalLink href={href} navigate={navigate} className="record-row">
-    <div className="record-row-id">{item.id}</div>
-    <div className="record-row-main"><strong>{item.title}</strong><span>{item.summary}</span><small>{meta}</small></div>
-    <div className="record-row-side">{type && <span className="record-type">{type}</span>}<ChevronRight size={16} /></div>
-  </InternalLink>;
-}
-function downloadResume() {
-  const text = [
-    'PARTHIV BINISH',
-    'Programmer · Infrastructure Support Engineer (Network Operations)',
-    'Hyderabad, India · From Idukki, Kerala',
-    '',
-    'POSITIONING',
-    'I build it, and I know how to keep it running.',
-    '',
-    'EXPERIENCE',
-    ...experience.flatMap(item => [item.role + ' — ' + item.organisation, item.period, item.detail, '']),
-    'EDUCATION',
-    education.degree,
-    education.institution,
-    education.period + ' · ' + education.university,
-    '',
-    'CERTIFICATION',
-    ...certifications,
-    '',
-    'SKILLS',
-    'Operations: ' + skills.operations.join(', '),
-    'Engineering: ' + skills.engineering.join(', '),
-    '',
-    'SELECTED BUILDS',
-    ...builds.flatMap(item => [item.id + ' · ' + item.title, item.summary, 'Stack: ' + item.stack.join(', '), item.links[0]?.url || '', '']),
-    'LINKS',
-    ...contactLinks.map(item => item.label + ': ' + item.href)
-  ].join('\n');
-  const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const anchor = document.createElement('a');
-  anchor.href = url;
-  anchor.download = 'Parthiv-Binish-Resume.txt';
-  document.body.appendChild(anchor);
-  anchor.click();
-  anchor.remove();
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-function openEmailDraft(subject, body) {
-  const address = String.fromCharCode(112,97,114,116,104,105,118,98,105,110,105,115,104,50,48,48,52,64,103,109,97,105,108,46,99,111,109);
-  window.location.href = 'mailto:' + address + '?subject=' + encodeURIComponent(subject || 'Hello Parthiv') + '&body=' + encodeURIComponent(body || '');
-}
-
-function SearchResults({ query, navigate, compact = false, onChoose }) {
-  const results = useMemo(() => makeSearchResults(query), [query]);
-  const groups = ['Builds', 'Changes', 'Services', 'Skills', 'Knowledge']
-    .map(type => ({ type, items: results.filter(item => item.type === type) }))
-    .filter(group => group.items.length);
-  if (!query.trim()) return <EmptyState icon={Search} title="Start with a search">Search builds, experience, services, skills and knowledge.</EmptyState>;
-  if (!groups.length) return <EmptyState title="No matching records">Try a different term or browse the service catalog.</EmptyState>;
-  return <div className={'search-results ' + (compact ? 'search-results-compact' : '')}>
-    {groups.map(group => <section className="search-group" key={group.type}>
-      <SectionLabel aside={String(group.items.length).padStart(2, '0')}>{group.type}</SectionLabel>
-      {group.items.map(item => <InternalLink key={item.href + item.title} href={item.href} navigate={navigate} className="search-result" onClick={onChoose}>
-        <span className="search-result-id">{item.id}</span><span className="search-result-copy"><strong>{item.title}</strong><small>{item.summary}</small></span><ArrowUpRight size={15} />
-      </InternalLink>)}
-    </section>)}
-  </div>;
-}
-
-function SearchDialog({ open, onClose, navigate }) {
-  const [query, setQuery] = useState('');
-  const [active, setActive] = useState(0);
-  const inputRef = useRef(null);
-  const dialogRef = useRef(null);
-  const previousFocus = useRef(null);
-  const results = useMemo(() => makeSearchResults(query), [query]);
-  useEffect(() => {
-    if (!open) return;
-    previousFocus.current = document.activeElement;
-    inputRef.current?.focus();
-    const handleKey = event => {
-      if (event.key === 'Escape') { event.preventDefault(); onClose(); }
-      if (event.key === 'Tab' && dialogRef.current) {
-        const items = [...dialogRef.current.querySelectorAll('input,button,a[href]')].filter(node => !node.disabled);
-        if (!items.length) return;
-        const first = items[0], last = items[items.length - 1];
-        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
-      }
-    };
-    document.addEventListener('keydown', handleKey);
-    return () => {
-      document.removeEventListener('keydown', handleKey);
-      previousFocus.current?.focus?.();
-    };
-  }, [open, onClose]);
-  useEffect(() => setActive(0), [query]);
-  if (!open) return null;
-  const choose = () => {
-    if (!results[active]) return;
-    navigate(results[active].href);
-    onClose();
-  };
-  return <div className="dialog-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}>
-    <section className="search-dialog" role="dialog" aria-modal="true" aria-label="Search the Workbench" ref={dialogRef}>
-      <div className="dialog-searchline"><Search size={19} /><input ref={inputRef} value={query} onChange={event => setQuery(event.target.value)} placeholder="Search the Workbench..." aria-label="Search records" onKeyDown={event => {
-        if (event.key === 'ArrowDown') { event.preventDefault(); setActive(value => Math.min(results.length - 1, value + 1)); }
-        if (event.key === 'ArrowUp') { event.preventDefault(); setActive(value => Math.max(0, value - 1)); }
-        if (event.key === 'Enter') { event.preventDefault(); choose(); }
-      }} /><kbd>ESC</kbd><IconButton label="Close search" onClick={onClose}><X size={18} /></IconButton></div>
-      <div className="dialog-results">
-        {query.trim() ? results.length ? results.map((item, index) => <InternalLink key={item.href + item.title} href={item.href} navigate={navigate} className={'dialog-result ' + (active === index ? 'is-active' : '')} onClick={onClose}>
-          <span className="dialog-result-type">{item.type}</span><span><strong>{item.title}</strong><small>{item.summary}</small></span><ArrowUpRight size={15} />
-        </InternalLink>) : <EmptyState title="No results found">Try a different search term.</EmptyState> : <div className="search-hints"><span>QUICK ACCESS</span><p>Try “VALO”, “Network”, “Website” or “TCS”.</p></div>}
-      </div>
-      <div className="dialog-footer"><span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span><span><kbd>↵</kbd> Open record</span><span><kbd>ESC</kbd> Close</span></div>
-    </section>
-  </div>;
-}
-
-function HomePage({ navigate, audience, setAudience, onSearch, theme }) {
-  const experienceRows = experience.map((item, index) => ({ ...item, index }));
-  const emphasis = audience.toLowerCase();
-  const order = emphasis === 'client' ? ['catalog', 'builds', 'profile'] : emphasis === 'developer' ? ['builds', 'skills', 'profile'] : ['profile', 'experience', 'education', 'skills'];
-  return <div className={'home-page audience-home-' + emphasis}>
-    <section className="home-search-block">
-      <p className="eyebrow">THE WORKBENCH / PERSONAL SERVICE PORTAL</p>
-      <h1>How can I help you?</h1>
-      <button className="home-search" type="button" onClick={onSearch}><Search size={20} /><span>Search projects, experience, services, skills...</span><kbd>⌘ K</kbd></button>
-      <div className="quick-links">
-        <InternalLink href="/builds" navigate={navigate} className="quick-tile"><FolderKanban size={18} /><span>View work</span><ArrowUpRight size={15} /></InternalLink>
-        <button type="button" className="quick-tile" onClick={downloadResume}><FileDown size={18} /><span>Download résumé</span><ArrowDownRightFallback /></button>
-        <InternalLink href="/contact?service=website-development" navigate={navigate} className="quick-tile"><Wrench size={18} /><span>Start a project</span><ArrowUpRight size={15} /></InternalLink>
-        <InternalLink href="/contact" navigate={navigate} className="quick-tile"><Mail size={18} /><span>Contact</span><ArrowUpRight size={15} /></InternalLink>
-      </div>
-    </section>
-    <div className="home-grid">
-      <div className="home-main-column">
-        {order.map(key => {
-          if (key === 'profile') return <section className="home-panel welcome-panel" key={key}>
-            <SectionLabel>WELCOME / PROFILE</SectionLabel>
-            <div className="welcome-copy"><div><p className="eyebrow">PARTHIV BINISH</p><h2>Programmer &amp; Infrastructure Support Engineer</h2></div><p>I build it, and I know how to keep it running.</p></div>
-            <div className="welcome-meta"><span><Monitor size={14} /> Hyderabad, India</span><span>From Idukki, Kerala</span><span><BriefcaseBusiness size={14} /> Network Operations · TCS</span></div>
-          </section>;
-          if (key === 'experience') return <section className="home-panel" key={key}>
-            <SectionLabel aside={<InternalLink href="/changes" navigate={navigate}>All changes <ArrowUpRight size={12} /></InternalLink>}>EXPERIENCE / RELEASE HISTORY</SectionLabel>
-            {experienceRows.map(item => {
-              const change = changes[item.index];
-              return <InternalLink className="mini-record" key={item.role} href={'/changes/' + change.slug} navigate={navigate}><span className="mini-date">{item.period}</span><div><strong>{item.role}</strong><small>{item.organisation}</small></div><ChevronRight size={14} /></InternalLink>;
-            })}
-          </section>;
-          if (key === 'catalog') return <section className="home-panel" key={key}>
-            <SectionLabel aside={<InternalLink href="/catalog" navigate={navigate}>All services <ArrowUpRight size={12} /></InternalLink>}>SERVICE CATALOG</SectionLabel>
-            {catalog.map(item => <InternalLink className="mini-record" key={item.id} href="/catalog" navigate={navigate}><span className="mini-date">{item.id}</span><div><strong>{item.title}</strong><small>{item.description}</small></div><ChevronRight size={14} /></InternalLink>)}
-          </section>;
-          if (key === 'builds') return <section className="home-panel" key={key}>
-            <SectionLabel aside={<InternalLink href="/builds" navigate={navigate}>All builds <ArrowUpRight size={12} /></InternalLink>}>SELECTED BUILDS</SectionLabel>
-            {builds.slice(0, 3).map(item => <RecordRow key={item.id} item={item} href={'/builds/' + item.slug} navigate={navigate} type={item.id} meta={item.stack.join(' · ')} />)}
-          </section>;
-          if (key === 'education') return <section className="home-panel" key={key}>
-            <SectionLabel aside={<InternalLink href="/changes" navigate={navigate}>Education &amp; training <ArrowUpRight size={12} /></InternalLink>}>EDUCATION / CERTIFICATION</SectionLabel>
-            <InternalLink className="mini-record" href="/changes/bachelor-of-computer-applications" navigate={navigate}><span className="mini-date">2022 — 2025</span><div><strong>{education.degree}</strong><small>{education.institution}</small></div><ChevronRight size={14} /></InternalLink>
-            <InternalLink className="mini-record" href="/changes/cyber-security-analytics-certification" navigate={navigate}><span className="mini-date">CERTIFICATION</span><div><strong>{certifications[0]}</strong><small>Certification</small></div><ChevronRight size={14} /></InternalLink>
-          </section>;
-          if (key === 'skills') return <section className="home-panel" key={key}>
-            <SectionLabel aside={<InternalLink href="/skills" navigate={navigate}>All skills <ArrowUpRight size={12} /></InternalLink>}>CONFIGURATION ITEMS</SectionLabel>
-            <div className="home-skill-preview">{['Monitoring', 'Network', 'Backend', 'Frontend', 'Databases', 'Cloud / Deploy'].map(group => <InternalLink key={group} href="/skills" navigate={navigate}>{group}<ChevronRight size={13} /></InternalLink>)}</div>
-          </section>;
-          return null;
-        })}
-      </div>
-      <aside className="home-side-column">
-        <section className="home-panel audience-panel"><SectionLabel>READING AS</SectionLabel><label className="sr-only" htmlFor="audience-home">Choose audience</label><select id="audience-home" value={audience} onChange={event => setAudience(event.target.value)}>{AUDIENCES.map(item => <option key={item}>{item}</option>)}</select><p>{audience === 'Recruiter' ? 'Experience, skills and education are prioritised.' : audience === 'Client' ? 'Services and selected builds are prioritised.' : 'Stacks, repositories and technical work are prioritised.'}</p></section>
-        <section className="home-panel"><SectionLabel>RECENTLY UPDATED</SectionLabel><EmptyState icon={Clock3} title="No recent updates">No dated records are available yet.</EmptyState></section>
-        <section className="home-panel quick-facts"><SectionLabel>AT A GLANCE</SectionLabel><div><strong>05</strong><span>Build records</span></div><div><strong>03</strong><span>Experience and training records</span></div><div><strong>{skillItems.length}</strong><span>Configuration items</span></div></section>
-        <section className="home-panel audience-context"><SectionLabel>POSITIONING</SectionLabel><p>Software development with an operations mindset: build the thing, understand the system, and care about how it runs.</p><InternalLink href="/contact" navigate={navigate} className="text-link">Start a conversation <ArrowUpRight size={14} /></InternalLink></section>
-      </aside>
+function Overview({ incidents, tasks, setPage, openIncident, createIncident }) {
+  const active = incidents.filter(x => !['Resolved', 'Closed'].includes(x.state));
+  const resolved = incidents.filter(x => ['Resolved', 'Closed'].includes(x.state));
+  const inProgress = incidents.filter(x => x.state === 'In Progress');
+  return <div className="page">
+    <div className="welcome-strip"><div><div className="eyebrow">PERSONAL INSTANCE / HYDERABAD, INDIA</div><h1>Good evening, Parthiv <span>✦</span></h1><p>Your service operations workspace. Here's what's happening today.</p></div><div className="welcome-date"><CalendarDays size={15}/> Sunday, 06 December 2026</div></div>
+    <div className="metric-grid">
+      <button className="metric-card" onClick={() => setPage('incidents')}><span className="metric-top"><span>OPEN INCIDENTS</span><AlertCircle size={17}/></span><strong>{active.length.toString().padStart(2, '0')}</strong><small><span className="metric-dot blue"/> Requiring attention</small></button>
+      <button className="metric-card" onClick={() => setPage('tasks')}><span className="metric-top"><span>MY ACTIVE TASKS</span><ListChecks size={17}/></span><strong>{tasks.filter(x => x.state !== 'Completed').length.toString().padStart(2, '0')}</strong><small><span className="metric-dot amber"/> Assigned to you</small></button>
+      <button className="metric-card" onClick={() => setPage('incidents')}><span className="metric-top"><span>IN PROGRESS</span><Activity size={17}/></span><strong>{inProgress.length.toString().padStart(2, '0')}</strong><small><span className="metric-dot green"/> Currently being worked</small></button>
+      <button className="metric-card" onClick={() => setPage('incidents')}><span className="metric-top"><span>RESOLVED</span><CheckCircle2 size={17}/></span><strong>{resolved.length.toString().padStart(2, '0')}</strong><small><span className="metric-dot green"/> Completed records</small></button>
     </div>
-  </div>;
-}
-function ArrowDownRightFallback() {
-  return <ArrowUpRight size={15} className="rotate-arrow" />;
-}
-
-function CatalogPage({ navigate }) {
-  return <><PageHeader eyebrow="SERVICE CATALOG / SRV" title="Services" description="A small catalog of the work I am open to taking on. Scope is discussed and agreed before work begins." />
-    <div className="catalog-grid">{catalog.map((item, index) => <article className="catalog-card" key={item.id}>
-      <div className="catalog-card-top"><span>{item.id}</span><span>0{index + 1} / 03</span></div><div className="catalog-icon">{index === 0 ? <Monitor size={21} /> : index === 1 ? <Layers3 size={21} /> : <Code2 size={21} />}</div>
-      <h2>{item.title}</h2><p>{item.description}</p><div className="catalog-card-foot"><span>REQUEST / DISCUSS SCOPE</span><InternalLink href={'/contact?service=' + item.slug} navigate={navigate} className="action-link">Request this <ArrowUpRight size={15} /></InternalLink></div>
-    </article>)}</div>
-  </>;
-}
-function BuildsPage({ navigate }) {
-  return <><PageHeader eyebrow="BUILDS / BLD" title="Build records" description="Projects and case studies from the existing portfolio, retained in their original order." />
-    <div className="list-toolbar"><span>{builds.length} RECORDS</span><span>PROJECTS / CASE STUDIES</span></div>
-    <div className="record-list">{builds.map(item => <RecordRow key={item.id} item={item} href={'/builds/' + item.slug} navigate={navigate} type={<StatusChip status={item.status} />} meta={item.stack.join(' · ')} />)}</div>
-  </>;
-}
-function ChangesPage({ navigate }) {
-  return <><PageHeader eyebrow="CHANGES / CHG" title="Experience history" description="Roles, training and education recorded as professional change entries — separate from personal builds." />
-    <div className="list-toolbar"><span>{changes.length} RECORDS</span><span>ROLES / TRAINING / EDUCATION</span></div>
-    <div className="record-list">{changes.map(item => <RecordRow key={item.id} item={item} href={'/changes/' + item.slug} navigate={navigate} type={item.type} meta={item.organisation + (item.period ? ' · ' + item.period : '')} />)}</div>
-  </>;
-}
-function KnowledgePage({ navigate }) {
-  return <><PageHeader eyebrow="KNOWLEDGE / KB" title="Knowledge base" description="Notes and learning records. Only published articles will appear here." />
-    {knowledge.length ? <div className="record-list">{knowledge.map(item => <RecordRow key={item.slug} item={{id:'KB',title:item.title,summary:item.summary}} href={'/knowledge/' + item.slug} navigate={navigate} type="ARTICLE" meta={item.updated} />)}</div> : <EmptyState icon={BookOpen} title="No articles published yet">Knowledge articles will appear here when published.</EmptyState>}
-  </>;
-}
-const GROUP_ICONS = { Monitoring: Activity, Network, Backend: Server, Frontend: Code2, Databases: Database, 'Cloud / Deploy': Cloud };
-function SkillsPage({ navigate }) {
-  const groups = ['Monitoring', 'Network', 'Backend', 'Frontend', 'Databases', 'Cloud / Deploy'];
-  return <><PageHeader eyebrow="CONFIGURATION ITEMS / CI" title="Skills & tools" description="Tools and technologies grouped by practice area. A used-in relationship appears only where the current build stack confirms it." />
-    <div className="skill-groups">{groups.map(group => {
-      const Icon = GROUP_ICONS[group] || Wrench;
-      const items = skillItems.filter(item => item.group === group);
-      return <section className="skill-group-panel" key={group}><div className="skill-group-heading"><Icon size={18} /><div><h2>{group}</h2><span>{String(items.length).padStart(2, '0')} CONFIGURATION ITEMS</span></div></div>
-        <div className="skill-config-list">{items.map(item => <article className="skill-config" key={item.name}><div><strong>{item.name}</strong><span>CONFIGURATION ITEM</span></div><div className="used-in"><small>USED IN</small>{item.usedIn.length ? item.usedIn.map(id => { const build = builds.find(entry => entry.id === id); return <InternalLink key={id} href={'/builds/' + build.slug} navigate={navigate}>{id} · {build.title}</InternalLink>; }) : <span className="not-linked">No linked build</span>}</div></article>)}</div>
-      </section>;
-    })}</div>
-  </>;
-}
-function NowPage() {
-  return <><PageHeader eyebrow="NOW / CURRENT FOCUS" title="What I'm working on" description="A snapshot of current focus and recent learning." />
-    <div className="now-record"><div className="now-record-meta"><span>LAST UPDATED</span><strong>{now.updated || 'NOT UPDATED'}</strong></div><EmptyState icon={Clock3} title="No current update published">A current focus update will appear here when available.</EmptyState></div>
-  </>;
-}
-function ContactPage({ path, navigate }) {
-  const serviceSlug = new URLSearchParams(path.split('?')[1] || '').get('service') || '';
-  const initialService = catalog.find(item => item.slug === serviceSlug);
-  const [service, setService] = useState('');
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [message, setMessage] = useState('');
-  const [notice, setNotice] = useState('');
-  useEffect(() => { setService(initialService?.slug || ''); }, [serviceSlug]);
-  const submit = event => {
-    event.preventDefault();
-    const chosen = catalog.find(item => item.slug === service);
-    const subject = chosen ? 'Project enquiry: ' + chosen.title : 'Contact from The Workbench';
-    const body = ['Name: ' + name, 'Reply email: ' + email, 'Service: ' + (chosen?.title || 'Not specified'), '', message].join('\n');
-    setNotice('Your default email application should open with the message prepared. It is not sent by this website.');
-    openEmailDraft(subject, body);
-  };
-  return <><PageHeader eyebrow="CONTACT / REQUEST" title="Start a conversation" description="Share a little context. The form opens your email application with the details prepared; this site does not store or transmit the message." />
-    <div className="contact-layout"><form className="contact-form" onSubmit={submit}>
-      <div className="form-heading"><span>NEW REQUEST</span><span>DIRECT CONTACT / 01</span></div>
-      <label>Your name<input required value={name} onChange={event => setName(event.target.value)} placeholder="Name" autoComplete="name" /></label>
-      <label>Your email<input required type="email" value={email} onChange={event => setEmail(event.target.value)} placeholder="you@example.com" autoComplete="email" /></label>
-      <label>What would you like to discuss?<select value={service} onChange={event => setService(event.target.value)}><option value="">General enquiry</option>{catalog.map(item => <option key={item.slug} value={item.slug}>{item.title}</option>)}</select></label>
-      <label>Project or message<textarea required rows="6" value={message} onChange={event => setMessage(event.target.value)} placeholder="A few details about what you have in mind..." /></label>
-      <button className="primary-button" type="submit">Prepare email <ArrowUpRight size={16} /></button>
-      {notice && <p className="form-notice" role="status">{notice}</p>}
-    </form><aside className="contact-aside"><SectionLabel>DIRECT CHANNELS</SectionLabel><p>Prefer a direct route? Find me on these professional profiles.</p>{contactLinks.map(item => <a key={item.label} href={item.href} target="_blank" rel="noreferrer" className="direct-link">{item.label}<ExternalLink size={14} /></a>)}<div className="contact-note"><Mail size={17} /><p>Email is prepared in your local mail app so your message stays under your control.</p></div></aside></div>
-  </>;
-}
-
-function RecordSidebar({ relatedBuilds = [], relatedSkills = [], navigate }) {
-  return <aside className="record-sidebar"><section><SectionLabel>RELATED ITEMS</SectionLabel>{relatedBuilds.length ? relatedBuilds.map(item => <InternalLink key={item.id} href={'/builds/' + item.slug} navigate={navigate} className="related-link"><span>{item.id}</span><strong>{item.title}</strong><ChevronRight size={13} /></InternalLink>) : <p className="sidebar-empty">No related records.</p>}</section><section><SectionLabel>CONFIGURATION ITEMS USED</SectionLabel>{relatedSkills.length ? relatedSkills.map(item => <div className="related-skill" key={item.name}><span>{item.group}</span><strong>{item.name}</strong></div>) : <p className="sidebar-empty">No configuration items linked.</p>}</section></aside>;
-}
-function RecordTabs({ active, setActive }) {
-  const tabs = ['Overview', 'Postmortem', 'Activity', 'Links'];
-  return <div className="record-tabs" role="tablist" aria-label="Record sections">{tabs.map(item => <button key={item} id={'record-tab-' + item.toLowerCase()} type="button" role="tab" aria-controls="record-panel" aria-selected={active === item} tabIndex={active === item ? 0 : -1} className={active === item ? 'is-active' : ''} onClick={() => setActive(item)} onKeyDown={event => {
-    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
-    event.preventDefault();
-    const current = tabs.indexOf(item);
-    const next = (current + (event.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
-    setActive(tabs[next]);
-    document.getElementById('record-tab-' + tabs[next].toLowerCase())?.focus();
-  }}>{item}</button>)}</div>;
-}
-function BuildDetail({ slug, navigate }) {
-  const item = builds.find(entry => entry.slug === slug);
-  const [tab, setTab] = useState('Overview');
-  if (!item) return <NotFound navigate={navigate} />;
-  const relatedSkills = skillItems.filter(skill => skill.usedIn.includes(item.id));
-  const relatedBuilds = builds.filter(entry => entry.id !== item.id && entry.stack.some(tool => item.stack.includes(tool)));
-  return <div className="record-detail"><InternalLink href="/builds" navigate={navigate} className="back-link"><ArrowLeft size={14} /> All builds</InternalLink>
-    <div className="record-detail-header"><div><span className="record-id">{item.id}</span><h1>{item.title}</h1><p>{item.kind}</p></div><div className="record-header-status"><StatusChip status={item.status} /><span>OWNER / PARTHIV BINISH</span></div></div>
-    <div className="record-facts"><div><small>STATUS</small><StatusChip status={item.status} /></div><div><small>OWNER</small><strong>Parthiv Binish</strong></div><div><small>STACK</small><strong>{item.stack.join(' · ')}</strong></div><div><small>DATES</small><strong>Not recorded</strong></div></div>
-    <div className="record-detail-grid"><div className="record-main"><RecordTabs active={tab} setActive={setTab} />
-      {tab === 'Overview' && <section className="record-tab-panel" id="record-panel" role="tabpanel" aria-labelledby={'record-tab-' + tab.toLowerCase()}><SectionLabel>OVERVIEW</SectionLabel><p className="record-summary">{item.summary}</p><SectionLabel>TECHNOLOGY STACK</SectionLabel><div className="stack-tags">{item.stack.map(tool => <span key={tool}>{tool}</span>)}</div><SectionLabel>PROJECT LINKS</SectionLabel>{item.links.map(link => <a key={link.url} className="external-record-link" href={link.url} target="_blank" rel="noreferrer">{link.label}<ExternalLink size={14} /></a>)}</section>}
-      {tab === 'Postmortem' && <section className="record-tab-panel" id="record-panel" role="tabpanel" aria-labelledby={'record-tab-' + tab.toLowerCase()}><SectionLabel>POSTMORTEM / LEARNING RECORD</SectionLabel>{Object.values(item.postmortem).some(Boolean) ? [['Problem',item.postmortem.problem],['Challenge',item.postmortem.challenge],['Change',item.postmortem.change],['Outcome',item.postmortem.outcome]].filter(([,value]) => value).map(([label,value]) => <div className="postmortem-row" key={label}><strong>{label}</strong><p>{value}</p></div>) : <EmptyState icon={BookOpen} title="No postmortem published">No postmortem is available for this build.</EmptyState>}</section>}
-      {tab === 'Activity' && <section className="record-tab-panel" id="record-panel" role="tabpanel" aria-labelledby={'record-tab-' + tab.toLowerCase()}><SectionLabel>ACTIVITY / TIMELINE</SectionLabel><EmptyState icon={Clock3} title="No dated milestones">No dated activity is recorded for this build.</EmptyState></section>}
-      {tab === 'Links' && <section className="record-tab-panel" id="record-panel" role="tabpanel" aria-labelledby={'record-tab-' + tab.toLowerCase()}><SectionLabel>LINKED RESOURCES</SectionLabel>{item.links.map(link => <a className="external-record-link" key={link.url} href={link.url} target="_blank" rel="noreferrer">{link.label}<ExternalLink size={14} /></a>)}</section>}
-    </div><RecordSidebar relatedBuilds={relatedBuilds} relatedSkills={relatedSkills} navigate={navigate} /></div>
-  </div>;
-}
-function ChangeDetail({ slug, navigate }) {
-  const item = changes.find(entry => entry.slug === slug);
-  const [tab, setTab] = useState('Overview');
-  if (!item) return <NotFound navigate={navigate} />;
-  return <div className="record-detail"><InternalLink href="/changes" navigate={navigate} className="back-link"><ArrowLeft size={14} /> All changes</InternalLink>
-    <div className="record-detail-header"><div><span className="record-id">{item.id}</span><h1>{item.title}</h1><p>{item.organisation}</p></div><div className="record-header-status"><span className="record-type">{item.type}</span><span>OWNER / PARTHIV BINISH</span></div></div>
-    <div className="record-facts"><div><small>TYPE</small><strong>{item.type}</strong></div><div><small>ORGANISATION</small><strong>{item.organisation}</strong></div><div><small>PERIOD</small><strong>{item.period || 'Not recorded'}</strong></div><div><small>OWNER</small><strong>Parthiv Binish</strong></div></div>
-    <div className="record-detail-grid"><div className="record-main"><RecordTabs active={tab} setActive={setTab} />
-      {tab === 'Overview' && <section className="record-tab-panel" id="record-panel" role="tabpanel" aria-labelledby={'record-tab-' + tab.toLowerCase()}><SectionLabel>RELEASE NOTES / OVERVIEW</SectionLabel><p className="record-summary">{item.summary}</p><SectionLabel>SHIPPED</SectionLabel><EmptyState icon={Layers3} title="No shipped items listed">No release items are published for this record.</EmptyState><SectionLabel>LEARNED</SectionLabel><EmptyState icon={BookOpen} title="No learning notes listed">No learning notes are published for this record.</EmptyState></section>}
-      {tab === 'Postmortem' && <section className="record-tab-panel" id="record-panel" role="tabpanel" aria-labelledby={'record-tab-' + tab.toLowerCase()}><SectionLabel>POSTMORTEM</SectionLabel><EmptyState title="Not applicable yet">Postmortems are reserved for build records.</EmptyState></section>}
-      {tab === 'Activity' && <section className="record-tab-panel" id="record-panel" role="tabpanel" aria-labelledby={'record-tab-' + tab.toLowerCase()}><SectionLabel>ACTIVITY / TIMELINE</SectionLabel><EmptyState icon={Clock3} title="No dated milestones">No dated activity is recorded for this entry.</EmptyState></section>}
-      {tab === 'Links' && <section className="record-tab-panel" id="record-panel" role="tabpanel" aria-labelledby={'record-tab-' + tab.toLowerCase()}><SectionLabel>RELATED LINKS</SectionLabel><EmptyState title="No related links">No external links are published for this record.</EmptyState></section>}
-    </div><RecordSidebar navigate={navigate} /></div>
-  </div>;
-}
-function KnowledgeDetail({ slug, navigate }) {
-  const item = knowledge.find(entry => entry.slug === slug);
-  if (!item) return <NotFound navigate={navigate} />;
-  return <><InternalLink href="/knowledge" navigate={navigate} className="back-link"><ArrowLeft size={14} /> Knowledge base</InternalLink><PageHeader eyebrow="KNOWLEDGE ARTICLE" title={item.title} description={item.summary} /><article className="knowledge-body">{item.body}</article></>;
-}
-function SearchPage({ path, navigate }) {
-  const query = new URLSearchParams(path.split('?')[1] || '').get('q') || '';
-  const [value, setValue] = useState('');
-  useEffect(() => setValue(query), [query]);
-  return <><PageHeader eyebrow="SEARCH / RESULTS" title="Search records" description="Search across builds, changes, services, skills and knowledge." /><form className="search-page-form" onSubmit={event => { event.preventDefault(); navigate('/search?q=' + encodeURIComponent(value)); }}><Search size={18} /><input autoFocus aria-label="Search records" value={value} onChange={event => setValue(event.target.value)} placeholder="What are you looking for?" /><button type="submit">Search</button></form><SearchResults query={query} navigate={navigate} /></>;
-}
-function NotFound({ navigate }) {
-  return <div className="not-found"><span className="record-id">ERROR / 404</span><h1>This record isn't here.</h1><p>The address may have changed, or the record may not exist.</p><InternalLink href="/" navigate={navigate} className="primary-button">Return home <ArrowRight size={15} /></InternalLink></div>;
-}
-function MobileMore({ open, onClose, navigate }) {
-  if (!open) return null;
-  return <div className="mobile-more-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}><nav className="mobile-more" role="dialog" aria-modal="true" aria-label="More sections"><div className="mobile-more-heading"><strong>THE WORKBENCH</strong><IconButton label="Close navigation" onClick={onClose}><X size={18} /></IconButton></div>{NAV.map(item => { const Icon = item.icon; return <InternalLink key={item.href} href={item.href} navigate={navigate} onClick={onClose}><Icon size={17} />{item.label}<ChevronRight size={14} /></InternalLink>; })}</nav></div>;
-}
-
-export default function App({ initialPath = '/' }) {
-  const [path, setPath] = useState(() => initialPath || (typeof window !== 'undefined' ? window.location.pathname + window.location.search : '/'));
-  const [audience, setAudience] = usePersistentState('workbench-audience', 'Recruiter');
-  const [theme, setTheme] = usePersistentState('workbench-theme', 'system');
-  const [collapsed, setCollapsed] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [mobileMore, setMobileMore] = useState(false);
-  const navigate = useCallback(to => {
-    if (typeof window === 'undefined') return;
-    window.history.pushState({}, '', to);
-    setPath(window.location.pathname + window.location.search);
-    setMobileMore(false);
-    window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  }, []);
-  const closeSearch = useCallback(() => setSearchOpen(false), []);
-  useEffect(() => {
-    const pop = () => setPath(window.location.pathname + window.location.search);
-    window.addEventListener('popstate', pop);
-    return () => window.removeEventListener('popstate', pop);
-  }, []);
-  useEffect(() => {
-    const key = event => {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); setSearchOpen(true); }
-      if (event.key === 'Escape') setMobileMore(false);
-    };
-    window.addEventListener('keydown', key);
-    return () => window.removeEventListener('keydown', key);
-  }, []);
-  useEffect(() => {
-    if (theme === 'system') delete document.documentElement.dataset.theme;
-    else document.documentElement.dataset.theme = theme;
-    const themeMeta = document.querySelector('meta[name="theme-color"]');
-    const dark = theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    if (themeMeta) themeMeta.setAttribute('content', dark ? '#15130F' : '#EFEAE0');
-  }, [theme]);
-  useEffect(() => {
-    const [title, description] = getMeta(path);
-    document.title = title;
-    const desc = document.querySelector('meta[name="description"]');
-    if (desc) desc.setAttribute('content', description);
-    const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.setAttribute('href', 'https://parthiv.app' + normalizePath(path));
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', title);
-    const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute('content', description);
-    const twitterTitle = document.querySelector('meta[name="twitter:title"]');
-    if (twitterTitle) twitterTitle.setAttribute('content', title);
-    const twitterDescription = document.querySelector('meta[name="twitter:description"]');
-    if (twitterDescription) twitterDescription.setAttribute('content', description);
-    const ogUrl = document.querySelector('meta[property="og:url"]');
-    if (ogUrl) ogUrl.setAttribute('content', 'https://parthiv.app' + normalizePath(path));
-  }, [path]);
-  const cleanPath = normalizePath(path);
-  const isBuildDetail = cleanPath.startsWith('/builds/');
-  const isChangeDetail = cleanPath.startsWith('/changes/');
-  const isKnowledgeDetail = cleanPath.startsWith('/knowledge/');
-  const meta = getMeta(path);
-  const navActive = isBuildDetail ? '/builds' : isChangeDetail ? '/changes' : isKnowledgeDetail ? '/knowledge' : cleanPath;
-  const isHome = cleanPath === '/';
-  const page = (() => {
-    if (isHome) return <HomePage navigate={navigate} audience={audience} setAudience={setAudience} onSearch={() => setSearchOpen(true)} theme={theme} />;
-    if (cleanPath === '/catalog') return <CatalogPage navigate={navigate} />;
-    if (cleanPath === '/builds') return <BuildsPage navigate={navigate} />;
-    if (isBuildDetail) return <BuildDetail slug={cleanPath.split('/')[2]} navigate={navigate} />;
-    if (cleanPath === '/changes') return <ChangesPage navigate={navigate} />;
-    if (isChangeDetail) return <ChangeDetail slug={cleanPath.split('/')[2]} navigate={navigate} />;
-    if (cleanPath === '/knowledge') return <KnowledgePage navigate={navigate} />;
-    if (isKnowledgeDetail) return <KnowledgeDetail slug={cleanPath.split('/')[2]} navigate={navigate} />;
-    if (cleanPath === '/skills') return <SkillsPage navigate={navigate} />;
-    if (cleanPath === '/now') return <NowPage />;
-    if (cleanPath === '/contact') return <ContactPage path={path} navigate={navigate} />;
-    if (cleanPath === '/search') return <SearchPage path={path} navigate={navigate} />;
-    return <NotFound navigate={navigate} />;
-  })();
-  const themeIsDark = theme === 'dark';
-  return <div className={'app-shell ' + (collapsed ? 'sidebar-collapsed' : '') + (isHome ? ' is-home' : '')}>
-    <a className="skip-link" href="#main-content">Skip to content</a>
-    <header className="topbar">
-      <div className="topbar-brand"><IconButton label={collapsed ? 'Expand navigation' : 'Collapse navigation'} className="sidebar-toggle" onClick={() => setCollapsed(value => !value)}>{collapsed ? <PanelLeftOpen size={18} /> : <PanelLeftClose size={18} />}</IconButton><InternalLink href="/" navigate={navigate} className="brand-wordmark"><span className="brand-mark">W<span>.</span></span><span>The Workbench<small>PARTHIV BINISH</small></span></InternalLink></div>
-      <button type="button" className="global-search-trigger" aria-label="Search the Workbench" onClick={() => setSearchOpen(true)}><Search size={17} /><span>Search the Workbench</span><kbd>Ctrl K</kbd></button>
-      <div className="topbar-actions"><label className="audience-select"><span>READING AS</span><select aria-label="Reading as" value={audience} onChange={event => setAudience(event.target.value)}>{AUDIENCES.map(item => <option key={item}>{item}</option>)}</select><ChevronDown size={13} /></label><button type="button" className="resume-button" aria-label="Download résumé as a text file" title="Download résumé as a text file" onClick={downloadResume}><FileDown size={15} /><span>Résumé</span></button><IconButton label={theme === 'system' ? 'Choose a manual theme' : themeIsDark ? 'Switch to light theme' : 'Follow system theme'} title={theme === 'system' ? 'Theme: system' : 'Theme: ' + theme} onClick={() => setTheme(theme === 'system' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'light' : 'dark') : themeIsDark ? 'light' : 'system')}>{theme === 'system' ? <Monitor size={17} /> : themeIsDark ? <Sun size={17} /> : <Moon size={17} />}</IconButton></div>
-    </header>
-    <div className="app-body">
-      <aside className="sidebar" aria-label="Main navigation"><div className="sidebar-section-label">WORKSPACE</div><nav>{NAV.map(item => { const Icon = item.icon; return <InternalLink key={item.href} href={item.href} navigate={navigate} className={'nav-link ' + (navActive === item.href ? 'is-active' : '')} aria-current={navActive === item.href ? 'page' : undefined} title={collapsed ? item.label : undefined}><Icon size={17} /><span>{item.label}</span>{item.href === '/catalog' && <span className="nav-count">03</span>}</InternalLink>; })}</nav><div className="sidebar-bottom"><span className="sidebar-dot" /><span>THE WORKBENCH / PERSONAL PORTAL</span></div></aside>
-      <main className="main-content" id="main-content"><div className="content-inner">{!isHome && <div className="breadcrumbs"><InternalLink href="/" navigate={navigate}>Home</InternalLink><ChevronRight size={12} /><span>{meta[0].split(' — ')[0]}</span></div>}{page}</div><footer className="app-footer"><span>THE WORKBENCH / PARTHIV BINISH</span><span>I build it, and I know how to keep it running.</span><span>HYDERABAD · INDIA</span></footer></main>
+    <div className="dashboard-grid">
+      <section className="panel recent-panel"><div className="panel-heading"><div><div className="eyebrow">SERVICE OPERATIONS</div><h2>Recent incidents</h2></div><button className="text-link" onClick={() => setPage('incidents')}>View all <ArrowRight size={14}/></button></div>
+        <RecordTable columns={[{key:'number',label:'NUMBER',render:r=><span className="record-number">{r.number}</span>},{key:'shortDescription',label:'SHORT DESCRIPTION',render:r=><span className="cell-main">{r.shortDescription}</span>},{key:'state',label:'STATE',render:r=><Status value={r.state}/>},{key:'priority',label:'PRIORITY'}]} rows={incidents.slice(0,5)} onOpen={openIncident}/>
+      </section>
+      <section className="panel task-panel"><div className="panel-heading"><div><div className="eyebrow">YOUR WORK</div><h2>My tasks</h2></div><button className="text-link" onClick={() => setPage('tasks')}>View all <ArrowRight size={14}/></button></div>
+        {tasks.slice(0,4).map(t=><button className="task-row" key={t.number} onClick={() => setPage('tasks')}><span className="task-check">{t.state==='Completed'?<Check size={13}/>:<CircleHelp size={13}/>}</span><span className="task-copy"><strong>{t.title}</strong><small>{t.number} · Due {t.due}</small></span><Status value={t.state}/></button>)}
+      </section>
     </div>
-    <nav className="mobile-bottom-nav" aria-label="Quick navigation">{NAV.slice(0, 4).map(item => { const Icon = item.icon; return <InternalLink key={item.href} href={item.href} navigate={navigate} className={navActive === item.href ? 'is-active' : ''}><Icon size={18} /><span>{item.label}</span></InternalLink>; })}<button type="button" onClick={() => setMobileMore(true)}><Menu size={18} /><span>More</span></button></nav>
-    <MobileMore open={mobileMore} onClose={() => setMobileMore(false)} navigate={navigate} />
-    <SearchDialog open={searchOpen} onClose={closeSearch} navigate={navigate} />
+    <div className="dashboard-grid lower-grid">
+      <section className="panel"><div className="panel-heading"><div><div className="eyebrow">QUICK ACTIONS</div><h2>What would you like to do?</h2></div></div><div className="quick-actions">
+        <button onClick={createIncident}><span className="quick-icon blue"><AlertCircle size={19}/></span><span><b>Report an incident</b><small>Log an issue or interruption</small></span><ChevronRight size={16}/></button>
+        <button onClick={() => setPage('catalog')}><span className="quick-icon violet"><Grid2X2 size={19}/></span><span><b>Browse services</b><small>Explore available services</small></span><ChevronRight size={16}/></button>
+        <button onClick={() => setPage('cmdb')}><span className="quick-icon green"><Database size={19}/></span><span><b>View configuration items</b><small>Explore systems and assets</small></span><ChevronRight size={16}/></button>
+      </div></section>
+      <section className="panel profile-card"><div className="panel-heading"><div><div className="eyebrow">YOUR PROFILE</div><h2>Caller information</h2></div><User size={17}/></div><div className="caller-profile"><div className="avatar-large">PB</div><div><b>Parthiv Binish</b><small>Programmer · Infrastructure Support</small><small><MapPin size={12}/> Hyderabad, Telangana, India</small></div></div><div className="profile-details"><span><Mail size={13}/> {EMAIL}</span><span><BriefcaseBusiness size={13}/> Tata Consultancy Services · Network Operations</span></div><button className="outline-button full" onClick={() => setPage('people')}>View contact details <ArrowUpRight size={14}/></button></section>
+    </div>
+    <div className="portal-footer"><span>PARTHIV SERVICE PORTAL</span><span>Built around service management · Personal portfolio instance</span><span>© 2026 Parthiv Binish</span></div>
   </div>;
 }
+function IncidentList({ incidents, openIncident, createIncident }) {
+  const [query,setQuery]=useState(''); const [state,setState]=useState('All'); const [priority,setPriority]=useState('All');
+  const filtered=incidents.filter(r=>(state==='All'||r.state===state)&&(priority==='All'||r.priority===priority)&&[r.number,r.shortDescription,r.caller,r.assignmentGroup,r.assignedTo,r.ci].join(' ').toLowerCase().includes(query.toLowerCase()));
+  return <div className="page"><SectionTitle eyebrow="SERVICE MANAGEMENT / INCIDENTS" title="Incidents" description="Track, investigate and manage service interruptions." action={<button className="primary-button" onClick={createIncident}><Plus size={16}/> New incident</button>}/>
+    <div className="list-toolbar"><div className="toolbar-search"><Search size={15}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search incidents..."/></div><div className="toolbar-filters"><Filter size={15}/><Select value={state} onChange={setState} options={['All','New','In Progress','On Hold','Resolved','Closed']}/><Select value={priority} onChange={setPriority} options={['All','1 - Critical','2 - High','3 - Moderate','4 - Low']}/></div><span className="result-count">{filtered.length} records</span></div>
+    <div className="panel table-panel"><RecordTable columns={[{key:'number',label:'NUMBER',render:r=><span className="record-number">{r.number}</span>},{key:'shortDescription',label:'SHORT DESCRIPTION',render:r=><div className="table-primary"><b>{r.shortDescription}</b><small>{r.ci} · {r.category} / {r.subcategory}</small></div>},{key:'caller',label:'CALLER'},{key:'assignmentGroup',label:'ASSIGNMENT GROUP'},{key:'assignedTo',label:'ASSIGNED TO'},{key:'priority',label:'PRIORITY'},{key:'state',label:'STATE',render:r=><Status value={r.state}/>}]} rows={filtered} onOpen={openIncident} empty="No incidents match your filters."/></div>
+    <div className="table-note"><Info size={14}/> Select an incident row to open its full record. New records are saved in this browser.</div>
+  </div>;
+}
+function IncidentForm({ onClose, onSave, nextNumber }) {
+  const [form,setForm]=useState({...initialForm}); const [error,setError]=useState('');
+  const update=(key,value)=>setForm(p=>({...p,[key]:value}));
+  const subcats=CATEGORIES[form.category] || ['General'];
+  const submit=e=>{e.preventDefault(); if(!form.shortDescription.trim()){setError('A short description is required.');return;} onSave({...form,number:nextNumber,state:'New',opened:new Date().toLocaleString('en-GB',{hour12:false}),updated:'Just now',source:'Created in portal'});};
+  return <div className="modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)onClose();}}><section className="record-modal"><div className="modal-head"><div><div className="eyebrow">INCIDENT MANAGEMENT / NEW RECORD</div><h2>New incident</h2><p>Capture the details needed to investigate and resolve an issue.</p></div><button className="icon-button" onClick={onClose}><X size={19}/></button></div>
+    <form onSubmit={submit}><div className="form-section"><div className="form-section-title"><span>01</span><div><b>Caller & contact details</b><small>Who is reporting this incident?</small></div></div><div className="form-grid">
+      <Field label="Caller" required><Select value={form.caller} onChange={v=>update('caller',v)} options={['Parthiv Binish','Other / External caller']}/></Field>
+      <Field label="On behalf of"><input value={form.behalfOf} onChange={e=>update('behalfOf',e.target.value)} placeholder="Person or team (optional)"/></Field>
+      <Field label="Contact email"><input type="email" value={form.contactEmail} onChange={e=>update('contactEmail',e.target.value)} placeholder="name@example.com"/></Field>
+      <Field label="Contact phone"><input value={form.contactPhone} onChange={e=>update('contactPhone',e.target.value)} placeholder="+91 ..."/></Field>
+      <Field label="Location"><Select value={form.location} onChange={v=>update('location',v)} options={LOCATIONS}/></Field>
+      <Field label="Configuration item (CI)"><Select value={form.ci} onChange={v=>update('ci',v)} options={CIS}/></Field>
+    </div></div>
+    <div className="form-section"><div className="form-section-title"><span>02</span><div><b>Incident classification</b><small>Classify and assess the impact.</small></div></div><div className="form-grid">
+      <Field label="Category" required><Select value={form.category} onChange={v=>{update('category',v);update('subcategory',(CATEGORIES[v]||['General'])[0]);}} options={Object.keys(CATEGORIES)}/></Field>
+      <Field label="Subcategory"><Select value={form.subcategory} onChange={v=>update('subcategory',v)} options={subcats}/></Field>
+      <Field label="Impact"><Select value={form.impact} onChange={v=>update('impact',v)} options={['1 - High','2 - Medium','3 - Low']}/></Field>
+      <Field label="Urgency"><Select value={form.urgency} onChange={v=>update('urgency',v)} options={['1 - High','2 - Medium','3 - Low']}/></Field>
+      <Field label="Priority"><Select value={form.priority} onChange={v=>update('priority',v)} options={['1 - Critical','2 - High','3 - Moderate','4 - Low']}/></Field>
+    </div></div>
+    <div className="form-section"><div className="form-section-title"><span>03</span><div><b>Assignment</b><small>Route the incident to the right team.</small></div></div><div className="form-grid">
+      <Field label="Assignment group"><Select value={form.assignmentGroup} onChange={v=>update('assignmentGroup',v)} options={GROUPS}/></Field>
+      <Field label="Assigned to"><Select value={form.assignedTo} onChange={v=>update('assignedTo',v)} options={ASSIGNEES}/></Field>
+    </div></div>
+    <div className="form-section"><div className="form-section-title"><span>04</span><div><b>Description & notes</b><small>Describe the issue and capture context.</small></div></div><div className="form-grid one-col">
+      <Field label="Short description" required><input value={form.shortDescription} onChange={e=>update('shortDescription',e.target.value)} placeholder="Briefly describe the incident"/></Field>
+      <Field label="Description"><textarea rows="4" value={form.description} onChange={e=>update('description',e.target.value)} placeholder="What happened? Include symptoms, impact and steps already taken."/></Field>
+      <Field label="Additional comments"><textarea rows="2" value={form.comments} onChange={e=>update('comments',e.target.value)} placeholder="Comments visible to the requester"/></Field>
+      <Field label="Work notes"><textarea rows="2" value={form.workNotes} onChange={e=>update('workNotes',e.target.value)} placeholder="Internal troubleshooting notes"/></Field>
+    </div></div>
+    {error&&<div className="form-error"><AlertCircle size={15}/>{error}</div>}
+    <div className="modal-actions"><button type="button" className="outline-button" onClick={onClose}>Cancel</button><button type="submit" className="primary-button"><Check size={16}/> Submit incident</button></div></form>
+  </section></div>;
+}
+function IncidentDetail({ record, onBack, onUpdate }) {
+  const [tab,setTab]=useState('Details'); const [note,setNote]=useState('');
+  const change=(key,value)=>onUpdate({...record,[key]:value,updated:'Just now'});
+  return <div className="page"><button className="back-link" onClick={onBack}><ArrowLeft size={15}/> Back to incidents</button>
+    <div className="record-titlebar"><div><div className="eyebrow">INCIDENT / {record.number}</div><h1>{record.shortDescription}</h1><div className="record-title-meta"><span className="record-number">{record.number}</span><Status value={record.state}/><span>Opened {record.opened}</span></div></div><div className="record-actions"><button className="outline-button" onClick={()=>change('state','In Progress')}>Start work</button><button className="primary-button" onClick={()=>change('state',record.state==='Resolved'?'In Progress':'Resolved')}>{record.state==='Resolved'?'Reopen':'Resolve'} <Check size={15}/></button></div></div>
+    <div className="record-tabbar">{['Details','Activity','Related records'].map(t=><button className={tab===t?'selected':''} onClick={()=>setTab(t)} key={t}>{t}</button>)}</div>
+    {tab==='Details'&&<div className="detail-layout"><div className="panel detail-panel"><div className="detail-panel-title"><h2>Incident details</h2><span className="readonly-label">RECORD VIEW</span></div><div className="detail-fields">
+      {Object.entries({Caller:record.caller,'On behalf of':record.behalfOf,'Contact email':record.contactEmail,'Contact phone':record.contactPhone,Location:record.location,'Configuration item':record.ci,Category:record.category,Subcategory:record.subcategory,Impact:record.impact,Urgency:record.urgency,Priority:record.priority,'Assignment group':record.assignmentGroup,'Assigned to':record.assignedTo,'Short description':record.shortDescription}).map(([k,v])=><div className="detail-field" key={k}><span>{k}</span><b>{v||'—'}</b></div>)}
+      <div className="detail-field wide"><span>Description</span><p>{record.description||'No description provided.'}</p></div><div className="detail-field wide"><span>Additional comments</span><p>{record.comments||'No additional comments.'}</p></div><div className="detail-field wide"><span>Work notes</span><p>{record.workNotes||'No work notes recorded.'}</p></div>
+    </div></div><aside className="detail-aside"><div className="panel"><h3>Record status</h3><Status value={record.state}/><div className="aside-meta"><span>Opened</span><b>{record.opened}</b><span>Last updated</span><b>{record.updated}</b><span>Source</span><b>{record.source||'Portal'}</b></div></div><div className="panel"><h3>Assignment</h3><div className="assignment-chip"><Users size={15}/>{record.assignmentGroup}</div><p className="aside-assignee"><User size={14}/>{record.assignedTo}</p></div></aside></div>}
+    {tab==='Activity'&&<div className="panel activity-panel"><h2>Activity stream</h2><div className="activity-entry"><span className="activity-avatar">PB</span><div><b>Parthiv Binish</b><small>{record.updated}</small><p>Record viewed and updated. Current state: {record.state}.</p></div></div>{record.comments&&<div className="activity-entry"><span className="activity-avatar muted">PB</span><div><b>Additional comments</b><small>Requester visible</small><p>{record.comments}</p></div></div>}{record.workNotes&&<div className="activity-entry"><span className="activity-avatar muted">PB</span><div><b>Work notes</b><small>Internal note</small><p>{record.workNotes}</p></div></div>}<div className="activity-compose"><textarea rows="3" value={note} onChange={e=>setNote(e.target.value)} placeholder="Add an activity note..."/><button className="primary-button" disabled={!note.trim()} onClick={()=>{change('workNotes',[record.workNotes,note].filter(Boolean).join('\\n\\n'));setNote('');}}>Add work note <Send size={14}/></button></div></div>}
+    {tab==='Related records'&&<div className="panel related-panel"><h2>Related configuration</h2><p><Database size={16}/> {record.ci}</p><p><Users size={16}/> {record.assignmentGroup}</p><p><User size={16}/> {record.caller}</p></div>}
+  </div>;
+}
+function TasksPage({ tasks, setSaved }) {
+  const [filter,setFilter]=useState('All'); const rows=tasks.filter(t=>filter==='All'||t.state===filter);
+  const updateTask=(task,state)=>setSaved(p=>({...p,tasks:(p.tasks||demoTasks).map(t=>t.number===task.number?{...t,state}:t)}));
+  return <div className="page"><SectionTitle eyebrow="WORKSPACE / TASKS" title="My Tasks" description="Work assigned to you across service operations."/><div className="list-toolbar"><div className="toolbar-filters"><Filter size={15}/><Select value={filter} onChange={setFilter} options={['All','Open','In Progress','Completed']}/></div><span className="result-count">{rows.length} tasks</span></div><div className="task-cards">{rows.map(t=><div className="task-card" key={t.number}><div className="task-card-top"><span className="record-number">{t.number}</span><Status value={t.state}/></div><h3>{t.title}</h3><p>{t.type} · {t.group}</p><div className="task-card-meta"><span><User size={13}/>{t.assignedTo}</span><span><CalendarDays size={13}/>Due {t.due}</span><span><Ticket size={13}/>{t.related}</span></div><div className="task-card-bottom"><span>Priority: <b>{t.priority}</b></span><Select value={t.state} onChange={v=>updateTask(t,v)} options={['Open','In Progress','On Hold','Completed']}/></div></div>)}</div></div>;
+}
+function CatalogPage({ onRequest }) {
+  return <div className="page"><SectionTitle eyebrow="SERVICE MANAGEMENT / CATALOG" title="Service Catalog" description="Explore services and submit a request."/><div className="catalog-intro"><span><Sparkles size={20}/></span><div><b>What can we help you with?</b><p>Choose a service to start a conversation or request work.</p></div></div><div className="catalog-grid">{catalog.map((item,i)=>{const icons=[Monitor,Layers3,Network];const Icon=icons[i]||Wrench;return <article className="catalog-card" key={item.id}><div className="catalog-card-top"><span className="catalog-icon"><Icon size={21}/></span><span className="record-number">{item.id}</span></div><h2>{item.title}</h2><p>{item.description}</p><div className="catalog-card-bottom"><span>CONSULTATION / PROJECT</span><button onClick={()=>onRequest(item.title)}>Request service <ArrowUpRight size={14}/></button></div></article>;})}</div></div>;
+}
+function RequestsPage({ tasks }) {
+  return <div className="page"><SectionTitle eyebrow="WORKSPACE / REQUESTS" title="Service Requests" description="Requests and project enquiries submitted through this personal service portal."/><div className="panel table-panel"><RecordTable columns={[{key:'number',label:'REQUEST'},{key:'title',label:'SHORT DESCRIPTION'},{key:'type',label:'TYPE'},{key:'group',label:'ASSIGNMENT GROUP'},{key:'state',label:'STATE',render:r=><Status value={r.state}/>}]} rows={tasks.filter(t=>t.type.toLowerCase().includes('project')||t.type.toLowerCase().includes('documentation'))} empty="No service requests yet."/></div><div className="table-note"><Info size={14}/> Use the Service Catalog to submit a new request.</div></div>;
+}
+function CMDBPage() {
+  const items=CIS.map((name,i)=>({id:'CI'+String(1001+i),name,type:i<6?'Infrastructure / Monitoring':i===6?'Web application':'Project / Case study',owner:i<6?'Network Operations':'Parthiv Binish',status:i===8||i===9?'Study':'Operational'}));
+  const [query,setQuery]=useState('');const rows=items.filter(x=>(x.name+' '+x.type+' '+x.owner).toLowerCase().includes(query.toLowerCase()));
+  return <div className="page"><SectionTitle eyebrow="CONFIGURATION / CMDB" title="Configuration Items" description="A catalogue of systems, platforms, tools and project assets."/><div className="list-toolbar"><div className="toolbar-search"><Search size={15}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search configuration items..."/></div><span className="result-count">{rows.length} items</span></div><div className="panel table-panel"><RecordTable columns={[{key:'id',label:'CI ID',render:r=><span className="record-number">{r.id}</span>},{key:'name',label:'CONFIGURATION ITEM',render:r=><span className="cell-main">{r.name}</span>},{key:'type',label:'CLASSIFICATION'},{key:'owner',label:'OWNER'},{key:'status',label:'STATUS',render:r=><Status value={r.status}/>}]} rows={rows}/></div><div className="table-note"><Info size={14}/> Configuration items connect operational tools, infrastructure experience and selected portfolio projects.</div></div>;
+}
+function GroupsPage() {
+  const data=[['Network Operations','NOC / TMNA','Monitoring, network health, alerts and service restoration','Parthiv Binish'],['IT Service Desk','Service Management','Incident intake, triage and user support','Service Desk Queue'],['Application Support','Applications','Application issues, enhancements and integrations','Application Support Queue'],['Infrastructure','Infrastructure Operations','Servers, data center and platform availability','Network Operations Queue'],['Web & Development','Engineering','Web applications, APIs and software delivery','Parthiv Binish']];
+  return <div className="page"><SectionTitle eyebrow="CONFIGURATION / TEAMS" title="Assignment Groups" description="Support teams and routing queues used across incident and task records."/><div className="group-grid">{data.map((g,i)=><article className="group-card" key={g[0]}><div className="group-card-top"><span className="group-icon"><Users size={19}/></span><span className="record-number">GRP-{String(i+1).padStart(3,'0')}</span></div><h2>{g[0]}</h2><span className="group-dept">{g[1]}</span><p>{g[2]}</p><div className="group-owner"><span className="avatar-small">PB</span><span><small>Group lead / primary contact</small><b>{g[3]}</b></span></div></article>)}</div></div>;
+}
+function PeoplePage() {
+  return <div className="page"><SectionTitle eyebrow="CONFIGURATION / DIRECTORY" title="People & Contacts" description="Contact information and professional details for this service portal."/><div className="people-layout"><div className="panel people-profile"><div className="people-cover"/><div className="people-body"><div className="avatar-xl">PB</div><h2>Parthiv Binish</h2><p>Programmer · Infrastructure Support Engineer</p><div className="people-tags"><span>Network Operations</span><span>Full-stack Development</span></div><div className="people-contact"><a href={'mailto:'+EMAIL}><Mail size={15}/>{EMAIL}<ExternalLink size={13}/></a><a href="https://www.linkedin.com/in/parthiv-binish/" target="_blank" rel="noreferrer"><Contact size={15}/>LinkedIn profile<ExternalLink size={13}/></a><a href="https://github.com/Parthiv-Binish" target="_blank" rel="noreferrer"><Database size={15}/>GitHub profile<ExternalLink size={13}/></a><span><MapPin size={15}/>Hyderabad, Telangana, India</span></div></div></div><div className="people-side"><section className="panel"><h3>Employment</h3>{experience.map(e=><div className="employment-row" key={e.role}><b>{e.role}</b><span>{e.organisation}</span><small>{e.period}</small></div>)}</section><section className="panel"><h3>Education</h3><b>{education.degree}</b><p>{education.institution}</p><small>{education.period} · {education.university}</small><div className="cert-line"><ShieldCheck size={15}/>{certifications[0]}</div></section></div></div></div>;
+}
+function ChangesPage() {
+  return <div className="page"><SectionTitle eyebrow="SERVICE MANAGEMENT / CHANGE RECORDS" title="Changes" description="Professional milestones, education and selected delivery records."/><div className="panel table-panel"><RecordTable columns={[{key:'id',label:'NUMBER',render:r=><span className="record-number">{r.id}</span>},{key:'title',label:'CHANGE / MILESTONE',render:r=><div className="table-primary"><b>{r.title}</b><small>{r.summary}</small></div>},{key:'organisation',label:'ORGANISATION'},{key:'period',label:'PERIOD'},{key:'type',label:'TYPE'}]} rows={changes}/></div><div className="table-note"><Info size={14}/> Dates and descriptions reflect the supplied portfolio records.</div></div>;
+}
+function KnowledgePage() {
+  const articles=[['Network Operations','Monitoring, alert review, escalation and service restoration in network operations.','OPERATIONS'],['Incident Management','A practical view of incident classification, prioritisation, assignment and resolution.','SERVICE MANAGEMENT'],['Full-stack Development','Selected software projects, application architecture and implementation notes.','ENGINEERING']];
+  return <div className="page"><SectionTitle eyebrow="SERVICE MANAGEMENT / KNOWLEDGE" title="Knowledge Base" description="A small library of operational and engineering topics."/><div className="knowledge-grid">{articles.map((a,i)=><article className="knowledge-card" key={a[0]}><div className="knowledge-card-top"><BookOpen size={20}/><span>KB{String(1001+i)}</span></div><h2>{a[0]}</h2><p>{a[1]}</p><span className="knowledge-category">{a[2]}</span></article>)}</div><div className="table-note"><Info size={14}/> Knowledge entries are introductory summaries, not formal operational procedures.</div></div>;
+}
+function SearchOverlay({ onClose, onNavigate, incidents }) {
+  const [query,setQuery]=useState('');
+  const results=useMemo(()=>{const all=[...incidents.map(r=>({title:r.shortDescription,sub:r.number+' · Incident',page:'incidents'})),...catalog.map(r=>({title:r.title,sub:r.id+' · Service',page:'catalog'})),...builds.map(r=>({title:r.title,sub:r.id+' · Project',page:'cmdb'})),...experience.map(r=>({title:r.role+' · '+r.organisation,sub:r.period+' · Experience',page:'people'}))];return all.filter(r=>(r.title+' '+r.sub).toLowerCase().includes(query.toLowerCase())).slice(0,9);},[query,incidents]);
+  return <div className="search-overlay" onMouseDown={e=>{if(e.target===e.currentTarget)onClose();}}><section className="search-box"><div className="search-box-input"><Search size={19}/><input autoFocus value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search incidents, services, projects, people..."/><kbd>ESC</kbd><button onClick={onClose}><X size={17}/></button></div><div className="search-box-results">{results.map((r,i)=><button key={i} onClick={()=>{onNavigate(r.page);onClose();}}><span><b>{r.title}</b><small>{r.sub}</small></span><ArrowUpRight size={15}/></button>)}{query&&!results.length&&<p>No matching records.</p>}{!query&&<p>Search across incidents, services, projects and people.</p>}</div><div className="search-box-foot"><span><kbd>↵</kbd> Open result</span><span><kbd>ESC</kbd> Close</span></div></section></div>;
+}
+function App() {
+  const {saved,setSaved,incidents,tasks}=usePortalData();
+  const [page,setPage]=useState('home');const [activeIncident,setActiveIncident]=useState(null);
+  const [showForm,setShowForm]=useState(false);const [showSearch,setShowSearch]=useState(false);
+  const [mobileOpen,setMobileOpen]=useState(false);const [toast,setToast]=useState('');
+  const [notificationOpen,setNotificationOpen]=useState(false);
+  const [serviceRequest,setServiceRequest]=useState(null);
+  const [requestMessage,setRequestMessage]=useState('');
+  useEffect(()=>{const key=e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();setShowSearch(true);}if(e.key==='Escape'){setShowSearch(false);setShowForm(false);setNotificationOpen(false);}};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key);},[]);
+  const navigate=id=>{setPage(id);setActiveIncident(null);window.scrollTo({top:0,behavior:'smooth'});};
+  const notify=message=>{setToast(message);window.setTimeout(()=>setToast(''),2800);};
+  const nextNumber='INC'+String(1001043+incidents.length-demoIncidents.length).padStart(7,'0');
+  const createIncident=record=>{setSaved(p=>({...p,incidents:[record,...(p.incidents||demoIncidents)]}));setShowForm(false);setActiveIncident(record);setPage('incidents');notify('Incident '+record.number+' created successfully.');};
+  const updateIncident=record=>{setSaved(p=>({...p,incidents:(p.incidents||demoIncidents).map(x=>x.number===record.number?record:x)}));setActiveIncident(record);notify('Incident record updated.');};
+  const requestService=title=>{setServiceRequest(title);setRequestMessage('');};
+  const submitRequest=()=>{const newTask={number:'REQ'+String(Date.now()).slice(-6),title:serviceRequest+' — service enquiry',type:'Service request',state:'Open',priority:'3 - Moderate',assignedTo:'Parthiv Binish',group:'Web & Development',due:'To be agreed',related:requestMessage||'New service enquiry'};setSaved(p=>({...p,tasks:[newTask,...(p.tasks||demoTasks)]}));setServiceRequest(null);navigate('requests');notify('Service request submitted.');};
+  const pageTitles={home:'Overview',incidents:'Incidents',tasks:'My Tasks',requests:'Service Requests',catalog:'Service Catalog',changes:'Changes',knowledge:'Knowledge Base',cmdb:'Configuration Items',groups:'Assignment Groups',people:'People & Contacts'};
+  const openIncident=r=>{setActiveIncident(r);setPage('incidents');window.scrollTo({top:0,behavior:'smooth'});};
+  let content;
+  if(page==='home')content=<Overview incidents={incidents} tasks={tasks} setPage={navigate} openIncident={openIncident} createIncident={()=>setShowForm(true)}/>;
+  else if(page==='incidents')content=activeIncident?<IncidentDetail record={activeIncident} onBack={()=>setActiveIncident(null)} onUpdate={updateIncident}/>:<IncidentList incidents={incidents} openIncident={openIncident} createIncident={()=>setShowForm(true)}/>;
+  else if(page==='tasks')content=<TasksPage tasks={tasks} setSaved={setSaved}/>;
+  else if(page==='requests')content=<RequestsPage tasks={tasks}/>;
+  else if(page==='catalog')content=<CatalogPage onRequest={requestService}/>;
+  else if(page==='changes')content=<ChangesPage/>;
+  else if(page==='knowledge')content=<KnowledgePage/>;
+  else if(page==='cmdb')content=<CMDBPage/>;
+  else if(page==='groups')content=<GroupsPage/>;
+  else if(page==='people')content=<PeoplePage/>;
+  else content=<Overview incidents={incidents} tasks={tasks} setPage={navigate} openIncident={openIncident} createIncident={()=>setShowForm(true)}/>;
+  return <div className="portal-shell"><TopBar onMenu={()=>setMobileOpen(true)} onSearch={()=>setShowSearch(true)} onCreate={()=>setShowForm(true)} onNotifications={()=>setNotificationOpen(p=>!p)}/><div className="app-body"><Sidebar page={page} setPage={navigate} incidents={incidents} mobileOpen={mobileOpen} closeMobile={()=>setMobileOpen(false)}/><main className="main-area"><div className="breadcrumb"><span>Parthiv</span><ChevronRight size={13}/><b>{activeIncident&&page==='incidents'?activeIncident.number:pageTitles[page]}</b><span className="breadcrumb-right"><span className="online-dot"/> All systems operational</span></div>{content}</main></div>
+    {showForm&&<IncidentForm onClose={()=>setShowForm(false)} onSave={createIncident} nextNumber={nextNumber}/>}
+    {showSearch&&<SearchOverlay onClose={()=>setShowSearch(false)} onNavigate={navigate} incidents={incidents}/>}
+    {serviceRequest&&<div className="modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)setServiceRequest(null);}}><section className="request-modal"><div className="modal-head"><div><div className="eyebrow">SERVICE CATALOG / REQUEST</div><h2>{serviceRequest}</h2><p>Tell Parthiv a little about what you need.</p></div><button className="icon-button" onClick={()=>setServiceRequest(null)}><X size={18}/></button></div><Field label="Request details"><textarea rows="5" value={requestMessage} onChange={e=>setRequestMessage(e.target.value)} placeholder="Describe your goals, requirements or questions..."/></Field><div className="modal-actions"><button className="outline-button" onClick={()=>setServiceRequest(null)}>Cancel</button><button className="primary-button" onClick={submitRequest}>Submit request <Send size={15}/></button></div></section></div>}
+    {notificationOpen&&<div className="notification-pop"><div><b>Notifications</b><button onClick={()=>setNotificationOpen(false)}><X size={15}/></button></div><p><CheckCircle2 size={15}/> Your personal service portal is operational.</p><p><Info size={15}/> New incidents and requests are stored locally in this browser.</p></div>}
+    {toast&&<div className="toast"><CheckCircle2 size={17}/>{toast}</div>}
+    <footer className="global-footer"><span>PARTHIV SERVICE PORTAL</span><span>Inspired by enterprise IT service management</span><a href="mailto:parthivbinish2004@gmail.com">Contact support <ArrowUpRight size={12}/></a></footer>
+  </div>;
+}
+export default App;
