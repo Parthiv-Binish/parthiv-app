@@ -20,7 +20,8 @@ const routes = [
   ...knowledge.map(item => '/knowledge/' + item.slug),
   '/skills',
   '/now',
-  '/contact'
+  '/contact',
+  '/search'
 ];
 
 const escapeHtml = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
@@ -66,13 +67,13 @@ for (const route of routes) {
   await writeFile(output, pageHtml(route, markup), 'utf8');
 }
 
-const notFoundMarkup = render('/__not_found');
-await writeFile(path.join(dist, '404.html'), pageHtml('/__not_found', notFoundMarkup), 'utf8');
+const notFoundMarkup = render('/404');
+await writeFile(path.join(dist, '404.html'), pageHtml('/404', notFoundMarkup), 'utf8');
 
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-  ...routes.map(route => '  <url><loc>' + escapeHtml('https://parthiv.app' + route) + '</loc></url>'),
+  ...routes.filter(route => route !== '/search').map(route => '  <url><loc>' + escapeHtml('https://parthiv.app' + route) + '</loc></url>'),
   '</urlset>'
 ].join('\n');
 await writeFile(path.join(dist, 'sitemap.xml'), sitemap + '\n', 'utf8');
