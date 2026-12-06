@@ -265,10 +265,15 @@ export default function App({ initialPath = '/' }) {
   }, []);
 
   useEffect(() => {
-    const savedAudience = window.localStorage.getItem('parthiv-audience');
+    let savedAudience = null;
+    let savedTheme = null;
+    try {
+      savedAudience = window.localStorage.getItem('parthiv-audience');
+      savedTheme = window.localStorage.getItem('parthiv-theme');
+    } catch {}
     if (['recruiter', 'client', 'developer'].includes(savedAudience)) setAudience(savedAudience);
-    const saved = window.localStorage.getItem('parthiv-theme');
-    const initialTheme = saved === 'dark' || saved === 'light' ? saved : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const initialTheme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : (prefersDark ? 'dark' : 'light');
     setTheme(initialTheme);
     document.documentElement.dataset.theme = initialTheme;
   }, []);
