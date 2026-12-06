@@ -452,7 +452,7 @@ function NotFound({ navigate }) {
 }
 function MobileMore({ open, onClose, navigate }) {
   if (!open) return null;
-  return <div className="mobile-more-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}><nav className="mobile-more" aria-label="More sections"><div className="mobile-more-heading"><strong>THE WORKBENCH</strong><IconButton label="Close navigation" onClick={onClose}><X size={18} /></IconButton></div>{NAV.map(item => { const Icon = item.icon; return <InternalLink key={item.href} href={item.href} navigate={navigate} onClick={onClose}><Icon size={17} />{item.label}<ChevronRight size={14} /></InternalLink>; })}</nav></div>;
+  return <div className="mobile-more-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}><nav className="mobile-more" role="dialog" aria-modal="true" aria-label="More sections"><div className="mobile-more-heading"><strong>THE WORKBENCH</strong><IconButton label="Close navigation" onClick={onClose}><X size={18} /></IconButton></div>{NAV.map(item => { const Icon = item.icon; return <InternalLink key={item.href} href={item.href} navigate={navigate} onClick={onClose}><Icon size={17} />{item.label}<ChevronRight size={14} /></InternalLink>; })}</nav></div>;
 }
 
 export default function App({ initialPath = '/' }) {
@@ -478,6 +478,7 @@ export default function App({ initialPath = '/' }) {
   useEffect(() => {
     const key = event => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); setSearchOpen(true); }
+      if (event.key === 'Escape') setMobileMore(false);
     };
     window.addEventListener('keydown', key);
     return () => window.removeEventListener('keydown', key);
