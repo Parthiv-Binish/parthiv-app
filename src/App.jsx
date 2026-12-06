@@ -39,7 +39,7 @@ function normalizePath(value) {
   if (path === '/') return '/';
   return path.replace(/\/+$/, '') || '/';
 }
-function getMeta(path) {
+export function getMeta(path) {
   const clean = normalizePath(path);
   if (META[clean]) return META[clean];
   if (clean.startsWith('/builds/')) {
@@ -351,7 +351,7 @@ function NowPage() {
 function ContactPage({ path, navigate }) {
   const serviceSlug = new URLSearchParams(path.split('?')[1] || '').get('service') || '';
   const initialService = catalog.find(item => item.slug === serviceSlug);
-  const [service, setService] = useState(initialService?.slug || '');
+  const [service, setService] = useState('');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
@@ -423,7 +423,7 @@ function KnowledgeDetail({ slug, navigate }) {
 }
 function SearchPage({ path, navigate }) {
   const query = new URLSearchParams(path.split('?')[1] || '').get('q') || '';
-  const [value, setValue] = useState(query);
+  const [value, setValue] = useState('');
   useEffect(() => setValue(query), [query]);
   return <><PageHeader eyebrow="SEARCH / RESULTS" title="Search records" description="Search across builds, changes, services, skills and knowledge." /><form className="search-page-form" onSubmit={event => { event.preventDefault(); navigate('/search?q=' + encodeURIComponent(value)); }}><Search size={18} /><input autoFocus value={value} onChange={event => setValue(event.target.value)} placeholder="What are you looking for?" /><button type="submit">Search</button></form><SearchResults query={query} navigate={navigate} /></>;
 }
