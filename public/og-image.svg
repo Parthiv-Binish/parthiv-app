@@ -1,15 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
-  <title id="title">The Workbench — Parthiv Binish</title>
-  <desc id="desc">A personal service portal for a programmer and infrastructure support engineer.</desc>
-  <rect width="1200" height="630" fill="#EFEAE0"/>
-  <path d="M0 94H1200M0 536H1200" stroke="#CFC8B8" stroke-width="1"/>
-  <path d="M76 0V630" stroke="#CFC8B8" stroke-width="1"/>
-  <rect x="76" y="0" width="8" height="630" fill="#FF5A1F"/>
-  <text x="112" y="72" fill="#6B655A" font-family="IBM Plex Mono, monospace" font-size="17" letter-spacing="3">THE WORKBENCH / PARTHIV BINISH</text>
-  <text x="108" y="276" fill="#15130F" font-family="Bricolage Grotesque, sans-serif" font-size="110" font-weight="600" letter-spacing="-6">I build it.</text>
-  <text x="108" y="390" fill="#15130F" font-family="Bricolage Grotesque, sans-serif" font-size="78" font-weight="500" letter-spacing="-4">I know how to keep it running.</text>
-  <text x="112" y="472" fill="#6B655A" font-family="Inter, sans-serif" font-size="24">Programmer · Infrastructure Support · Full-stack Software</text>
-  <text x="112" y="580" fill="#6B655A" font-family="IBM Plex Mono, monospace" font-size="16" letter-spacing="2">HYDERABAD, INDIA  /  FROM IDUKKI, KERALA</text>
-  <circle cx="1090" cy="76" r="14" fill="#FF5A1F"/>
-  <path d="M1058 112H1122" stroke="#CFC8B8" stroke-width="2"/>
+  <title id="title">Parthiv Binish — Service Portal</title>
+  <desc id="desc">A personal IT service portal for service operations, incident management, infrastructure support and software engineering.</desc>
+  <rect width="1200" height="630" fill="#f3f6fa"/>
+  <rect width="1200" height="86" fill="#142b4a"/>
+  <rect x="74" y="28" width="34" height="34" rx="8" fill="#ffffff"/>
+  <text x="91" y="52" text-anchor="middle" fill="#142b4a" font-family="Arial,sans-serif" font-size="24" font-weight="700">p.</text>
+  <text x="126" y="51" fill="#ffffff" font-family="Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="2">PARTHIV / SERVICE PORTAL</text>
+  <text x="76" y="170" fill="#7c8da3" font-family="monospace" font-size="16" letter-spacing="3">PERSONAL IT SERVICE MANAGEMENT INSTANCE</text>
+  <text x="76" y="276" fill="#1b2c43" font-family="Arial,sans-serif" font-size="86" font-weight="700" letter-spacing="-4">Parthiv Binish</text>
+  <text x="80" y="338" fill="#52667d" font-family="Arial,sans-serif" font-size="31">Programmer · Infrastructure Support Engineer</text>
+  <rect x="76" y="400" width="1048" height="1" fill="#d9e2ec"/>
+  <g font-family="monospace" font-size="17" fill="#49627e">
+    <text x="78" y="458">INCIDENT MANAGEMENT</text>
+    <text x="380" y="458">NETWORK OPERATIONS</text>
+    <text x="730" y="458">SOFTWARE ENGINEERING</text>
+  </g>
+  <g fill="#2b7fc3">
+    <circle cx="63" cy="452" r="5"/>
+    <circle cx="365" cy="452" r="5"/>
+    <circle cx="715" cy="452" r="5"/>
+  </g>
+  <text x="78" y="566" fill="#7b8ba0" font-family="monospace" font-size="15" letter-spacing="2">HYDERABAD, INDIA  /  PARTHIV.APP</text>
+  <rect x="1080" y="535" width="44" height="44" rx="9" fill="#e4eff9"/>
+  <path d="M1092 557h20m-10-10v20" stroke="#2878c7" stroke-width="3" stroke-linecap="round"/>
 </svg>
