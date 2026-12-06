@@ -93,10 +93,14 @@ function usePersistentState(key, fallback) {
       if (stored !== null) setValue(stored);
     } catch { /* Storage is optional. */ }
   }, [key]);
-  useEffect(() => {
-    try { window.localStorage.setItem(key, value); } catch { /* Storage is optional. */ }
-  }, [key, value]);
-  return [value, setValue];
+  const setPersisted = useCallback(next => {
+    setValue(previous => {
+      const resolved = typeof next === 'function' ? next(previous) : next;
+      try { window.localStorage.setItem(key, resolved); } catch { /* Storage is optional. */ }
+      return resolved;
+    });
+  }, [key]);
+  return [value, setPersisted];
 }
 function IconButton({ label, onClick, children, className = '', title }) {
   return <button type="button" className={'icon-button ' + className} aria-label={label} title={title || label} onClick={onClick}>{children}</button>;
@@ -523,7 +527,7 @@ export default function App({ initialPath = '/' }) {
     <header className="topbar">
       <div className="topbar-brand"><IconButton label={collapsed ? 'Expand navigation' : 'Collapse navigation'} className="sidebar-toggle" onClick={() => setCollapsed(value => !value)}>{collapsed ? <PanelLeftOpen size={18} /> : <PanelLeftClose size={18} />}</IconButton><InternalLink href="/" navigate={navigate} className="brand-wordmark"><span className="brand-mark">W<span>.</span></span><span>The Workbench<small>PARTHIV BINISH</small></span></InternalLink></div>
       <button type="button" className="global-search-trigger" onClick={() => setSearchOpen(true)}><Search size={17} /><span>Search the Workbench</span><kbd>Ctrl K</kbd></button>
-      <div className="topbar-actions"><label className="audience-select"><span>READING AS</span><select aria-label="Reading as" value={audience} onChange={event => setAudience(event.target.value)}>{AUDIENCES.map(item => <option key={item}>{item}</option>)}</select><ChevronDown size={13} /></label><button type="button" className="resume-button" onClick={downloadResume}><FileDown size={15} /><span>Résumé</span></button><IconButton label={themeIsDark ? 'Switch to light theme' : 'Switch to dark theme'} onClick={() => setTheme(theme === 'system' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'light' : 'dark') : themeIsDark ? 'light' : 'system')}>{themeIsDark ? <Sun size={17} /> : <Moon size={17} />}</IconButton></div>
+      <div className="topbar-actions"><label className="audience-select"><span>READING AS</span><select aria-label="Reading as" value={audience} onChange={event => setAudience(event.target.value)}>{AUDIENCES.map(item => <option key={item}>{item}</option>)}</select><ChevronDown size={13} /></label><button type="button" className="resume-button" onClick={downloadResume}><FileDown size={15} /><span>Résumé</span></button><IconButton label={theme === 'system' ? 'Choose a manual theme' : themeIsDark ? 'Follow system theme' : 'Switch to dark theme'} title={theme === 'system' ? 'Theme: system' : 'Theme: ' + theme} onClick={() => setTheme(theme === 'system' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'light' : 'dark') : themeIsDark ? 'system' : 'dark')}>{theme === 'system' ? <Monitor size={17} /> : themeIsDark ? <Sun size={17} /> : <Moon size={17} />}</IconButton></div>
     </header>
     <div className="app-body">
       <aside className="sidebar" aria-label="Main navigation"><div className="sidebar-section-label">WORKSPACE</div><nav>{NAV.map(item => { const Icon = item.icon; return <InternalLink key={item.href} href={item.href} navigate={navigate} className={'nav-link ' + (navActive === item.href ? 'is-active' : '')} aria-current={navActive === item.href ? 'page' : undefined} title={collapsed ? item.label : undefined}><Icon size={17} /><span>{item.label}</span>{item.href === '/catalog' && <span className="nav-count">03</span>}</InternalLink>; })}</nav><div className="sidebar-bottom"><span className="sidebar-dot" /><span>THE WORKBENCH / PERSONAL PORTAL</span></div></aside>
