@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, BriefcaseBusiness, CheckCircle2, ChevronRight, Download, ExternalLink, Menu, Moon, Search, Sun, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, BriefcaseBusiness, CheckCircle2, ChevronRight, Download, ExternalLink, FolderKanban, Home, Mail, Menu, MoreHorizontal, Moon, Search, Sun, X } from 'lucide-react';
 import { builds, catalog, contactLinks, education, experience, skillItems, skills, certifications, knowledge } from './content.js';
 
 const NAV = [
@@ -171,8 +171,39 @@ function ResumePage() {
 }
 
 function ContactPage() {
-  return <div className="page"><SectionHeading eyebrow="GET IN TOUCH" title="Contact" description="For professional conversations, project enquiries or collaboration, use one of the public profiles below."/>
-    <div className="contact-links">{contactLinks.map(link => <a className="panel contact-link-card" key={link.href} href={link.href} target="_blank" rel="noreferrer"><span><ExternalLink size={20}/></span><div><b>{link.label === 'GITHUB' ? 'GitHub' : 'LinkedIn'}</b><small>{link.href.replace('https://', '')}</small></div><ArrowUpRight size={16}/></a>)}</div>
+  const [form, setForm] = useState({ name: '', email: '', company: '', projectType: 'Website / portfolio', message: '' });
+  const submitEnquiry = event => {
+    event.preventDefault();
+    const subject = `Project enquiry — ${form.projectType}`;
+    const body = [
+      'Hello Parthiv,', '',
+      'I would like to discuss a project.',
+      `Name: ${form.name}`,
+      `Email: ${form.email}`,
+      `Company / organisation: ${form.company || 'Not provided'}`,
+      `Project type: ${form.projectType}`, '',
+      'Project details:',
+      form.message, '', 'Sent from parthiv.app'
+    ].join('\\n');
+    window.location.href = `mailto:parthivbinish2004@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+  return <div className="page"><SectionHeading eyebrow="GET IN TOUCH" title="Discuss a project" description="Share a little about what you are planning. Your email app will open with the details filled in, ready for you to review and send."/>
+    <div className="contact-layout">
+      <form className="panel enquiry-form" onSubmit={submitEnquiry}>
+        <div className="form-heading"><div><span className="eyebrow">PROJECT ENQUIRY</span><h2>Tell me what you have in mind</h2></div><span className="form-email"><Mail size={14}/> EMAIL</span></div>
+        <div className="enquiry-grid">
+          <label>Your name<input required autoComplete="name" value={form.name} onChange={event => setForm({ ...form, name: event.target.value })} placeholder="Your name"/></label>
+          <label>Email address<input required type="email" autoComplete="email" value={form.email} onChange={event => setForm({ ...form, email: event.target.value })} placeholder="you@example.com"/></label>
+          <label className="enquiry-full">Company / organisation <span className="optional-label">OPTIONAL</span><input autoComplete="organization" value={form.company} onChange={event => setForm({ ...form, company: event.target.value })} placeholder="Company or team name"/></label>
+          <label className="enquiry-full">What would you like to work on?<select value={form.projectType} onChange={event => setForm({ ...form, projectType: event.target.value })}><option>Website / portfolio</option><option>Web application</option><option>Service portal / workflow</option><option>IT operations / ServiceNow</option><option>UI / UX improvement</option><option>Other collaboration</option></select></label>
+          <label className="enquiry-full">Project details<textarea required rows="5" value={form.message} onChange={event => setForm({ ...form, message: event.target.value })} placeholder="A short overview, goals, requirements or timeline..."/></label>
+        </div>
+        <div className="enquiry-submit"><span>Opens your default email application. Nothing is sent automatically.</span><button className="primary-button" type="submit">Prepare email <ArrowUpRight size={15}/></button></div>
+      </form>
+      <aside className="contact-aside"><div className="panel contact-note"><span className="eyebrow">DIRECT EMAIL</span><h3>Prefer a simple email?</h3><a href="mailto:parthivbinish2004@gmail.com">parthivbinish2004@gmail.com <ArrowUpRight size={14}/></a><p>For project discussions, professional enquiries and collaboration.</p></div>
+        <div className="contact-links">{contactLinks.map(link => <a className="panel contact-link-card" key={link.href} href={link.href} target="_blank" rel="noreferrer"><span><ExternalLink size={20}/></span><div><b>{link.label === 'GITHUB' ? 'GitHub' : 'LinkedIn'}</b><small>{link.href.replace('https://', '')}</small></div><ArrowUpRight size={16}/></a>)}</div>
+      </aside>
+    </div>
   </div>;
 }
 
@@ -185,7 +216,7 @@ function PolicyPage({ type }) {
       intro: 'This policy explains what information is handled when you visit parthiv.app, why it is used and how to contact the site owner about privacy.',
       sections: [
         ['Who operates this website', 'parthiv.app is an independent personal portfolio operated by Parthiv Binish, India. For privacy questions or requests, email parthivbinish2004@gmail.com.'],
-        ['Information this website collects', 'The portfolio does not provide visitor accounts, checkout, newsletter subscriptions or a website contact form. The site does not ask you to submit personal information to browse it. If you email the site owner or contact a linked profile, the information you choose to send (such as your name, email address and message) will be handled to respond to that enquiry.'],
+        ['Information this website collects', 'The portfolio does not provide visitor accounts, checkout or newsletter subscriptions. Its project-enquiry form prepares an email in your own email application; it does not transmit form data to a website server. The site does not ask you to submit personal information to browse it. If you email the site owner or contact a linked profile, the information you choose to send (such as your name, email address and message) will be handled to respond to that enquiry.'],
         ['Technical and security information', 'The hosting, content-delivery and security providers used to deliver the website may process technical request data such as IP address, browser and device details, requested pages, timestamps and security events in their server logs. These logs are managed under the relevant provider terms and retention settings; the site owner does not use them to build advertising profiles.'],
         ['Local browser storage', 'The site stores a small number of preferences in your browser: parthiv-theme and parthiv-audience in local storage, and parthiv-splash-seen in session storage. These remember your display theme, portfolio audience view and whether the short intro has appeared during the current tab session. They are not used to identify you, track you across websites or serve advertising. See the Cookie Policy for details.'],
         ['Why information is used', 'Information voluntarily sent by email is used to reply to your enquiry and, where relevant, discuss a project or collaboration. Technical logs may be used by infrastructure providers and the site owner for delivery, abuse prevention, troubleshooting and security. Information is not sold, rented or used for targeted advertising by this portfolio.'],
@@ -413,6 +444,14 @@ export default function App({ initialPath = '/' }) {
         <nav aria-label="Primary navigation">{NAV.map(item => <button key={item.id} aria-current={route.page === item.id || (route.page === 'project' && item.id === 'projects') ? 'page' : undefined} className={'nav-item ' + (route.page === item.id || (route.page === 'project' && item.id === 'projects') ? 'active' : '')} onClick={() => navigate(item.path)}>{item.label}</button>)}</nav>
         <div className="sidebar-bottom"><div className="sidebar-presence">PERSONAL PORTFOLIO</div><div className="sidebar-version">PARTHIV.APP</div></div>
       </aside>
+      <nav className="mobile-bottom-nav" aria-label="Mobile primary navigation">
+        {NAV.filter(item => ['home', 'experience', 'projects', 'contact'].includes(item.id)).map(item => {
+          const Icon = item.id === 'home' ? Home : item.id === 'experience' ? BriefcaseBusiness : item.id === 'projects' ? FolderKanban : Mail;
+          const active = route.page === item.id || (route.page === 'project' && item.id === 'projects');
+          return <button key={item.id} className={'mobile-bottom-item ' + (active ? 'active' : '')} aria-current={active ? 'page' : undefined} onClick={() => navigate(item.path)}><Icon size={19}/><span>{item.id === 'experience' ? 'Work' : item.label}</span></button>;
+        })}
+        <button className="mobile-bottom-item" onClick={() => setMobileOpen(true)} aria-label="More navigation"><MoreHorizontal size={20}/><span>More</span></button>
+      </nav>
       <main className="main-area" id="main-content" tabIndex={-1}>
         <div className="breadcrumb"><span>Parthiv</span><ChevronRight size={13}/><b>{route.page === 'project' ? activeProject?.title || 'Project' : current.label}</b></div>
         <ErrorBoundary key={path}>{content}</ErrorBoundary>
