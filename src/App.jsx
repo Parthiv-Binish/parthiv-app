@@ -72,12 +72,12 @@ function RecordTable({ columns, rows, onOpen, empty = 'No records found.' }) {
 function SectionTitle({ eyebrow, title, description, action }) {
   return <div className="section-title"><div><div className="eyebrow">{eyebrow}</div><h1>{title}</h1>{description && <p>{description}</p>}</div>{action}</div>;
 }
-function TopBar({ onMenu, onSearch, onCreate, onNotifications }) {
+function TopBar({ onMenu, onSearch, onCreate, onNotifications, onProfile }) {
   return <header className="topbar">
     <button className="mobile-menu" onClick={onMenu} aria-label="Open navigation"><Menu size={20}/></button>
     <div className="brand-mark"><span className="brand-symbol">p.</span><span className="brand-name">PARTHIV<span> / SERVICE PORTAL</span></span></div>
     <div className="topbar-center"><button className="global-search" onClick={onSearch}><Search size={16}/><span>Search records, people, services...</span><kbd>⌘ K</kbd></button></div>
-    <div className="topbar-actions"><button className="create-top" onClick={onCreate}><Plus size={16}/> <span>New</span></button><button className="top-icon" onClick={onNotifications} aria-label="Notifications"><Bell size={18}/><i/></button><button className="profile-pill" aria-label="Profile"><span>PB</span><span className="profile-name">Parthiv Binish</span><ChevronDown size={13}/></button></div>
+    <div className="topbar-actions"><button className="create-top" onClick={onCreate}><Plus size={16}/> <span>New</span></button><button className="top-icon" onClick={onNotifications} aria-label="Notifications"><Bell size={18}/><i/></button><button className="profile-pill" aria-label="Profile" onClick={onProfile}><span>PB</span><span className="profile-name">Parthiv Binish</span><ChevronDown size={13}/></button></div>
   </header>;
 }
 const NAV_GROUPS = [
@@ -258,7 +258,7 @@ function App({initialPath='/'}) {
   else if(page==='groups')content=<GroupsPage/>;
   else if(page==='people')content=<PeoplePage/>;
   else content=<Overview incidents={incidents} tasks={tasks} setPage={navigate} openIncident={openIncident} createIncident={()=>setShowForm(true)}/>;
-  return <div className="portal-shell"><TopBar onMenu={()=>setMobileOpen(true)} onSearch={()=>setShowSearch(true)} onCreate={()=>setShowForm(true)} onNotifications={()=>setNotificationOpen(p=>!p)}/><div className="app-body"><Sidebar page={page} setPage={navigate} incidents={incidents} mobileOpen={mobileOpen} closeMobile={()=>setMobileOpen(false)}/><main className="main-area"><div className="breadcrumb"><span>Parthiv</span><ChevronRight size={13}/><b>{activeIncident&&page==='incidents'?activeIncident.number:pageTitles[page]}</b><span className="breadcrumb-right"><span className="online-dot"/> All systems operational</span></div>{content}</main></div>
+    <TopBar onMenu={()=>setMobileOpen(true)} onSearch={()=>setShowSearch(true)} onCreate={()=>setShowForm(true)} onNotifications={()=>setNotificationOpen(p=>!p)} onProfile={()=>navigate("people")}/><div className="app-body"><Sidebar page={page} setPage={navigate} incidents={incidents} mobileOpen={mobileOpen} closeMobile={()=>setMobileOpen(false)}/><main className="main-area"><div className="breadcrumb"><span>Parthiv</span><ChevronRight size={13}/><b>{activeIncident&&page==="incidents"?activeIncident.number:pageTitles[page]}</b><span className="breadcrumb-right"><span className="online-dot"/> All systems operational</span></div>{content}</main></div>
     {showForm&&<IncidentForm onClose={()=>setShowForm(false)} onSave={createIncident} nextNumber={nextNumber}/>}
     {showSearch&&<SearchOverlay onClose={()=>setShowSearch(false)} onNavigate={navigate} incidents={incidents}/>}
     {serviceRequest&&<div className="modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)setServiceRequest(null);}}><section className="request-modal"><div className="modal-head"><div><div className="eyebrow">SERVICE CATALOG / REQUEST</div><h2>{serviceRequest}</h2><p>Tell Parthiv a little about what you need.</p></div><button className="icon-button" onClick={()=>setServiceRequest(null)}><X size={18}/></button></div><Field label="Request details"><textarea rows="5" value={requestMessage} onChange={e=>setRequestMessage(e.target.value)} placeholder="Describe your goals, requirements or questions..."/></Field><div className="modal-actions"><button className="outline-button" onClick={()=>setServiceRequest(null)}>Cancel</button><button className="primary-button" onClick={submitRequest}>Submit request <Send size={15}/></button></div></section></div>}
