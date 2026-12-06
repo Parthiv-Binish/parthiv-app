@@ -66,14 +66,15 @@ function fuzzyMatch(query, value) {
   if (text.includes(q)) return true;
   const terms = q.split(/\s+/).filter(Boolean);
   if (terms.every(term => text.includes(term))) return true;
-  return terms.every(term => {
+  const words = text.split(/[^a-z0-9]+/).filter(Boolean);
+  return terms.every(term => words.some(word => {
     let index = 0;
-    for (const char of text) {
+    for (const char of word) {
       if (char === term[index]) index += 1;
       if (index === term.length) return true;
     }
     return false;
-  });
+  }));
 }
 function makeSearchResults(query) {
   const records = [
