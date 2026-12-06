@@ -21,7 +21,8 @@ function routeFor(path) {
   const clean = cleanPath(path);
   if (clean.startsWith('/projects/')) return { page: 'project', slug: clean.slice('/projects/'.length) };
   const found = NAV.find(item => item.path === clean);
-  return { page: found?.id || 'home', slug: null };
+  if (clean === '/404') return { page: 'notFound', slug: null };
+  return { page: found?.id || 'notFound', slug: null };
 }
 
 function Status({ value }) {
@@ -140,6 +141,23 @@ function ContactPage() {
   </div>;
 }
 
+
+function NotFoundPage({ onHome }) {
+  return <div className="page"><div className="panel empty-state not-found-state"><div className="eyebrow">ERROR / 404</div><h2>We couldn't find that page.</h2><p>The link may be outdated, or the page may have moved.</p><button className="primary-button" onClick={onHome}>Return home <ArrowRight size={14}/></button></div></div>;
+}
+
+function IntroSplash({ onSkip }) {
+  return <div className="intro-splash" role="status" aria-live="polite">
+    <div className="intro-splash-inner">
+      <span className="intro-splash-mark">p.</span>
+      <div className="intro-splash-wordmark">PARTHIV <span>/ PORTFOLIO</span></div>
+      <div className="intro-splash-track"><span/></div>
+      <div className="intro-splash-caption">LOADING PORTFOLIO</div>
+    </div>
+    <button className="intro-splash-skip" onClick={onSkip}>Skip intro <span>↗</span></button>
+  </div>;
+}
+
 function SearchOverlay({ onClose, onNavigate }) {
   const [query, setQuery] = useState('');
   const all = useMemo(() => [
@@ -169,7 +187,8 @@ export function getMeta(pathname = '/') {
     '/knowledge': ['Knowledge | Parthiv Binish', 'Technical notes and knowledge articles by Parthiv Binish.'],
     '/contact': ['Contact | Parthiv Binish', 'Public professional profiles and contact links for Parthiv Binish.']
   };
-  return metadata[path] || metadata['/'];
+  if (path === '/404') return ['Page not found | Parthiv Binish', 'The requested page could not be found.'];
+  return metadata[path] || ['Page not found | Parthiv Binish', 'The requested page could not be found.'];
 }
 
 export default function App({ initialPath = '/' }) {
@@ -177,6 +196,7 @@ export default function App({ initialPath = '/' }) {
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [theme, setTheme] = useState('light');
+  const [splashVisible, setSplashVisible] = useState(false);
   const route = routeFor(path);
   const activeProject = route.page === 'project' ? builds.find(item => item.slug === route.slug) : null;
   const current = NAV.find(item => item.id === route.page) || NAV[0];
@@ -190,6 +210,15 @@ export default function App({ initialPath = '/' }) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
+
+  useEffect(() => {
+    if (cleanPath(initialPath) !== '/' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.sessionStorage.getItem('parthiv-splash-seen')) return;
+    window.sessionStorage.setItem('parthiv-splash-seen', '1');
+    setSplashVisible(true);
+    const timer = window.setTimeout(() => setSplashVisible(false), 900);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     const saved = window.localStorage.getItem('parthiv-theme');
@@ -230,6 +259,7 @@ export default function App({ initialPath = '/' }) {
   else if (route.page === 'services') content = <ServicesPage/>;
   else if (route.page === 'knowledge') content = <KnowledgePage/>;
   else if (route.page === 'contact') content = <ContactPage/>;
+  else if (route.page === 'notFound') content = <NotFoundPage onHome={() => navigate('/')}/>;
   else content = <HomePage onNavigate={navigate}/>;
 
   return <div className="portal-shell">
@@ -252,6 +282,7 @@ export default function App({ initialPath = '/' }) {
       </main>
     </div>
     {searchOpen && <SearchOverlay onClose={() => setSearchOpen(false)} onNavigate={navigate}/>}
+    {splashVisible && <IntroSplash onSkip={() => setSplashVisible(false)}/>}
     <footer className="global-footer"><span>PARTHIV / PORTFOLIO</span><span>Independent personal portfolio. Not affiliated with ServiceNow.</span><a href="https://github.com/Parthiv-Binish" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={12}/></a></footer>
   </div>;
 }
