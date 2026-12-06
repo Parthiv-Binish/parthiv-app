@@ -20,6 +20,8 @@ const cleanPath = value => {
 function routeFor(path) {
   const clean = cleanPath(path);
   if (clean.startsWith('/projects/')) return { page: 'project', slug: clean.slice('/projects/'.length) };
+  if (clean.startsWith('/services/')) return { page: 'service', slug: clean.slice('/services/'.length) };
+  if (clean === '/now') return { page: 'now', slug: null };
   const found = NAV.find(item => item.path === clean);
   if (clean === '/resume') return { page: 'resume', slug: null };
   if (clean === '/404') return { page: 'notFound', slug: null };
@@ -44,11 +46,12 @@ function ProjectCard({ project, onOpen }) {
   </article>;
 }
 
-function HomePage({ onNavigate }) {
+function HomePage({ onNavigate, audience }) {
   const technologyCount = skillItems.length;
+  const featuredBuilds = [...builds].sort((a, b) => Number(b.audienceEmphasis.includes(audience)) - Number(a.audienceEmphasis.includes(audience)));
   return <div className="page">
     <div className="welcome-strip">
-      <div><div className="eyebrow">PARTHIV BINISH / PORTFOLIO</div><h1>Hi, I'm Parthiv.</h1><p>Programmer in Network Operations, with a focus on building useful software and understanding the systems that keep it running.</p>
+      <div><div className="eyebrow">PARTHIV BINISH / PORTFOLIO</div><h1>Hi, I'm Parthiv.</h1><p>I build it, and I know how to keep it running. I work across network operations and software development, connecting reliable infrastructure with useful applications.</p>
         <div className="home-actions"><button className="primary-button" onClick={() => onNavigate('/projects')}>View projects <ArrowRight size={15}/></button><button className="outline-button" onClick={() => onNavigate('/resume')}>Download résumé <Download size={14}/></button><button className="outline-button" onClick={() => onNavigate('/contact')}>Contact me</button></div>
       </div>
       <div className="welcome-note"><span className="online-dot"/> Open to meaningful conversations and projects</div>
@@ -61,7 +64,7 @@ function HomePage({ onNavigate }) {
     <div className="dashboard-grid">
       <section className="panel recent-panel">
         <div className="panel-heading"><div><div className="eyebrow">SELECTED WORK</div><h2>Projects</h2></div><button className="text-link" onClick={() => onNavigate('/projects')}>View all <ArrowRight size={14}/></button></div>
-        <div className="truth-project-list">{builds.slice(0, 3).map(project => <button className="truth-project-row" key={project.id} onClick={() => onNavigate('/projects/' + project.slug)}><span><b>{project.title}</b><small>{project.summary}</small></span><Status value={project.status}/><ChevronRight size={15}/></button>)}</div>
+        <div className="truth-project-list">{featuredBuilds.slice(0, 3).map(project => <button className="truth-project-row" key={project.id} onClick={() => onNavigate('/projects/' + project.slug)}><span><b>{project.title}</b><small>{project.summary}</small></span><Status value={project.status}/><ChevronRight size={15}/></button>)}</div>
       </section>
       <section className="panel task-panel">
         <div className="panel-heading"><div><div className="eyebrow">CURRENT ROLE</div><h2>{experience[0].role}</h2></div><BriefcaseBusiness size={17}/></div>
@@ -72,14 +75,17 @@ function HomePage({ onNavigate }) {
   </div>;
 }
 
-function ProjectsPage({ onOpen }) {
+function ProjectsPage({ onOpen, audience }) {
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState('All');
+  const [stackFilter, setStackFilter] = useState('All');
+  const [sort, setSort] = useState('relevant');
   const statuses = ['All', ...new Set(builds.map(project => project.status))];
-  const rows = builds.filter(project => (filter === 'All' || project.status === filter) && (project.title + ' ' + project.summary + ' ' + project.stack.join(' ')).toLowerCase().includes(query.toLowerCase()));
+  const stacks = ['All', ...new Set(builds.flatMap(project => project.stack))].sort();
+  const rows = builds.filter(project => (filter === 'All' || project.status === filter) && (stackFilter === 'All' || project.stack.includes(stackFilter)) && (project.title + ' ' + project.summary + ' ' + project.stack.join(' ')).toLowerCase().includes(query.toLowerCase())).sort((a,b) => sort === 'name' ? a.title.localeCompare(b.title) : sort === 'status' ? a.status.localeCompare(b.status) : Number(b.audienceEmphasis.includes(audience)) - Number(a.audienceEmphasis.includes(audience)));
   return <div className="page">
     <SectionHeading eyebrow="PORTFOLIO / SELECTED WORK" title="Projects" description="Applications, prototypes and case studies. Each entry distinguishes implemented work from research and proposed design."/>
-    <div className="list-toolbar"><div className="toolbar-search"><Search size={15}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search projects and technologies..."/></div><div className="toolbar-filters"><select value={filter} onChange={e => setFilter(e.target.value)}>{statuses.map(status => <option key={status}>{status}</option>)}</select></div><span className="result-count">{rows.length} projects</span></div>
+    <div className="list-toolbar"><div className="toolbar-search"><Search size={15}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search projects and technologies..."/></div><div className="toolbar-filters"><select aria-label="Filter by status" value={filter} onChange={e => setFilter(e.target.value)}>{statuses.map(status => <option key={status}>{status}</option>)}</select><select aria-label="Filter by technology" value={stackFilter} onChange={e => setStackFilter(e.target.value)}>{stacks.map(stack => <option key={stack}>{stack}</option>)}</select><select aria-label="Sort projects" value={sort} onChange={e => setSort(e.target.value)}><option value="relevant">Recommended</option><option value="name">Name A–Z</option><option value="status">Status</option></select></div><span className="result-count">{rows.length} projects</span></div>
     <div className="catalog-grid">{rows.map(project => <ProjectCard key={project.id} project={project} onOpen={onOpen}/>)}</div>
     {!rows.length && <div className="panel empty-state">No projects match that search.</div>}
   </div>;
@@ -124,10 +130,19 @@ function SkillsPage() {
   </div>;
 }
 
-function ServicesPage() {
+function ServicesPage({ onOpen }) {
   return <div className="page"><SectionHeading eyebrow="WHAT I CAN HELP WITH" title="Services I Offer" description="Areas of development work I am open to discussing. Scope and deliverables are agreed before work begins."/>
-    <div className="catalog-grid">{catalog.map(item => <article className="catalog-card" key={item.id}><div className="catalog-card-top"><span className="record-number">{item.id}</span></div><h2>{item.title}</h2><p>{item.description}</p><div className="catalog-card-bottom"><span>PROJECT SCOPE BY AGREEMENT</span><a href="https://www.linkedin.com/in/parthiv-binish/" target="_blank" rel="noreferrer">Discuss a project <ArrowUpRight size={14}/></a></div></article>)}</div>
+    <div className="catalog-grid">{catalog.map(item => <article className="catalog-card" key={item.id}><div className="catalog-card-top"><span className="record-number">{item.id}</span></div><h2>{item.title}</h2><p>{item.description}</p><div className="catalog-card-bottom"><span>PROJECT SCOPE BY AGREEMENT</span><button onClick={() => onOpen(item.slug)}>Explore service <ArrowUpRight size={14}/></button></div></article>)}</div>
   </div>;
+}
+
+function ServicePage({ service, onContact }) {
+  if (!service) return <div className="page"><SectionHeading eyebrow="SERVICE NOT FOUND" title="This service isn't available" description="Return to the services page to explore available work."/><button className="outline-button" onClick={() => onContact(false)}>Contact</button></div>;
+  return <div className="page"><button className="back-link" onClick={() => onContact(false)}><ArrowLeft size={14}/> Services</button><div className="record-titlebar"><div><div className="eyebrow">SERVICE / {service.id}</div><h1>{service.title}</h1><p>{service.description}</p></div><button className="primary-button" onClick={() => onContact(true)}>Discuss a project <ArrowRight size={14}/></button></div><div className="detail-layout"><section className="panel detail-panel"><div className="detail-panel-title"><h2>How we can work together</h2><span className="readonly-label">SCOPE BY AGREEMENT</span></div><p className="project-long-description">We can start with your goals, audience, current setup and constraints, then agree on a practical scope before implementation begins.</p><section className="project-section"><h3>Typical conversation</h3><ul><li>What you need the website or application to achieve</li><li>Existing systems, content, APIs or data that need to be considered</li><li>Required functionality, accessibility and responsive behaviour</li><li>Deployment, handover and next steps</li></ul></section></section><aside className="detail-aside"><div className="panel"><h3>Engagement notes</h3><div className="aside-meta"><span>Service</span><b>{service.title}</b><span>Pricing</span><b>Discussed after scope</b><span>Delivery timeline</span><b>Agreed per project</b></div></div></aside></div></div>;
+}
+
+function NowPage() {
+  return <div className="page"><SectionHeading eyebrow="CURRENT FOCUS / NOW" title="Now" description="A short snapshot of current priorities will appear here when there is an update ready to share."/><div className="panel empty-state"><h2>Nothing published yet</h2><p>No current-focus update has been published.</p></div></div>;
 }
 
 function KnowledgePage() {
@@ -159,6 +174,12 @@ function ContactPage() {
 }
 
 
+class ErrorBoundary extends React.Component {
+  constructor(props) { super(props); this.state = { failed: false }; }
+  static getDerivedStateFromError() { return { failed: true }; }
+  render() { return this.state.failed ? <div className="page"><div className="panel empty-state"><div className="eyebrow">SOMETHING WENT WRONG</div><h2>This page couldn't be displayed.</h2><p>Try reloading the page or return to the home page.</p><button className="primary-button" onClick={() => window.location.assign('/')}>Return home</button></div></div> : this.props.children; }
+}
+
 function NotFoundPage({ onHome }) {
   return <div className="page"><div className="panel empty-state not-found-state"><div className="eyebrow">ERROR / 404</div><h2>We couldn't find that page.</h2><p>The link may be outdated, or the page may have moved.</p><button className="primary-button" onClick={onHome}>Return home <ArrowRight size={14}/></button></div></div>;
 }
@@ -181,7 +202,7 @@ function SearchOverlay({ onClose, onNavigate }) {
     ...builds.map(item => ({ title: item.title, detail: item.summary, path: '/projects/' + item.slug })),
     ...experience.map(item => ({ title: item.role + ' · ' + item.organisation, detail: item.period, path: '/experience' })),
     ...skillItems.map(item => ({ title: item.name, detail: item.group, path: '/skills' })),
-    ...catalog.map(item => ({ title: item.title, detail: 'Service offering', path: '/services' }))
+    ...catalog.map(item => ({ title: item.title, detail: 'Service offering', path: '/services/' + item.slug }))
   ], []);
   const results = all.filter(item => (item.title + ' ' + item.detail).toLowerCase().includes(query.toLowerCase())).slice(0, 10);
   return <div className="search-overlay" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}><section className="search-box">
@@ -195,12 +216,15 @@ export function getMeta(pathname = '/') {
   const path = cleanPath(pathname);
   const project = path.startsWith('/projects/') ? builds.find(item => item.slug === path.slice('/projects/'.length)) : null;
   if (project) return [project.title + ' | Parthiv Binish', project.summary];
+  const service = path.startsWith('/services/') ? catalog.find(item => item.slug === path.slice('/services/'.length)) : null;
+  if (service) return [service.title + ' | Parthiv Binish', service.description];
   const metadata = {
     '/': ['Parthiv Binish | Portfolio', 'Programmer in Network Operations, building software and exploring infrastructure, automation and application development.'],
     '/experience': ['Experience | Parthiv Binish', 'Professional experience, education and training.'],
     '/projects': ['Projects | Parthiv Binish', 'Selected applications, prototypes and case studies by Parthiv Binish.'],
     '/skills': ['Skills & Tools | Parthiv Binish', 'Network operations, monitoring, infrastructure and software development skills.'],
     '/services': ['Services I Offer | Parthiv Binish', 'Website, full-stack and API development services.'],
+    '/now': ['Now | Parthiv Binish', 'A current snapshot of Parthiv Binish’s focus and priorities.'],
     '/knowledge': ['Knowledge | Parthiv Binish', 'Technical notes and knowledge articles by Parthiv Binish.'],
     '/resume': ['Résumé | Parthiv Binish', 'ATS-friendly résumé for Parthiv Binish.'],
     '/contact': ['Contact | Parthiv Binish', 'Public professional profiles and contact links for Parthiv Binish.']
@@ -214,6 +238,7 @@ export default function App({ initialPath = '/' }) {
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [theme, setTheme] = useState('light');
+  const [audience, setAudience] = useState('recruiter');
   const [splashVisible, setSplashVisible] = useState(false);
   const route = routeFor(path);
   const activeProject = route.page === 'project' ? builds.find(item => item.slug === route.slug) : null;
@@ -239,11 +264,15 @@ export default function App({ initialPath = '/' }) {
   }, []);
 
   useEffect(() => {
+    const savedAudience = window.localStorage.getItem('parthiv-audience');
+    if (['recruiter', 'client', 'developer'].includes(savedAudience)) setAudience(savedAudience);
     const saved = window.localStorage.getItem('parthiv-theme');
     const initialTheme = saved === 'dark' || saved === 'light' ? saved : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     setTheme(initialTheme);
     document.documentElement.dataset.theme = initialTheme;
   }, []);
+
+  const changeAudience = value => { setAudience(value); window.localStorage.setItem('parthiv-audience', value); };
 
   const toggleTheme = () => {
     const nextTheme = theme === 'dark' ? 'light' : 'dark';
@@ -271,22 +300,24 @@ export default function App({ initialPath = '/' }) {
 
   let content;
   if (route.page === 'experience') content = <ExperiencePage/>;
-  else if (route.page === 'projects') content = <ProjectsPage onOpen={slug => navigate('/projects/' + slug)}/>;
+  else if (route.page === 'projects') content = <ProjectsPage audience={audience} onOpen={slug => navigate('/projects/' + slug)}/>;
   else if (route.page === 'project') content = <ProjectPage project={activeProject} onBack={() => navigate('/projects')}/>;
   else if (route.page === 'skills') content = <SkillsPage/>;
-  else if (route.page === 'services') content = <ServicesPage/>;
+  else if (route.page === 'services') content = <ServicesPage onOpen={slug => navigate('/services/' + slug)}/>;
+  else if (route.page === 'service') content = <ServicePage service={catalog.find(item => item.slug === route.slug)} onContact={go => navigate(go ? '/contact' : '/services')}/>;
   else if (route.page === 'knowledge') content = <KnowledgePage/>;
+  else if (route.page === 'now') content = <NowPage/>;
   else if (route.page === 'resume') content = <ResumePage/>;
   else if (route.page === 'contact') content = <ContactPage/>;
   else if (route.page === 'notFound') content = <NotFoundPage onHome={() => navigate('/')}/>;
-  else content = <HomePage onNavigate={navigate}/>;
+  else content = <HomePage audience={audience} onNavigate={navigate}/>;
 
   return <div className="portal-shell">
     <header className="topbar">
       <button className="mobile-menu" onClick={() => setMobileOpen(true)} aria-label="Open navigation"><Menu size={20}/></button>
       <a className="brand-mark" href="/" onClick={event => { event.preventDefault(); navigate('/'); }}><span className="brand-symbol">p.</span><span className="brand-name">PARTHIV<span> / PORTFOLIO</span></span></a>
       <div className="topbar-center"><button className="global-search" onClick={() => setSearchOpen(true)}><Search size={16}/><span>Search portfolio...</span><kbd>⌘ K</kbd></button></div>
-      <div className="topbar-actions"><button className="theme-toggle" onClick={toggleTheme} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'} title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}>{theme === 'dark' ? <Sun size={16}/> : <Moon size={16}/>}</button><button className="outline-button" onClick={() => navigate('/contact')}>Contact</button></div>
+      <div className="topbar-actions"><label className="audience-switch"><span>View as</span><select aria-label="View portfolio as" value={audience} onChange={event => changeAudience(event.target.value)}><option value="recruiter">Recruiter</option><option value="client">Client</option><option value="developer">Developer</option></select></label><button className="theme-toggle" onClick={toggleTheme> aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'} title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}>{theme === 'dark' ? <Sun size={16}/> : <Moon size={16}/>}</button><button className="outline-button" onClick={() => navigate('/contact')}>Contact</button></div>
     </header>
     <div className="app-body">
       <div className={'sidebar-backdrop ' + (mobileOpen ? 'show' : '')} onClick={() => setMobileOpen(false)}/>
@@ -297,7 +328,7 @@ export default function App({ initialPath = '/' }) {
       </aside>
       <main className="main-area">
         <div className="breadcrumb"><span>Parthiv</span><ChevronRight size={13}/><b>{route.page === 'project' ? activeProject?.title || 'Project' : current.label}</b></div>
-        {content}
+        <ErrorBoundary key={path}>{content}</ErrorBoundary>
       </main>
     </div>
     {searchOpen && <SearchOverlay onClose={() => setSearchOpen(false)} onNavigate={navigate}/>}
