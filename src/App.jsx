@@ -30,7 +30,8 @@ const META = {
   '/knowledge': ['Knowledge — The Workbench', 'Notes and articles from the Workbench knowledge base.'],
   '/skills': ['Configuration Items — The Workbench', 'Tools and technologies grouped by practice area, with related work.'],
   '/now': ['Now — The Workbench', 'Current focus and recently updated information.'],
-  '/contact': ['Contact — The Workbench', 'Start a project or contact Parthiv Binish.']
+  '/contact': ['Contact — The Workbench', 'Start a project or contact Parthiv Binish.'],
+  '/search': ['Search — The Workbench', 'Search builds, changes, services, skills and knowledge.']
 };
 
 function normalizePath(value) {
@@ -85,15 +86,13 @@ function makeSearchResults(query) {
   return records.filter(item => fuzzyMatch(query, [item.title, item.summary, item.id, ...(item.tags || [])].join(' ')));
 }
 function usePersistentState(key, fallback) {
-  const [value, setValue] = useState(() => {
-    if (typeof window === 'undefined') return fallback;
+  const [value, setValue] = useState(fallback);
+  useEffect(() => {
     try {
       const stored = window.localStorage.getItem(key);
-      return stored === null ? fallback : stored;
-    } catch {
-      return fallback;
-    }
-  });
+      if (stored !== null) setValue(stored);
+    } catch { /* Storage is optional. */ }
+  }, [key]);
   useEffect(() => {
     try { window.localStorage.setItem(key, value); } catch { /* Storage is optional. */ }
   }, [key, value]);
@@ -464,10 +463,11 @@ export default function App({ initialPath = '/' }) {
     return () => window.removeEventListener('keydown', key);
   }, []);
   useEffect(() => {
-    const resolved = theme === 'system' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme;
-    document.documentElement.dataset.theme = resolved;
+    if (theme === 'system') delete document.documentElement.dataset.theme;
+    else document.documentElement.dataset.theme = theme;
     const themeMeta = document.querySelector('meta[name="theme-color"]');
-    if (themeMeta) themeMeta.setAttribute('content', resolved === 'dark' ? '#15130F' : '#EFEAE0');
+    const dark = theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (themeMeta) themeMeta.setAttribute('content', dark ? '#15130F' : '#EFEAE0');
   }, [theme]);
   useEffect(() => {
     const [title, description] = getMeta(path);
@@ -505,13 +505,13 @@ export default function App({ initialPath = '/' }) {
     if (cleanPath === '/search') return <SearchPage path={path} navigate={navigate} />;
     return <NotFound navigate={navigate} />;
   })();
-  const themeIsDark = theme === 'dark' || (theme === 'system' && typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  const themeIsDark = theme === 'dark';
   return <div className={'app-shell ' + (collapsed ? 'sidebar-collapsed' : '') + (isHome ? ' is-home' : '')}>
     <a className="skip-link" href="#main-content">Skip to content</a>
     <header className="topbar">
       <div className="topbar-brand"><IconButton label={collapsed ? 'Expand navigation' : 'Collapse navigation'} className="sidebar-toggle" onClick={() => setCollapsed(value => !value)}>{collapsed ? <PanelLeftOpen size={18} /> : <PanelLeftClose size={18} />}</IconButton><InternalLink href="/" navigate={navigate} className="brand-wordmark"><span className="brand-mark">W<span>.</span></span><span>The Workbench<small>PARTHIV BINISH</small></span></InternalLink></div>
       <button type="button" className="global-search-trigger" onClick={() => setSearchOpen(true)}><Search size={17} /><span>Search the Workbench</span><kbd>Ctrl K</kbd></button>
-      <div className="topbar-actions"><label className="audience-select"><span>READING AS</span><select aria-label="Reading as" value={audience} onChange={event => setAudience(event.target.value)}>{AUDIENCES.map(item => <option key={item}>{item}</option>)}</select><ChevronDown size={13} /></label><button type="button" className="resume-button" onClick={downloadResume}><FileDown size={15} /><span>Résumé</span></button><IconButton label={themeIsDark ? 'Switch to light theme' : 'Switch to dark theme'} onClick={() => setTheme(themeIsDark ? 'light' : 'dark')}>{themeIsDark ? <Sun size={17} /> : <Moon size={17} />}</IconButton></div>
+      <div className="topbar-actions"><label className="audience-select"><span>READING AS</span><select aria-label="Reading as" value={audience} onChange={event => setAudience(event.target.value)}>{AUDIENCES.map(item => <option key={item}>{item}</option>)}</select><ChevronDown size={13} /></label><button type="button" className="resume-button" onClick={downloadResume}><FileDown size={15} /><span>Résumé</span></button><IconButton label={themeIsDark ? 'Switch to light theme' : 'Switch to dark theme'} onClick={() => setTheme(theme === 'system' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'light' : 'dark') : themeIsDark ? 'light' : 'system')}>{themeIsDark ? <Sun size={17} /> : <Moon size={17} />}</IconButton></div>
     </header>
     <div className="app-body">
       <aside className="sidebar" aria-label="Main navigation"><div className="sidebar-section-label">WORKSPACE</div><nav>{NAV.map(item => { const Icon = item.icon; return <InternalLink key={item.href} href={item.href} navigate={navigate} className={'nav-link ' + (navActive === item.href ? 'is-active' : '')} aria-current={navActive === item.href ? 'page' : undefined} title={collapsed ? item.label : undefined}><Icon size={17} /><span>{item.label}</span>{item.href === '/catalog' && <span className="nav-count">03</span>}</InternalLink>; })}</nav><div className="sidebar-bottom"><span className="sidebar-dot" /><span>THE WORKBENCH / PERSONAL PORTAL</span></div></aside>
