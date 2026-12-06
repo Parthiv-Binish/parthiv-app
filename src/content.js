@@ -85,9 +85,9 @@ export const projects = [
     number: '02',
     slug: 'face-detection',
     title: 'Face Detection Dashboard',
-    kind: 'COMPUTER VISION / FRONTEND PROTOTYPE',
-    status: 'Prototype',
-    shortDescription: 'A React dashboard prototype that displays a camera stream and requests a face count from a separate detection API.',
+    kind: 'COMPUTER VISION / FRONTEND',
+    status: 'Not specified',
+    shortDescription: 'A React dashboard that displays a camera stream and requests a face count from a separate detection API.',
     description: 'The repository contains the frontend for a camera-monitoring and face-detection workflow. It displays a video stream and sends a request to a separate detection API, then presents the returned face count.',
     purpose: 'Provide a browser-based interface for viewing a camera feed and interacting with a separate face-detection service.',
     features: [
