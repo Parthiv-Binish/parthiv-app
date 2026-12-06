@@ -258,7 +258,7 @@ CREATE TABLE IF NOT EXISTS project_note (
   id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   project_id BIGINT NOT NULL REFERENCES project(id) ON DELETE CASCADE,
   note TEXT NOT NULL,
-  note_type TEXT NOT NULL DEFAULT 'general',
+  note_type TEXT NOT NULL DEFAULT 'general' CHECK (note_type IN ('general', 'implementation', 'validation', 'risk', 'scope')),
   sort_order INTEGER NOT NULL DEFAULT 0,
   UNIQUE (project_id, sort_order)
 );
@@ -276,7 +276,7 @@ CREATE TABLE IF NOT EXISTS project_link (
 CREATE TABLE IF NOT EXISTS project_technology (
   project_id BIGINT NOT NULL REFERENCES project(id) ON DELETE CASCADE,
   technology_id BIGINT NOT NULL REFERENCES technology(id) ON DELETE RESTRICT,
-  usage_type TEXT NOT NULL DEFAULT 'implemented',
+  usage_type TEXT NOT NULL DEFAULT 'implemented' CHECK (usage_type IN ('implemented', 'proposed', 'evaluated')),
   sort_order INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (project_id, technology_id, usage_type)
 );
@@ -399,7 +399,7 @@ CREATE TABLE IF NOT EXISTS site_page (
   code TEXT NOT NULL UNIQUE,
   label TEXT NOT NULL,
   path TEXT NOT NULL UNIQUE,
-  page_type TEXT NOT NULL DEFAULT 'standard',
+  page_type TEXT NOT NULL DEFAULT 'standard' CHECK (page_type IN ('standard', 'detail', 'utility', 'system')),
   is_published BOOLEAN NOT NULL DEFAULT TRUE,
   sort_order INTEGER NOT NULL DEFAULT 0
 );
