@@ -25,6 +25,23 @@
   background: var(--paper);
   color: var(--ink);
 }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #15130F;
+    --surface: #1C1A15;
+    --surface-raised: #242119;
+    --ink: #EFEAE0;
+    --secondary: #B7B0A3;
+    --muted: #918A7E;
+    --rule: #3B372E;
+    --rule-strong: #514B40;
+    --accent: #FF6A35;
+    --accent-soft: rgba(255,106,53,.12);
+    --green: #8CB99A;
+    --green-soft: rgba(140,185,154,.12);
+  }
+}
 :root[data-theme="dark"] {
   color-scheme: dark;
   --paper: #15130F;
