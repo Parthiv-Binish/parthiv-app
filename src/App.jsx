@@ -338,7 +338,8 @@ export default function App({ initialPath = '/' }) {
     <div className="app-body">
       <div className={'sidebar-backdrop ' + (mobileOpen ? 'show' : '')} onClick={() => setMobileOpen(false)}/>
       <aside className={'sidebar ' + (mobileOpen ? 'mobile-open' : '')}>
-        <div className="sidebar-head"><span>PORTFOLIO NAVIGATION</span><button className="mobile-close" onClick={() => setMobileOpen(false)}><X size={16}/></button></div>
+        <div className="sidebar-head"><span>PORTFOLIO NAVIGATION</span><button className="mobile-close" onClick={() => setMobileOpen(false)} aria-label="Close navigation"><X size={16}/></button></div>
+        <label className="audience-switch-sidebar"><span>View portfolio as</span><select aria-label="View portfolio as" value={audience} onChange={event => changeAudience(event.target.value)}><option value="recruiter">Recruiter</option><option value="client">Client</option><option value="developer">Developer</option></select></label>
         <nav aria-label="Primary navigation">{NAV.map(item => <button key={item.id} aria-current={route.page === item.id || (route.page === 'project' && item.id === 'projects') ? 'page' : undefined} className={'nav-item ' + (route.page === item.id || (route.page === 'project' && item.id === 'projects') ? 'active' : '')} onClick={() => navigate(item.path)}>{item.label}</button>)}</nav>
         <div className="sidebar-bottom"><div className="sidebar-presence">PERSONAL PORTFOLIO</div><div className="sidebar-version">PARTHIV.APP</div></div>
       </aside>
