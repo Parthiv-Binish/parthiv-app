@@ -312,13 +312,13 @@ export function getMeta(pathname = '/') {
   const project = path.startsWith('/projects/') ? builds.find(item => item.slug === path.slice('/projects/'.length)) : null;
   if (project) return [project.title + ' | Parthiv Binish', project.summary];
   const service = path.startsWith('/services/') ? catalog.find(item => item.slug === path.slice('/services/'.length)) : null;
-  if (service) return [service.title + ' | Parthiv Binish', service.description];
+  if (service) return [service.title + ' — Development Work | Parthiv Binish', 'A portfolio entry showcasing Parthiv Binish’s ' + service.title.toLowerCase() + ' capabilities and related technical work.'];
   const metadata = {
-    '/': ['Parthiv Binish | Portfolio', 'Programmer in Network Operations, building software and exploring infrastructure, automation and application development.'],
+    '/': ['Parthiv Binish | Developer & Engineer Portfolio', 'Personal portfolio of Parthiv Binish — Developer and Engineer. Explore software projects, professional experience, technical skills and network operations work.'],
     '/experience': ['Experience | Parthiv Binish', 'Professional experience, education and training.'],
     '/projects': ['Projects | Parthiv Binish', 'Selected applications, prototypes and case studies by Parthiv Binish.'],
     '/skills': ['Skills & Tools | Parthiv Binish', 'Network operations, monitoring, infrastructure and software development skills.'],
-    '/services': ['Services I Offer | Parthiv Binish', 'Website, full-stack and API development services.'],
+    '/services': ['Development Capabilities | Parthiv Binish', 'A showcase of Parthiv Binish’s software development capabilities and selected technical work.'],
     '/now': ['Now | Parthiv Binish', 'A current snapshot of Parthiv Binish’s focus and priorities.'],
     '/knowledge': ['Knowledge | Parthiv Binish', 'Technical notes and knowledge articles by Parthiv Binish.'],
     '/resume': ['Résumé | Parthiv Binish', 'ATS-friendly résumé for Parthiv Binish.'],
