@@ -2,7 +2,7 @@
  * Verified portfolio content.
  * Unknown dates, outcomes, client approvals and implementation status remain explicit.
  *
- * @typedef {'Live'|'Prototype'|'In progress'|'Paused'|'Study'} BuildStatus
+ * @typedef {'Live'|'Prototype'|'In progress'|'Paused'|'Study'|'Not specified'} BuildStatus
  * @typedef {{id:string,slug:string,title:string,kind:string,status:BuildStatus,stack:string[],summary:string,description:string,purpose:string|null,features:string[],notes:string[],proposedStack?:string[],links:{label:string,url:string}[],dates:{start:string|null,end:string|null,period:string|null},audienceEmphasis:string[]}} Build
  */
 
@@ -108,7 +108,7 @@ export const projects = [
     slug: 'utharam-browser',
     title: 'Utharam Browser',
     kind: 'DESKTOP APPLICATION',
-    status: 'Prototype',
+    status: 'Not specified',
     shortDescription: 'A lightweight Chromium-based desktop browser built with PyQt5 and QtWebEngine.',
     description: 'Utharam is a custom desktop browser project. Its documented interface combines Chromium-based web rendering with browser utilities and a Qt-based desktop UI.',
     purpose: 'Explore desktop GUI development, embedded web rendering and browser session management.',
