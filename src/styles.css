@@ -66,3 +66,46 @@
 .legal-page{max-width:920px}.legal-meta{margin:-8px 0 13px;color:#8793a1;font:9px var(--mono);letter-spacing:.06em}.legal-document{padding:5px 22px}.legal-section{padding:18px 0;border-bottom:1px solid #edf0f4}.legal-section:last-child{border-bottom:0}.legal-section h2{margin:0 0 8px;color:#30445a;font-size:13px;font-weight:600}.legal-section p{max-width:85ch;margin:0;color:#5d6e7f;font-size:11px;line-height:1.8}.legal-contact a{display:inline-block;margin-top:8px;color:#1f63bb;font-size:11px;font-weight:600}.legal-note{max-width:85ch;margin:13px 0 0;color:#8995a3;font-size:10px;line-height:1.6}.footer-legal{display:flex;align-items:center;gap:13px}.footer-legal a{color:#d1dce8;font-size:10px}.footer-legal a:hover{text-decoration:underline}
 :root[data-theme="dark"] .legal-document{background:#182b3e;border-color:#34495e}:root[data-theme="dark"] .legal-section{border-color:#34495e}:root[data-theme="dark"] .legal-section h2{color:#d9e5f2}:root[data-theme="dark"] .legal-section p{color:#a9bbce}:root[data-theme="dark"] .legal-note{color:#8fa3b8}:root[data-theme="dark"] .legal-meta{color:#91a4b9}
 @media(max-width:760px){.legal-document{padding:3px 15px}.footer-legal{width:100%;justify-content:center;padding:5px 0}.global-footer{flex-wrap:wrap;justify-content:center;text-align:center}}
+
+
+/* Mobile app-style navigation and project enquiry form */
+.mobile-bottom-nav{display:none}
+.contact-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(230px,.7fr);gap:14px;align-items:start}
+.enquiry-form{padding:20px}
+.form-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:19px;padding-bottom:15px;border-bottom:1px solid var(--line)}
+.form-heading h2{margin:6px 0 0;color:var(--text);font-size:16px;font-weight:600}
+.form-email{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font:9px var(--mono);letter-spacing:.08em}
+.enquiry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.enquiry-grid label{display:flex;flex-direction:column;gap:7px;color:var(--text);font-size:11px;font-weight:600}
+.enquiry-grid input,.enquiry-grid select,.enquiry-grid textarea{width:100%;min-width:0;min-height:40px;padding:10px 11px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--text);font-size:11px;font-weight:400}
+.enquiry-grid textarea{min-height:125px;resize:vertical;line-height:1.6}
+.enquiry-grid input::placeholder,.enquiry-grid textarea::placeholder{color:var(--muted)}
+.enquiry-full{grid-column:1/-1}
+.optional-label{margin-left:5px;color:var(--muted);font:8px var(--mono);font-weight:400}
+.enquiry-submit{display:flex;align-items:center;justify-content:space-between;gap:13px;margin-top:17px;padding-top:15px;border-top:1px solid var(--line)}
+.enquiry-submit>span{max-width:38ch;color:var(--muted);font-size:9px;line-height:1.6}
+.contact-aside{display:flex;flex-direction:column;gap:12px}
+.contact-note{padding:17px}
+.contact-note h3{margin:9px 0;color:var(--text);font-size:14px}
+.contact-note>a{display:inline-flex;align-items:center;gap:4px;color:var(--blue);font-size:10px;font-weight:600;overflow-wrap:anywhere}
+.contact-note p{margin:11px 0 0;color:var(--muted);font-size:10px;line-height:1.65}
+.contact-aside .contact-links{grid-template-columns:1fr;gap:9px}
+@media(max-width:760px){
+  .portal-shell{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+  .mobile-bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:65;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));min-height:64px;padding:6px 5px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--surface);box-shadow:0 -5px 22px #10223512}
+  .mobile-bottom-item{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px 1px;border:0;border-radius:5px;background:transparent;color:var(--muted);font-size:9px;font-weight:500}
+  .mobile-bottom-item.active{background:var(--blue-soft,#eaf1fb);color:var(--blue);font-weight:700}
+  .mobile-bottom-item svg{flex:0 0 auto}
+  .contact-layout{grid-template-columns:1fr}
+  .enquiry-form{padding:15px}
+  .contact-aside{display:grid;grid-template-columns:1fr}
+  .enquiry-submit{align-items:flex-start;flex-direction:column}
+  .enquiry-submit .primary-button{width:100%}
+  .global-footer{padding-bottom:12px}
+}
+@media(max-width:420px){
+  .enquiry-grid{grid-template-columns:1fr}
+  .enquiry-full{grid-column:auto}
+  .form-heading{align-items:flex-start}
+  .form-heading h2{font-size:14px}
+}
