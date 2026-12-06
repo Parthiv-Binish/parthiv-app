@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">The Workbench — Parthiv Binish</title>
+  <desc id="desc">A personal service portal for a programmer and infrastructure support engineer.</desc>
+  <rect width="1200" height="630" fill="#EFEAE0"/>
+  <path d="M0 94H1200M0 536H1200" stroke="#CFC8B8" stroke-width="1"/>
+  <path d="M76 0V630" stroke="#CFC8B8" stroke-width="1"/>
+  <rect x="76" y="0" width="8" height="630" fill="#FF5A1F"/>
+  <text x="112" y="72" fill="#6B655A" font-family="IBM Plex Mono, monospace" font-size="17" letter-spacing="3">THE WORKBENCH / PARTHIV BINISH</text>
+  <text x="108" y="276" fill="#15130F" font-family="Bricolage Grotesque, sans-serif" font-size="110" font-weight="600" letter-spacing="-6">I build it.</text>
+  <text x="108" y="390" fill="#15130F" font-family="Bricolage Grotesque, sans-serif" font-size="78" font-weight="500" letter-spacing="-4">I know how to keep it running.</text>
+  <text x="112" y="472" fill="#6B655A" font-family="Inter, sans-serif" font-size="24">Programmer · Infrastructure Support · Full-stack Software</text>
+  <text x="112" y="580" fill="#6B655A" font-family="IBM Plex Mono, monospace" font-size="16" letter-spacing="2">HYDERABAD, INDIA  /  FROM IDUKKI, KERALA</text>
+  <circle cx="1090" cy="76" r="14" fill="#FF5A1F"/>
+  <path d="M1058 112H1122" stroke="#CFC8B8" stroke-width="2"/>
+</svg>
