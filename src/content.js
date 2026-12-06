@@ -1,13 +1,9 @@
 /**
- * Portfolio content for the Parthiv Service Portal.
- * Only verified source material is included. Unknown dates, outcomes and status
- * values stay null rather than being inferred.
+ * Verified portfolio content.
+ * Unknown dates, outcomes, client approvals and implementation status remain explicit.
  *
  * @typedef {'Live'|'Prototype'|'In progress'|'Paused'|'Study'} BuildStatus
- * @typedef {{problem: string|null, challenge: string|null, change: string|null, outcome: string|null}} Postmortem
- * @typedef {{id:string, slug:string, title:string, kind:string, status:BuildStatus|null, stack:string[], summary:string, postmortem:Postmortem, links:{label:string,url:string}[], dates:{start:string|null,end:string|null,period:string|null}, audienceEmphasis:string[]}} Build
- * @typedef {{id:string,slug:string,type:'Role'|'Education'|'Training',title:string,organisation:string,period:string,summary:string,shipped:string[],learned:string[],tools:string[]}} Change
- * @typedef {{name:string,group:string,usedIn:string[]}} Skill
+ * @typedef {{id:string,slug:string,title:string,kind:string,status:BuildStatus,stack:string[],summary:string,description:string,purpose:string|null,features:string[],notes:string[],proposedStack?:string[],links:{label:string,url:string}[],dates:{start:string|null,end:string|null,period:string|null},audienceEmphasis:string[]}} Build
  */
 
 export const experience = [
@@ -36,15 +32,9 @@ export const experience = [
 
 export const skills = {
   operations: [
-    'ThousandEyes',
-    'Cisco DNA Center (DNAC)',
-    'Cisco vManage',
-    'Datadog',
-    'Nagios Core',
-    'ServiceNow',
-    'Liebert SiteScan Web',
-    'EcoStruxure IT Data Center Expert',
-    'Infoblox'
+    'ThousandEyes', 'Cisco DNA Center (DNAC)', 'Cisco vManage', 'Datadog',
+    'Nagios Core', 'ServiceNow', 'Liebert SiteScan Web',
+    'EcoStruxure IT Data Center Expert', 'Infoblox'
   ],
   engineering: [
     'C', 'C++', 'JavaScript', 'Python', 'PHP', 'HTML', 'CSS', 'React',
@@ -55,9 +45,7 @@ export const skills = {
   ]
 };
 
-export const certifications = [
-  'Cyber Security Analytics (CCSA)'
-];
+export const certifications = ['Cyber Security Analytics (CCSA)'];
 
 export const education = {
   degree: 'Bachelor of Computer Applications',
@@ -66,62 +54,138 @@ export const education = {
   university: 'Mahatma Gandhi University'
 };
 
-// Keep this source list in its original order. Do not add or remove projects here.
 export const projects = [
   {
     number: '01',
+    slug: 'valo-community',
     title: 'VALO Community',
     kind: 'WEB APPLICATION',
-    description: 'A community platform for discovering Kick and YouTube streamers.',
-    stack: 'React · FastAPI · Supabase',
-    status: 'PROJECT',
-    href: 'https://github.com/Parthiv-Binish/valo-community'
+    status: 'In progress',
+    shortDescription: 'A VALORANT community platform for discovering live YouTube and Kick streamers, following creators and joining community discussions.',
+    description: 'VALO Community brings live-stream discovery and community features together in one platform. The current project documentation describes YouTube and Kick live discovery, streamer profiles, subscriptions for live alerts, user following, community posts, notifications and a role-protected admin console.',
+    purpose: 'Make it easier for VALORANT fans to discover active streamers and participate in a shared community.',
+    features: [
+      'Live-first streamer discovery for YouTube and Kick',
+      'Streamer profiles with live status and stream information',
+      'Streamer subscriptions for live alerts, kept separate from user following',
+      'User profiles, following, community posts, likes and comments',
+      'Bookmarks, notifications and reporting/moderation workflows',
+      'Admin areas for streamers, submissions, announcements, banners, users, reports, posts, analytics and settings'
+    ],
+    notes: [
+      'The README describes the project as actively developed.',
+      'The production frontend is linked below; feature availability may vary by deployment.',
+      'The documented architecture includes a React/Vite frontend, FastAPI backend and Supabase for authentication, PostgreSQL data and realtime features.'
+    ],
+    stack: ['React', 'Vite', 'FastAPI', 'Python', 'Supabase', 'PostgreSQL', 'React Router', 'Tailwind CSS', 'Framer Motion'],
+    href: 'https://github.com/Parthiv-Binish/valo-community',
+    liveUrl: 'https://letsbuildvalocommunity.vercel.app/'
   },
   {
     number: '02',
-    title: 'Face Detection',
-    kind: 'COMPUTER VISION',
-    description: 'A computer-vision project exploring face detection and recognition.',
-    stack: 'Python · OpenCV',
-    status: 'PROJECT',
+    slug: 'face-detection',
+    title: 'Face Detection Dashboard',
+    kind: 'COMPUTER VISION / FRONTEND PROTOTYPE',
+    status: 'Prototype',
+    shortDescription: 'A React dashboard prototype that displays a camera stream and requests a face count from a separate detection API.',
+    description: 'The repository contains the frontend for a camera-monitoring and face-detection workflow. It displays a video stream and sends a request to a separate detection API, then presents the returned face count.',
+    purpose: 'Provide a browser-based interface for viewing a camera feed and interacting with a separate face-detection service.',
+    features: [
+      'Camera-feed display component',
+      'Face-detection action that calls an external API',
+      'Display of the face count returned by the API'
+    ],
+    notes: [
+      'This repository contains the frontend only.',
+      'The camera-stream service and detection API are separate services and are not included in this repository.',
+      'The default endpoints are local development URLs. The README does not describe this as a self-contained or production-ready recognition system.'
+    ],
+    stack: ['React', 'Vite', 'JavaScript', 'Axios', 'react-speech-recognition'],
     href: 'https://github.com/Parthiv-Binish/Face-Detection'
   },
   {
     number: '03',
+    slug: 'utharam-browser',
     title: 'Utharam Browser',
     kind: 'DESKTOP APPLICATION',
-    description: 'A desktop browser project built with Python.',
-    stack: 'Python',
-    status: 'PROJECT',
+    status: 'Prototype',
+    shortDescription: 'A lightweight Chromium-based desktop browser built with PyQt5 and QtWebEngine.',
+    description: 'Utharam is a custom desktop browser project. Its documented interface combines Chromium-based web rendering with browser utilities and a Qt-based desktop UI.',
+    purpose: 'Explore desktop GUI development, embedded web rendering and browser session management.',
+    features: [
+      'Bookmarks and browsing history',
+      'Incognito browsing mode',
+      'Colour-coded tab grouping',
+      'Download manager and developer tools',
+      'Session restore and Google Search integration',
+      'Settings panel, including a JavaScript toggle'
+    ],
+    notes: [
+      'The README identifies PyQt5 and QtWebEngine as the core browser technologies.',
+      'The documented project structure includes SQLite-backed history/bookmarks and saved session data.',
+      'The README describes the project as an educational GUI and web-programming project.'
+    ],
+    stack: ['Python', 'PyQt5', 'QtWebEngine', 'SQLite', 'PyInstaller'],
     href: 'https://github.com/Parthiv-Binish/Utharam-Browser-PyBrowser-'
   },
   {
     number: '04',
+    slug: 'kerala-solar-greengrid',
     title: 'Kerala Solar — GreenGrid',
-    kind: 'CASE STUDY / SOLAR',
-    description: 'A study of the Kerala solar opportunity, including business context and technical considerations for a solar solutions platform.',
-    stack: 'Research · Solution planning',
-    status: 'STUDY',
+    kind: 'BUSINESS CASE STUDY / SOLUTION DESIGN',
+    status: 'Study',
+    shortDescription: 'A research and solution-design study for a proposed solar operations platform, covering business workflows, architecture, data, monitoring and mobile experiences.',
+    description: 'GreenGrid Solar is documented as a feasibility and solution-design study for a solar solutions business. The repository contains business workflows, regulatory and compliance research, device-monitoring considerations, platform architecture, a proposed application suite, data design, security planning and a delivery roadmap.',
+    purpose: 'Map the operational lifecycle of a solar solutions business and define a modular platform direction before implementation commitments are made.',
+    features: [
+      'Business workflow and project-lifecycle analysis',
+      'Regulatory and compliance research areas requiring verification',
+      'Proposed staff portal, customer experience and technician workflows',
+      'Platform architecture, access-control and data-model planning',
+      'Device monitoring, telemetry and external integration considerations',
+      'Roadmap, cost assumptions and stakeholder questions'
+    ],
+    notes: [
+      'This is a study and proposed solution design, not evidence of a deployed production platform.',
+      'The repository explicitly states that integrations, regulations, provider access, costs and technical requirements require validation.',
+      'The case-study recommendation proposes a React and TypeScript frontend, FastAPI, PostgreSQL, Redis and ARQ workers, with React Native for mobile workflows. These are proposed technologies, not a claim of completed implementation.'
+    ],
+    stack: ['Research', 'Business workflows', 'Solution architecture', 'Requirements planning'],
+    proposedStack: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Redis', 'ARQ', 'React Native'],
     href: 'https://github.com/Parthiv-Binish/Kerala-Solar'
   },
   {
     number: '05',
+    slug: 'chirackal-ayurveda',
     title: 'Chirackal Ayurveda Hospital & Pharmacy',
-    kind: 'CASE STUDY / DIGITAL TRANSFORMATION',
-    description: 'An early-stage discovery and planning study exploring digital transformation opportunities for a hospital and pharmacy.',
-    stack: 'Discovery · Requirements · Planning',
-    status: 'STUDY',
+    kind: 'CLIENT DISCOVERY / DIGITAL TRANSFORMATION STUDY',
+    status: 'Study',
+    shortDescription: 'A preliminary client discovery and planning study for digitising hospital and pharmacy workflows at Chirackal Ayurveda Hospital & Pharmacy.',
+    description: 'This client engagement studies the hospital, pharmacy, public digital presence, internal operations and patient-facing services. The repository records a paper-based operating baseline and frames a digital-transformation direction around verified workflows, privacy, role-based access, auditability, backups and practical staff adoption.',
+    purpose: 'Understand the establishment and its real workflows before defining requirements or committing to software implementation.',
+    features: [
+      'Business discovery and current-state assessment',
+      'Proposed operating model and workflow documentation',
+      'Product scope and requirements planning',
+      'Roles, permissions, security and privacy considerations',
+      'Data model and architecture planning',
+      'Website and patient-experience considerations',
+      'Compliance and risk register, delivery roadmap and site-discovery checklist'
+    ],
+    notes: [
+      'The README identifies this as a client project for discovery and planning, with preliminary-study status and operational validation pending.',
+      'The discovery baseline records hospital and pharmacy operations as paper-based at a high level.',
+      'The README states there is no inpatient facility; day-care arrangements, staffing, volumes, infrastructure and several pharmacy operating details still require site validation.',
+      'The study does not claim that all proposed applications or features have been built.'
+    ],
+    stack: ['Client discovery', 'Workflow analysis', 'Requirements planning', 'Digital transformation'],
     href: 'https://github.com/Parthiv-Binish/Chirackal-Ayurveda-Hospital-Pharmacy-'
   }
 ];
 
 export const interests = [
-  'Network operations',
-  'Data center operations',
-  'Incident management',
-  'Frontend development',
-  'Backend APIs',
-  'Databases and integrations'
+  'Network operations', 'Data center operations', 'Incident management',
+  'Frontend development', 'Backend APIs', 'Databases and integrations'
 ];
 
 export const contactLinks = [
@@ -129,89 +193,52 @@ export const contactLinks = [
   { label: 'LINKEDIN', href: 'https://www.linkedin.com/in/parthiv-binish/' }
 ];
 
-/** @type {Build[]} */
-export const builds = projects.map((project, index) => ({
-  id: `BLD-${String(index + 1).padStart(4, '0')}`,
-  slug: [
-    'valo-community',
-    'face-detection',
-    'utharam-browser',
-    'kerala-solar-greengrid',
-    'chirackal-ayurveda'
-  ][index],
+export const builds = projects.map(project => ({
+  id: `BLD-${project.number.padStart(4, '0')}`,
+  slug: project.slug,
   title: project.title,
   kind: project.kind,
-  status: index === 0 ? 'In progress' : project.status === 'STUDY' ? 'Study' : null,
-  stack: project.stack.split(' · '),
-  summary: project.description,
-  // Details not present in the source portfolio intentionally remain null.
-  postmortem: { problem: null, challenge: null, change: null, outcome: null },
-  links: [{ label: 'Source repository', url: project.href }],
+  status: project.status,
+  stack: project.stack,
+  summary: project.shortDescription,
+  description: project.description,
+  purpose: project.purpose,
+  features: project.features,
+  notes: project.notes,
+  proposedStack: project.proposedStack || [],
+  links: [
+    { label: 'Source repository', url: project.href },
+    ...(project.liveUrl ? [{ label: 'Live website', url: project.liveUrl }] : [])
+  ],
   dates: { start: null, end: null, period: null },
-  audienceEmphasis: index === 0 ? ['client', 'developer'] : ['recruiter', 'developer']
+  audienceEmphasis: project.number === '01' ? ['client', 'developer'] : ['recruiter', 'developer']
 }));
 
-/** @type {Change[]} */
 export const changes = [
   {
-    id: 'CHG-0001',
-    slug: 'tcs-programmer-network-operations',
-    type: 'Role',
-    title: 'Programmer · Network Operations',
-    organisation: 'Tata Consultancy Services',
-    period: experience[0].period,
-    summary: experience[0].detail,
-    shipped: [],
-    learned: [],
-    tools: []
+    id: 'CHG-0001', slug: 'tcs-programmer-network-operations', type: 'Role',
+    title: 'Programmer · Network Operations', organisation: 'Tata Consultancy Services',
+    period: experience[0].period, summary: experience[0].detail, shipped: [], learned: [], tools: []
   },
   {
-    id: 'CHG-0002',
-    slug: 'tcs-graduate-trainee',
-    type: 'Role',
-    title: 'Graduate Trainee',
-    organisation: 'Tata Consultancy Services',
-    period: experience[1].period,
-    summary: experience[1].detail,
-    shipped: [],
-    learned: [],
-    tools: []
+    id: 'CHG-0002', slug: 'tcs-graduate-trainee', type: 'Role',
+    title: 'Graduate Trainee', organisation: 'Tata Consultancy Services',
+    period: experience[1].period, summary: experience[1].detail, shipped: [], learned: [], tools: []
   },
   {
-    id: 'CHG-0003',
-    slug: 'software-development-trainer',
-    type: 'Training',
-    title: 'Software Development Trainer',
-    organisation: 'Progressive Software Solutions & Training',
-    period: experience[2].period,
-    summary: experience[2].detail,
-    shipped: [],
-    learned: [],
-    tools: []
+    id: 'CHG-0003', slug: 'software-development-trainer', type: 'Training',
+    title: 'Software Development Trainer', organisation: 'Progressive Software Solutions & Training',
+    period: experience[2].period, summary: experience[2].detail, shipped: [], learned: [], tools: []
   },
   {
-    id: 'CHG-0004',
-    slug: 'bachelor-of-computer-applications',
-    type: 'Education',
-    title: education.degree,
-    organisation: education.institution,
-    period: education.period,
-    summary: `${education.degree} · ${education.university}`,
-    shipped: [],
-    learned: [],
-    tools: []
+    id: 'CHG-0004', slug: 'bachelor-of-computer-applications', type: 'Education',
+    title: education.degree, organisation: education.institution,
+    period: education.period, summary: `${education.degree} · ${education.university}`, shipped: [], learned: [], tools: []
   },
   {
-    id: 'CHG-0005',
-    slug: 'cyber-security-analytics-certification',
-    type: 'Training',
-    title: certifications[0],
-    organisation: 'Certification',
-    period: '',
-    summary: certifications[0],
-    shipped: [],
-    learned: [],
-    tools: []
+    id: 'CHG-0005', slug: 'cyber-security-analytics-certification', type: 'Training',
+    title: certifications[0], organisation: 'Certification',
+    period: '', summary: certifications[0], shipped: [], learned: [], tools: []
   }
 ];
 
@@ -224,43 +251,33 @@ const skillGroups = [
   { group: 'Cloud / Deploy', names: ['Git', 'Linux administration'] }
 ];
 
-const allBuilds = builds;
 export const skillItems = skillGroups.flatMap(({ group, names }) =>
   names.map(name => ({
     name,
     group,
-    usedIn: allBuilds
+    usedIn: builds
       .filter(build => build.stack.some(item => item.toLowerCase() === name.toLowerCase()))
       .map(build => build.id)
   }))
 );
 
-// These three offerings were explicitly approved. Scope and deliverables are agreed
-// with the requester; no turnaround, SLA or result is promised.
 export const catalog = [
   {
-    id: 'SRV-0001',
-    slug: 'website-development',
-    title: 'Website Development',
+    id: 'SRV-0001', slug: 'website-development', title: 'Website Development',
     description: 'Design and build a responsive website around your content, audience and goals.',
     deliverables: []
   },
   {
-    id: 'SRV-0002',
-    slug: 'full-stack-development',
-    title: 'Full-stack Development',
+    id: 'SRV-0002', slug: 'full-stack-development', title: 'Full-stack Development',
     description: 'Build the frontend and backend parts of a web application, including its data layer.',
     deliverables: []
   },
   {
-    id: 'SRV-0003',
-    slug: 'api-development',
-    title: 'API Development',
+    id: 'SRV-0003', slug: 'api-development', title: 'API Development',
     description: 'Plan and implement backend APIs and integrations for web applications.',
     deliverables: []
   }
 ];
 
-// No knowledge articles or verified "Now" update date were supplied yet.
 export const knowledge = [];
 export const now = { updated: null, focus: [] };
