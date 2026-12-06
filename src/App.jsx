@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, BriefcaseBusiness, CheckCircle2, ChevronRight, ExternalLink, Menu, Moon, Search, Sun, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, BriefcaseBusiness, CheckCircle2, ChevronRight, Download, ExternalLink, Menu, Moon, Search, Sun, X } from 'lucide-react';
 import { builds, catalog, contactLinks, education, experience, skillItems, skills, certifications, knowledge } from './content.js';
 
 const NAV = [
