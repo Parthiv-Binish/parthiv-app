@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, BriefcaseBusiness, CheckCircle2, ChevronRight, Download, ExternalLink, Menu, Moon, Search, Sun, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, BriefcaseBusiness, CheckCircle2, ChevronRight, Download, ExternalLink, Menu, Moon, Search, Sun, X, Home, FolderKanban, Layers, Mail } from 'lucide-react';
 import { builds, catalog, contactLinks, education, experience, skillItems, skills, certifications, knowledge } from './content.js';
 
 const NAV = [
@@ -168,8 +168,36 @@ function ResumePage() {
 }
 
 function ContactPage() {
-  return <div className="page"><SectionHeading eyebrow="GET IN TOUCH" title="Contact" description="For professional conversations, project enquiries or collaboration, use one of the public profiles below."/>
-    <div className="contact-links">{contactLinks.map(link => <a className="panel contact-link-card" key={link.href} href={link.href} target="_blank" rel="noreferrer"><span><ExternalLink size={20}/></span><div><b>{link.label === 'GITHUB' ? 'GitHub' : 'LinkedIn'}</b><small>{link.href.replace('https://', '')}</small></div><ArrowUpRight size={16}/></a>)}</div>
+  const submitDiscussion = event => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const name = String(data.get('name') || '').trim();
+    const email = String(data.get('email') || '').trim();
+    const project = String(data.get('project') || '').trim();
+    const budget = String(data.get('budget') || '').trim();
+    const message = String(data.get('message') || '').trim();
+    const subject = `Project discussion: ${project || 'New enquiry'}`;
+    const body = ['Hello Parthiv,', '', 'I would like to discuss a project.', `Name: ${name}`, `Email: ${email}`, `Project type: ${project || 'Not specified'}`, `Budget: ${budget || 'Not specified'}`, '', 'Project details:', message].join('\n');
+    window.location.href = `mailto:parthivbinish2004@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+  return <div className="page"><SectionHeading eyebrow="GET IN TOUCH" title="Contact" description="Tell me a little about what you are planning. Your email app will open with the enquiry ready to send."/>
+    <div className="contact-layout">
+      <form className="panel discussion-form" onSubmit={submitDiscussion}>
+        <div className="discussion-form-heading"><div><div className="eyebrow">PROJECT ENQUIRY</div><h2>Let's discuss your idea</h2></div><Mail size={19}/></div>
+        <div className="discussion-fields">
+          <label>Your name<input name="name" autoComplete="name" placeholder="Name" required maxLength="100"/></label>
+          <label>Email address<input name="email" type="email" autoComplete="email" placeholder="you@example.com" required maxLength="160"/></label>
+          <label>Project type<select name="project" defaultValue=""><option value="">Choose a project type</option><option>Website development</option><option>Full-stack application</option><option>API development</option><option>UI / UX improvement</option><option>Other / not sure yet</option></select></label>
+          <label>Budget range <span className="optional-label">OPTIONAL</span><select name="budget" defaultValue=""><option value="">Prefer to discuss</option><option>Under ₹10,000</option><option>₹10,000–₹30,000</option><option>₹30,000–₹75,000</option><option>₹75,000+</option></select></label>
+          <label className="discussion-message">Tell me about the project<textarea name="message" rows="5" placeholder="What are you looking to build? Any goals, features or timelines?" required maxLength="4000"/></label>
+        </div>
+        <button className="primary-button discussion-submit" type="submit">Prepare email <ArrowUpRight size={15}/></button>
+        <p className="form-disclaimer">This form does not send data to a server. It opens your email app with the details pre-filled; you review and send it yourself.</p>
+      </form>
+      <aside className="contact-aside"><div className="panel contact-email-card"><div className="eyebrow">DIRECT EMAIL</div><a href="mailto:parthivbinish2004@gmail.com">parthivbinish2004@gmail.com <ArrowUpRight size={13}/></a><p>Prefer email? You can reach me directly.</p></div>
+        <div className="contact-links">{contactLinks.map(link => <a className="panel contact-link-card" key={link.href} href={link.href} target="_blank" rel="noreferrer"><span><ExternalLink size={20}/></span><div><b>{link.label === 'GITHUB' ? 'GitHub' : 'LinkedIn'}</b><small>{link.href.replace('https://', '')}</small></div><ArrowUpRight size={16}/></a>)}</div>
+      </aside>
+    </div>
   </div>;
 }
 
@@ -240,6 +268,7 @@ export default function App({ initialPath = '/' }) {
   const [theme, setTheme] = useState('light');
   const [audience, setAudience] = useState('recruiter');
   const [splashVisible, setSplashVisible] = useState(false);
+  const [routeLoading, setRouteLoading] = useState(false);
   const [isOnline, setIsOnline] = useState(true);
   const route = routeFor(path);
   const activeProject = route.page === 'project' ? builds.find(item => item.slug === route.slug) : null;
@@ -288,6 +317,12 @@ export default function App({ initialPath = '/' }) {
   };
 
   useEffect(() => {
+    setRouteLoading(true);
+    const timer = window.setTimeout(() => setRouteLoading(false), 220);
+    return () => window.clearTimeout(timer);
+  }, [path]);
+
+  useEffect(() => {
     const updateOnline = () => setIsOnline(navigator.onLine);
     updateOnline();
     window.addEventListener('online', updateOnline);
@@ -329,6 +364,7 @@ export default function App({ initialPath = '/' }) {
   return <div className="portal-shell">
     <a className="skip-link" href="#main-content">Skip to content</a>
     { !isOnline && <div className="offline-banner" role="status">You're offline. Some external links may not be available.</div> }
+    {routeLoading && <div className="route-loading" role="status" aria-label="Loading page"><span/></div>}
     <header className="topbar">
       <button className="mobile-menu" aria-expanded={mobileOpen} onClick={() => setMobileOpen(true)} aria-label="Open navigation"><Menu size={20}/></button>
       <a className="brand-mark" href="/" onClick={event => { event.preventDefault(); navigate('/'); }}><span className="brand-symbol">p.</span><span className="brand-name">PARTHIV<span> / PORTFOLIO</span></span></a>
@@ -348,6 +384,15 @@ export default function App({ initialPath = '/' }) {
         <ErrorBoundary key={path}>{content}</ErrorBoundary>
       </main>
     </div>
+    <nav className="mobile-tabbar" aria-label="Mobile navigation">
+      {[
+        {id:'home',label:'Home',path:'/',Icon:Home},
+        {id:'experience',label:'Experience',path:'/experience',Icon:BriefcaseBusiness},
+        {id:'projects',label:'Projects',path:'/projects',Icon:FolderKanban},
+        {id:'services',label:'Services',path:'/services',Icon:Layers},
+        {id:'contact',label:'Contact',path:'/contact',Icon:Mail}
+      ].map(item => <button key={item.id} className={(route.page === item.id || (route.page === 'project' && item.id === 'projects') || (route.page === 'service' && item.id === 'services') ? 'active' : '')} aria-current={route.page === item.id ? 'page' : undefined} onClick={() => navigate(item.path)}><item.Icon size={18}/><span>{item.label}</span></button>)}
+    </nav>
     {searchOpen && <SearchOverlay onClose={() => setSearchOpen(false)} onNavigate={navigate}/>}
     {splashVisible && <IntroSplash onSkip={() => setSplashVisible(false)}/>}
     <footer className="global-footer"><span>PARTHIV / PORTFOLIO</span><span>Independent personal portfolio. Not affiliated with ServiceNow.</span><a href="https://github.com/Parthiv-Binish" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={12}/></a></footer>
