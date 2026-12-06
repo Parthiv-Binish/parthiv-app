@@ -22,6 +22,9 @@ function routeFor(path) {
   if (clean.startsWith('/projects/')) return { page: 'project', slug: clean.slice('/projects/'.length) };
   if (clean.startsWith('/services/')) return { page: 'service', slug: clean.slice('/services/'.length) };
   if (clean === '/now') return { page: 'now', slug: null };
+  if (clean === '/privacy-policy') return { page: 'privacy', slug: null };
+  if (clean === '/cookie-policy') return { page: 'cookies', slug: null };
+  if (clean === '/terms') return { page: 'terms', slug: null };
   const found = NAV.find(item => item.path === clean);
   if (clean === '/resume') return { page: 'resume', slug: null };
   if (clean === '/404') return { page: 'notFound', slug: null };
@@ -174,6 +177,65 @@ function ContactPage() {
 }
 
 
+
+function PolicyPage({ type }) {
+  const policies = {
+    privacy: {
+      eyebrow: 'LEGAL / PRIVACY', title: 'Privacy Policy',
+      intro: 'This policy explains what information is handled when you visit parthiv.app, why it is used and how to contact the site owner about privacy.',
+      sections: [
+        ['Who operates this website', 'parthiv.app is an independent personal portfolio operated by Parthiv Binish, India. For privacy questions or requests, email parthivbinish2004@gmail.com.'],
+        ['Information this website collects', 'The portfolio does not provide visitor accounts, checkout, newsletter subscriptions or a website contact form. The site does not ask you to submit personal information to browse it. If you email the site owner or contact a linked profile, the information you choose to send (such as your name, email address and message) will be handled to respond to that enquiry.'],
+        ['Technical and security information', 'The hosting, content-delivery and security providers used to deliver the website may process technical request data such as IP address, browser and device details, requested pages, timestamps and security events in their server logs. These logs are managed under the relevant provider terms and retention settings; the site owner does not use them to build advertising profiles.'],
+        ['Local browser storage', 'The site stores a small number of preferences in your browser: parthiv-theme and parthiv-audience in local storage, and parthiv-splash-seen in session storage. These remember your display theme, portfolio audience view and whether the short intro has appeared during the current tab session. They are not used to identify you, track you across websites or serve advertising. See the Cookie Policy for details.'],
+        ['Why information is used', 'Information voluntarily sent by email is used to reply to your enquiry and, where relevant, discuss a project or collaboration. Technical logs may be used by infrastructure providers and the site owner for delivery, abuse prevention, troubleshooting and security. Information is not sold, rented or used for targeted advertising by this portfolio.'],
+        ['Sharing and external services', 'The website links to external services such as GitHub and LinkedIn. Opening those links takes you to the relevant provider, which processes information under its own privacy terms. Hosting and security providers may process technical data as needed to operate the website. This site does not control third-party privacy practices.'],
+        ['Retention and security', 'Email correspondence is retained only as long as reasonably needed to respond, maintain relevant business records or address legal and security matters. Browser preferences remain on your device until cleared. Appropriate reasonable steps are taken to protect information under the site owner’s control, but no internet transmission or storage system can be guaranteed completely secure.'],
+        ['Your choices and requests', 'You can clear this site’s local and session storage through your browser settings. You may request access, correction or deletion of personal information you have sent directly by emailing the address below. Requests will be reviewed and handled where applicable law requires or permits.'],
+        ['Children', 'This portfolio is intended for a general professional audience and is not designed to collect personal information from children.'],
+        ['Changes', 'This policy may be updated when the website’s features, service providers or applicable law change. The latest revision date is shown below.']
+      ]
+    },
+    cookies: {
+      eyebrow: 'LEGAL / BROWSER STORAGE', title: 'Cookie Policy',
+      intro: 'The portfolio currently does not use advertising, analytics or cross-site tracking cookies. It uses browser storage for basic interface preferences.',
+      sections: [
+        ['Cookies used by the portfolio', 'The application code does not create or read browser cookies. No advertising, retargeting or analytics cookies are intentionally set by the portfolio.'],
+        ['Local storage preferences', 'Two local-storage entries may be saved on your device: parthiv-theme (light or dark appearance) and parthiv-audience (recruiter, client or developer view). They persist until you clear this site’s browser data. They are functional preferences and are not sent to the site as tracking identifiers.'],
+        ['Session storage', 'The application may save parthiv-splash-seen in session storage so the brief intro is not repeatedly shown in the same tab session. Session storage is cleared by the browser when that tab session ends.'],
+        ['Third-party websites', 'Links to GitHub, LinkedIn and other external websites may use their own cookies or similar technologies when you visit them. Their practices are governed by their own policies, not this one. Hosting or security infrastructure may also use strictly necessary technologies to deliver or protect the service.'],
+        ['Managing browser data', 'You can remove this website’s local storage, session storage and any site cookies using your browser’s site-data or privacy settings. Clearing preferences may reset the selected theme and audience view.'],
+        ['Consent and future changes', 'Because the current application uses only functional browser preferences and does not intentionally set optional tracking cookies, it does not display a marketing-cookie consent banner. If optional analytics, advertising or other non-essential cookies are introduced, the site should be updated to provide clear information and obtain any consent required by applicable law before those technologies run.']
+      ]
+    },
+    terms: {
+      eyebrow: 'LEGAL / WEBSITE USE', title: 'Terms of Use',
+      intro: 'These terms apply when you access and use parthiv.app, an independent personal portfolio and professional information website.',
+      sections: [
+        ['Website purpose', 'This website presents professional background, skills, selected projects, case studies and services that may be discussed. It is informational and is not an offer, guarantee of availability or a binding proposal for services.'],
+        ['Accuracy and project status', 'Content is provided in good faith and may be updated. Project entries distinguish implemented work from prototypes, studies and proposed designs where known. You should verify important details directly before relying on them.'],
+        ['Intellectual property', 'Unless otherwise stated, original text, layout and portfolio materials are owned by or used with permission of the site owner. Third-party names, trademarks, logos and linked materials belong to their respective owners. You may link to public pages, but may not reproduce substantial material or imply endorsement without permission.'],
+        ['Acceptable use', 'Do not attempt to disrupt, probe, overload or gain unauthorised access to this website or its hosting infrastructure. Do not use the site to distribute malicious code, scrape personal information or violate applicable law.'],
+        ['External links', 'Links to third-party websites are provided for convenience and context. The site owner does not control their content, availability, security or privacy practices and is not responsible for them.'],
+        ['Services and project enquiries', 'Any development or consulting engagement requires a separate written agreement covering scope, fees, timelines, deliverables, ownership, support and other applicable terms. No client relationship is created merely by browsing this website or sending an enquiry.'],
+        ['Availability and liability', 'The website is provided on an “as is” and “as available” basis. To the extent permitted by applicable law, the site owner does not warrant uninterrupted availability or that all content will be error-free, and is not liable for indirect loss arising from use of the website. Nothing in these terms excludes liability that cannot lawfully be excluded.'],
+        ['Governing law', 'These terms are governed by the laws of India. Any dispute is subject to the jurisdiction of courts having competent jurisdiction in India, subject to applicable law.'],
+        ['Contact and updates', 'Questions about these terms may be sent to parthivbinish2004@gmail.com. These terms may be revised as the website changes; the latest revision date appears below.']
+      ]
+    }
+  };
+  const policy = policies[type] || policies.privacy;
+  return <div className="page legal-page">
+    <SectionHeading eyebrow={policy.eyebrow} title={policy.title} description={policy.intro}/>
+    <div className="legal-meta">LAST UPDATED: 7 DECEMBER 2026 · OPERATOR: PARTHIV BINISH · INDIA</div>
+    <article className="panel legal-document">
+      {policy.sections.map(([heading, body], index) => <section className="legal-section" key={heading}><h2>{String(index + 1).padStart(2, '0')} / {heading}</h2><p>{body}</p></section>)}
+      <section className="legal-section legal-contact"><h2>Privacy & site contact</h2><p>Parthiv Binish · India</p><a href="mailto:parthivbinish2004@gmail.com">parthivbinish2004@gmail.com</a></section>
+    </article>
+    <p className="legal-note">This page is a practical website notice, not legal advice. The operator should review it if data collection, analytics, advertising, forms, accounts or other services are added.</p>
+  </div>;
+}
+
 class ErrorBoundary extends React.Component {
   constructor(props) { super(props); this.state = { failed: false }; }
   static getDerivedStateFromError() { return { failed: true }; }
@@ -323,6 +385,9 @@ export default function App({ initialPath = '/' }) {
   else if (route.page === 'now') content = <NowPage/>;
   else if (route.page === 'resume') content = <ResumePage/>;
   else if (route.page === 'contact') content = <ContactPage/>;
+  else if (route.page === 'privacy') content = <PolicyPage type="privacy"/>;
+  else if (route.page === 'cookies') content = <PolicyPage type="cookies"/>;
+  else if (route.page === 'terms') content = <PolicyPage type="terms"/>;
   else if (route.page === 'notFound') content = <NotFoundPage onHome={() => navigate('/')}/>;
   else content = <HomePage audience={audience} onNavigate={navigate}/>;
 
@@ -350,6 +415,6 @@ export default function App({ initialPath = '/' }) {
     </div>
     {searchOpen && <SearchOverlay onClose={() => setSearchOpen(false)} onNavigate={navigate}/>}
     {splashVisible && <IntroSplash onSkip={() => setSplashVisible(false)}/>}
-    <footer className="global-footer"><span>PARTHIV / PORTFOLIO</span><span>Independent personal portfolio. Not affiliated with ServiceNow.</span><a href="https://github.com/Parthiv-Binish" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={12}/></a></footer>
+    <footer className="global-footer"><span>PARTHIV / PORTFOLIO</span><span>Independent personal portfolio</span><div className="footer-legal"><a href="/privacy-policy">Privacy</a><a href="/cookie-policy">Cookies</a><a href="/terms">Terms</a></div><a href="https://github.com/Parthiv-Binish" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={12}/></a></footer>
   </div>;
 }
