@@ -21,6 +21,7 @@ function routeFor(path) {
   const clean = cleanPath(path);
   if (clean.startsWith('/projects/')) return { page: 'project', slug: clean.slice('/projects/'.length) };
   const found = NAV.find(item => item.path === clean);
+  if (clean === '/resume') return { page: 'resume', slug: null };
   if (clean === '/404') return { page: 'notFound', slug: null };
   return { page: found?.id || 'notFound', slug: null };
 }
@@ -48,7 +49,7 @@ function HomePage({ onNavigate }) {
   return <div className="page">
     <div className="welcome-strip">
       <div><div className="eyebrow">PARTHIV BINISH / PORTFOLIO</div><h1>Hi, I'm Parthiv.</h1><p>Programmer in Network Operations, with a focus on building useful software and understanding the systems that keep it running.</p>
-        <div className="home-actions"><button className="primary-button" onClick={() => onNavigate('/projects')}>View projects <ArrowRight size={15}/></button><button className="outline-button" onClick={() => onNavigate('/contact')}>Contact me</button></div>
+        <div className="home-actions"><button className="primary-button" onClick={() => onNavigate('/projects')}>View projects <ArrowRight size={15}/></button><button className="outline-button" onClick={() => onNavigate('/resume')}>Download résumé <Download size={14}/></button><button className="outline-button" onClick={() => onNavigate('/contact')}>Contact me</button></div>
       </div>
       <div className="welcome-note"><span className="online-dot"/> Open to meaningful conversations and projects</div>
     </div>
@@ -135,6 +136,22 @@ function KnowledgePage() {
   </div>;
 }
 
+
+function ResumePage() {
+  const printResume = () => window.print();
+  return <div className="page resume-page">
+    <div className="resume-actions"><div><div className="eyebrow">DOCUMENT / ATS-FRIENDLY</div><h1>Résumé</h1><p>Print or save this document as PDF. Contact details are limited to public profile links.</p></div><button className="primary-button" onClick={printResume}><Download size={14}/> Download / Save as PDF</button></div>
+    <article className="resume-sheet">
+      <header className="resume-header"><h1>Parthiv Binish</h1><p>Programmer · Network Operations</p><div className="resume-contact"><a href="https://github.com/Parthiv-Binish">github.com/Parthiv-Binish</a><a href="https://www.linkedin.com/in/parthiv-binish/">linkedin.com/in/parthiv-binish</a></div></header>
+      <section className="resume-section"><h2>Professional Summary</h2><p>Technology professional working in network operations at Tata Consultancy Services. Experienced in monitoring network and data-center environments, reviewing alerts and incident reports, coordinating with site teams and vendors, and supporting incident resolution. Also builds web applications and backend services, with interests in networking, infrastructure, automation and software development.</p></section>
+      <section className="resume-section"><h2>Experience</h2>{experience.map(item => <div className="resume-entry" key={item.role + item.organisation}><div className="resume-entry-head"><h3>{item.role}</h3><span>{item.period}</span></div><b>{item.organisation}</b><p>{item.detail}</p></div>)}</section>
+      <section className="resume-section"><h2>Selected Projects</h2>{builds.map(item => <div className="resume-entry" key={item.id}><div className="resume-entry-head"><h3>{item.title}</h3><span>{item.status}</span></div><p>{item.summary}</p><small>{item.stack.join(' · ')}</small></div>)}</section>
+      <section className="resume-section"><h2>Skills & Tools</h2><p><b>Network & Operations:</b> {skills.operations.join(', ')}</p><p><b>Software & Platforms:</b> {skills.engineering.join(', ')}</p></section>
+      <section className="resume-section"><h2>Education & Certification</h2><div className="resume-entry"><h3>{education.degree}</h3><b>{education.institution}</b><p>{education.university} · {education.period}</p></div><div className="resume-entry"><h3>{certifications[0]}</h3></div></section>
+    </article>
+  </div>;
+}
+
 function ContactPage() {
   return <div className="page"><SectionHeading eyebrow="GET IN TOUCH" title="Contact" description="For professional conversations, project enquiries or collaboration, use one of the public profiles below."/>
     <div className="contact-links">{contactLinks.map(link => <a className="panel contact-link-card" key={link.href} href={link.href} target="_blank" rel="noreferrer"><span><ExternalLink size={20}/></span><div><b>{link.label === 'GITHUB' ? 'GitHub' : 'LinkedIn'}</b><small>{link.href.replace('https://', '')}</small></div><ArrowUpRight size={16}/></a>)}</div>
@@ -185,6 +202,7 @@ export function getMeta(pathname = '/') {
     '/skills': ['Skills & Tools | Parthiv Binish', 'Network operations, monitoring, infrastructure and software development skills.'],
     '/services': ['Services I Offer | Parthiv Binish', 'Website, full-stack and API development services.'],
     '/knowledge': ['Knowledge | Parthiv Binish', 'Technical notes and knowledge articles by Parthiv Binish.'],
+    '/resume': ['Résumé | Parthiv Binish', 'ATS-friendly résumé for Parthiv Binish.'],
     '/contact': ['Contact | Parthiv Binish', 'Public professional profiles and contact links for Parthiv Binish.']
   };
   if (path === '/404') return ['Page not found | Parthiv Binish', 'The requested page could not be found.'];
@@ -258,6 +276,7 @@ export default function App({ initialPath = '/' }) {
   else if (route.page === 'skills') content = <SkillsPage/>;
   else if (route.page === 'services') content = <ServicesPage/>;
   else if (route.page === 'knowledge') content = <KnowledgePage/>;
+  else if (route.page === 'resume') content = <ResumePage/>;
   else if (route.page === 'contact') content = <ContactPage/>;
   else if (route.page === 'notFound') content = <NotFoundPage onHome={() => navigate('/')}/>;
   else content = <HomePage onNavigate={navigate}/>;
