@@ -220,7 +220,7 @@ a.mini-record:hover { color: var(--accent-ink); }
 .skill-config strong { color: var(--ink); font-size: 11px; font-weight: 600; overflow-wrap: anywhere; }
 .skill-config > div:first-child span, .used-in small { color: var(--muted); font: 7px var(--mono); letter-spacing: .09em; }
 .used-in { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; min-width: 0; }
-.used-in a { color: var(--accent-ink); font-size: 9px; line-height: 1.4; }
+.used-in a { display: inline-flex; align-items: center; min-height: 24px; padding: 3px 0; color: var(--accent-ink); font-size: 9px; line-height: 1.4; }
 .used-in a:hover { text-decoration: underline; }
 .not-linked { color: var(--muted); font-size: 9px; line-height: 1.4; }
 
