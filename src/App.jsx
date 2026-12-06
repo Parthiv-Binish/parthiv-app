@@ -394,7 +394,15 @@ function RecordSidebar({ relatedBuilds = [], relatedSkills = [], navigate }) {
   return <aside className="record-sidebar"><section><SectionLabel>RELATED ITEMS</SectionLabel>{relatedBuilds.length ? relatedBuilds.map(item => <InternalLink key={item.id} href={'/builds/' + item.slug} navigate={navigate} className="related-link"><span>{item.id}</span><strong>{item.title}</strong><ChevronRight size={13} /></InternalLink>) : <p className="sidebar-empty">No related records.</p>}</section><section><SectionLabel>CONFIGURATION ITEMS USED</SectionLabel>{relatedSkills.length ? relatedSkills.map(item => <div className="related-skill" key={item.name}><span>{item.group}</span><strong>{item.name}</strong></div>) : <p className="sidebar-empty">No configuration items linked.</p>}</section></aside>;
 }
 function RecordTabs({ active, setActive }) {
-  return <div className="record-tabs" role="tablist" aria-label="Record sections">{['Overview', 'Postmortem', 'Activity', 'Links'].map(item => <button key={item} type="button" role="tab" aria-selected={active === item} className={active === item ? 'is-active' : ''} onClick={() => setActive(item)}>{item}</button>)}</div>;
+  const tabs = ['Overview', 'Postmortem', 'Activity', 'Links'];
+  return <div className="record-tabs" role="tablist" aria-label="Record sections">{tabs.map(item => <button key={item} id={'record-tab-' + item.toLowerCase()} type="button" role="tab" aria-controls="record-panel" aria-selected={active === item} tabIndex={active === item ? 0 : -1} className={active === item ? 'is-active' : ''} onClick={() => setActive(item)} onKeyDown={event => {
+    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+    event.preventDefault();
+    const current = tabs.indexOf(item);
+    const next = (current + (event.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+    setActive(tabs[next]);
+    document.getElementById('record-tab-' + tabs[next].toLowerCase())?.focus();
+  }}>{item}</button>)}</div>;
 }
 function BuildDetail({ slug, navigate }) {
   const item = builds.find(entry => entry.slug === slug);
@@ -406,7 +414,7 @@ function BuildDetail({ slug, navigate }) {
     <div className="record-detail-header"><div><span className="record-id">{item.id}</span><h1>{item.title}</h1><p>{item.kind}</p></div><div className="record-header-status"><StatusChip status={item.status} /><span>OWNER / PARTHIV BINISH</span></div></div>
     <div className="record-facts"><div><small>STATUS</small><StatusChip status={item.status} /></div><div><small>OWNER</small><strong>Parthiv Binish</strong></div><div><small>STACK</small><strong>{item.stack.join(' · ')}</strong></div><div><small>DATES</small><strong>Not recorded</strong></div></div>
     <div className="record-detail-grid"><div className="record-main"><RecordTabs active={tab} setActive={setTab} />
-      {tab === 'Overview' && <section className="record-tab-panel"><SectionLabel>OVERVIEW</SectionLabel><p className="record-summary">{item.summary}</p><SectionLabel>TECHNOLOGY STACK</SectionLabel><div className="stack-tags">{item.stack.map(tool => <span key={tool}>{tool}</span>)}</div><SectionLabel>PROJECT LINKS</SectionLabel>{item.links.map(link => <a key={link.url} className="external-record-link" href={link.url} target="_blank" rel="noreferrer">{link.label}<ExternalLink size={14} /></a>)}</section>}
+      {tab === 'Overview' && <section className="record-tab-panel" id="record-panel" role="tabpanel" aria-labelledby={'record-tab-' + tab.toLowerCase()}><SectionLabel>OVERVIEW</SectionLabel><p className="record-summary">{item.summary}</p><SectionLabel>TECHNOLOGY STACK</SectionLabel><div className="stack-tags">{item.stack.map(tool => <span key={tool}>{tool}</span>)}</div><SectionLabel>PROJECT LINKS</SectionLabel>{item.links.map(link => <a key={link.url} className="external-record-link" href={link.url} target="_blank" rel="noreferrer">{link.label}<ExternalLink size={14} /></a>)}</section>}
       {tab === 'Postmortem' && <section className="record-tab-panel"><SectionLabel>POSTMORTEM / LEARNING RECORD</SectionLabel>{Object.values(item.postmortem).some(Boolean) ? [['Problem',item.postmortem.problem],['Challenge',item.postmortem.challenge],['Change',item.postmortem.change],['Outcome',item.postmortem.outcome]].filter(([,value]) => value).map(([label,value]) => <div className="postmortem-row" key={label}><strong>{label}</strong><p>{value}</p></div>) : <EmptyState icon={BookOpen} title="No postmortem published">No postmortem is available for this build.</EmptyState>}</section>}
       {tab === 'Activity' && <section className="record-tab-panel"><SectionLabel>ACTIVITY / TIMELINE</SectionLabel><EmptyState icon={Clock3} title="No dated milestones">No dated activity is recorded for this build.</EmptyState></section>}
       {tab === 'Links' && <section className="record-tab-panel"><SectionLabel>LINKED RESOURCES</SectionLabel>{item.links.map(link => <a className="external-record-link" key={link.url} href={link.url} target="_blank" rel="noreferrer">{link.label}<ExternalLink size={14} /></a>)}</section>}
