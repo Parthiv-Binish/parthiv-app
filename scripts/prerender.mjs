@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { builds, changes, knowledge } from '../src/content.js';
+import { builds, knowledge } from '../src/content.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
@@ -11,17 +11,14 @@ const { render, getMeta } = await import(serverEntry);
 
 const routes = [
   '/',
-  '/catalog',
-  '/builds',
-  ...builds.map(item => '/builds/' + item.slug),
-  '/changes',
-  ...changes.map(item => '/changes/' + item.slug),
+  '/experience',
+  '/projects',
+  ...builds.map(item => '/projects/' + item.slug),
+  '/skills',
+  '/services',
   '/knowledge',
   ...knowledge.map(item => '/knowledge/' + item.slug),
-  '/skills',
-  '/now',
-  '/contact',
-  '/search'
+  '/contact'
 ];
 
 const escapeHtml = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
@@ -73,7 +70,7 @@ await writeFile(path.join(dist, '404.html'), pageHtml('/404', notFoundMarkup), '
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-  ...routes.filter(route => route !== '/search').map(route => '  <url><loc>' + escapeHtml('https://parthiv.app' + route) + '</loc></url>'),
+  ...routes.map(route => '  <url><loc>' + escapeHtml('https://parthiv.app' + route) + '</loc></url>'),
   '</urlset>'
 ].join('\n');
 await writeFile(path.join(dist, 'sitemap.xml'), sitemap + '\n', 'utf8');
