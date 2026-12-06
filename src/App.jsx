@@ -205,7 +205,7 @@ function SearchOverlay({ onClose, onNavigate }) {
     ...catalog.map(item => ({ title: item.title, detail: 'Service offering', path: '/services/' + item.slug }))
   ], []);
   const results = all.filter(item => (item.title + ' ' + item.detail).toLowerCase().includes(query.toLowerCase())).slice(0, 10);
-  return <div className="search-overlay" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}><section className="search-box">
+  return <div className="search-overlay" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}><section className="search-box" role="dialog" aria-modal="true" aria-label="Search portfolio">
     <div className="search-box-input"><Search size={18}/><input autoFocus value={query} onChange={event => setQuery(event.target.value)} placeholder="Search projects, experience and skills..."/><kbd>ESC</kbd><button onClick={onClose} aria-label="Close search"><X size={17}/></button></div>
     <div className="search-box-results">{results.map((item, index) => <button key={item.path + item.title + index} onClick={() => { onNavigate(item.path); onClose(); }}><span><b>{item.title}</b><small>{item.detail}</small></span><ArrowUpRight size={15}/></button>)}{query && !results.length && <p>No matching results.</p>}{!query && <p>Search across the portfolio.</p>}</div>
     <div className="search-box-foot"><span><kbd>↵</kbd> Open result</span><span><kbd>ESC</kbd> Close</span></div>
@@ -314,16 +314,16 @@ export default function App({ initialPath = '/' }) {
 
   return <div className="portal-shell">
     <header className="topbar">
-      <button className="mobile-menu" onClick={() => setMobileOpen(true)} aria-label="Open navigation"><Menu size={20}/></button>
+      <button className="mobile-menu" aria-expanded={mobileOpen} onClick={() => setMobileOpen(true)} aria-label="Open navigation"><Menu size={20}/></button>
       <a className="brand-mark" href="/" onClick={event => { event.preventDefault(); navigate('/'); }}><span className="brand-symbol">p.</span><span className="brand-name">PARTHIV<span> / PORTFOLIO</span></span></a>
-      <div className="topbar-center"><button className="global-search" onClick={() => setSearchOpen(true)}><Search size={16}/><span>Search portfolio...</span><kbd>⌘ K</kbd></button></div>
+      <div className="topbar-center"><button className="global-search" aria-label="Search portfolio" onClick={() => setSearchOpen(true)}><Search size={16}/><span>Search portfolio...</span><kbd>⌘ K</kbd></button></div>
       <div className="topbar-actions"><label className="audience-switch"><span>View as</span><select aria-label="View portfolio as" value={audience} onChange={event => changeAudience(event.target.value)}><option value="recruiter">Recruiter</option><option value="client">Client</option><option value="developer">Developer</option></select></label><button className="theme-toggle" onClick={toggleTheme} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'} title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}>{theme === 'dark' ? <Sun size={16}/> : <Moon size={16}/>}</button><button className="outline-button" onClick={() => navigate('/contact')}>Contact</button></div>
     </header>
     <div className="app-body">
       <div className={'sidebar-backdrop ' + (mobileOpen ? 'show' : '')} onClick={() => setMobileOpen(false)}/>
       <aside className={'sidebar ' + (mobileOpen ? 'mobile-open' : '')}>
         <div className="sidebar-head"><span>PORTFOLIO NAVIGATION</span><button className="mobile-close" onClick={() => setMobileOpen(false)}><X size={16}/></button></div>
-        <nav>{NAV.map(item => <button key={item.id} className={'nav-item ' + (route.page === item.id || (route.page === 'project' && item.id === 'projects') ? 'active' : '')} onClick={() => navigate(item.path)}>{item.label}</button>)}</nav>
+        <nav aria-label="Primary navigation">{NAV.map(item => <button key={item.id} aria-current={route.page === item.id || (route.page === 'project' && item.id === 'projects') ? 'page' : undefined} className={'nav-item ' + (route.page === item.id || (route.page === 'project' && item.id === 'projects') ? 'active' : '')} onClick={() => navigate(item.path)}>{item.label}</button>)}</nav>
         <div className="sidebar-bottom"><div className="sidebar-presence"><span className="online-dot"/><span>Portfolio available</span></div><div className="sidebar-version">PARTHIV.APP</div></div>
       </aside>
       <main className="main-area">
