@@ -117,7 +117,7 @@ function InternalLink({ href, navigate, children, className = '', onClick, ...pr
   return <a href={href} className={className} onClick={handleClick} {...props}>{children}</a>;
 }
 function StatusChip({ status }) {
-  if (!status) return <span className="status-chip status-unknown"><Circle size={10} /> Status not supplied</span>;
+  if (!status) return <span className="status-chip status-unknown"><Circle size={10} /> Status unspecified</span>;
   return <span className={'status-chip status-' + status.toLowerCase().replaceAll(' ', '-')}>
     {status === 'In progress' ? <Activity size={11} /> : status === 'Study' ? <BookOpen size={11} /> : <Circle size={10} />}
     {status}
@@ -306,7 +306,7 @@ function HomePage({ navigate, audience, setAudience, onSearch, theme }) {
       </div>
       <aside className="home-side-column">
         <section className="home-panel audience-panel"><SectionLabel>READING AS</SectionLabel><label className="sr-only" htmlFor="audience-home">Choose audience</label><select id="audience-home" value={audience} onChange={event => setAudience(event.target.value)}>{AUDIENCES.map(item => <option key={item}>{item}</option>)}</select><p>{audience === 'Recruiter' ? 'Experience, skills and education are prioritised.' : audience === 'Client' ? 'Services and selected builds are prioritised.' : 'Stacks, repositories and technical work are prioritised.'}</p></section>
-        <section className="home-panel"><SectionLabel>RECENTLY UPDATED</SectionLabel><EmptyState icon={Clock3} title="No dated updates yet">Only verified content dates appear here. A dated activity feed will be added when real milestones are supplied.</EmptyState></section>
+        <section className="home-panel"><SectionLabel>RECENTLY UPDATED</SectionLabel><EmptyState icon={Clock3} title="No recent updates">No dated records are available yet.</EmptyState></section>
         <section className="home-panel quick-facts"><SectionLabel>AT A GLANCE</SectionLabel><div><strong>05</strong><span>Build records</span></div><div><strong>03</strong><span>Experience and training records</span></div><div><strong>{skillItems.length}</strong><span>Configuration items</span></div></section>
         <section className="home-panel audience-context"><SectionLabel>POSITIONING</SectionLabel><p>Software development with an operations mindset: build the thing, understand the system, and care about how it runs.</p><InternalLink href="/contact" navigate={navigate} className="text-link">Start a conversation <ArrowUpRight size={14} /></InternalLink></section>
       </aside>
@@ -339,7 +339,7 @@ function ChangesPage({ navigate }) {
 }
 function KnowledgePage({ navigate }) {
   return <><PageHeader eyebrow="KNOWLEDGE / KB" title="Knowledge base" description="Notes and learning records. Only published articles will appear here." />
-    {knowledge.length ? <div className="record-list">{knowledge.map(item => <RecordRow key={item.slug} item={{id:'KB',title:item.title,summary:item.summary}} href={'/knowledge/' + item.slug} navigate={navigate} type="ARTICLE" meta={item.updated} />)}</div> : <EmptyState icon={BookOpen} title="No articles published yet">This space is ready for notes and learning material. Nothing has been fabricated to fill it.</EmptyState>}
+    {knowledge.length ? <div className="record-list">{knowledge.map(item => <RecordRow key={item.slug} item={{id:'KB',title:item.title,summary:item.summary}} href={'/knowledge/' + item.slug} navigate={navigate} type="ARTICLE" meta={item.updated} />)}</div> : <EmptyState icon={BookOpen} title="No articles published yet">Knowledge articles will appear here when published.</EmptyState>}
   </>;
 }
 const GROUP_ICONS = { Monitoring: Activity, Network, Backend: Server, Frontend: Code2, Databases: Database, 'Cloud / Deploy': Cloud };
@@ -350,14 +350,14 @@ function SkillsPage({ navigate }) {
       const Icon = GROUP_ICONS[group] || Wrench;
       const items = skillItems.filter(item => item.group === group);
       return <section className="skill-group-panel" key={group}><div className="skill-group-heading"><Icon size={18} /><div><h2>{group}</h2><span>{String(items.length).padStart(2, '0')} CONFIGURATION ITEMS</span></div></div>
-        <div className="skill-config-list">{items.map(item => <article className="skill-config" key={item.name}><div><strong>{item.name}</strong><span>CONFIGURATION ITEM</span></div><div className="used-in"><small>USED IN</small>{item.usedIn.length ? item.usedIn.map(id => { const build = builds.find(entry => entry.id === id); return <InternalLink key={id} href={'/builds/' + build.slug} navigate={navigate}>{id} · {build.title}</InternalLink>; }) : <span className="not-linked">No build link supplied</span>}</div></article>)}</div>
+        <div className="skill-config-list">{items.map(item => <article className="skill-config" key={item.name}><div><strong>{item.name}</strong><span>CONFIGURATION ITEM</span></div><div className="used-in"><small>USED IN</small>{item.usedIn.length ? item.usedIn.map(id => { const build = builds.find(entry => entry.id === id); return <InternalLink key={id} href={'/builds/' + build.slug} navigate={navigate}>{id} · {build.title}</InternalLink>; }) : <span className="not-linked">No linked build</span>}</div></article>)}</div>
       </section>;
     })}</div>
   </>;
 }
 function NowPage() {
-  return <><PageHeader eyebrow="NOW / CURRENT FOCUS" title="What I'm working on" description="A current-focus page that will only show dated information supplied and confirmed by Parthiv." />
-    <div className="now-record"><div className="now-record-meta"><span>LAST UPDATED</span><strong>{now.updated || 'NOT PUBLISHED'}</strong></div><EmptyState icon={Clock3} title="Awaiting a real update">Current focus and a true last-updated date will appear here when provided. This page intentionally does not use the build date as a personal update.</EmptyState></div>
+  return <><PageHeader eyebrow="NOW / CURRENT FOCUS" title="What I'm working on" description="A snapshot of current focus and recent learning." />
+    <div className="now-record"><div className="now-record-meta"><span>LAST UPDATED</span><strong>{now.updated || 'NOT UPDATED'}</strong></div><EmptyState icon={Clock3} title="No current update published">A current focus update will appear here when available.</EmptyState></div>
   </>;
 }
 function ContactPage({ path, navigate }) {
@@ -391,7 +391,7 @@ function ContactPage({ path, navigate }) {
 }
 
 function RecordSidebar({ relatedBuilds = [], relatedSkills = [], navigate }) {
-  return <aside className="record-sidebar"><section><SectionLabel>RELATED ITEMS</SectionLabel>{relatedBuilds.length ? relatedBuilds.map(item => <InternalLink key={item.id} href={'/builds/' + item.slug} navigate={navigate} className="related-link"><span>{item.id}</span><strong>{item.title}</strong><ChevronRight size={13} /></InternalLink>) : <p className="sidebar-empty">No related records supplied.</p>}</section><section><SectionLabel>CONFIGURATION ITEMS USED</SectionLabel>{relatedSkills.length ? relatedSkills.map(item => <div className="related-skill" key={item.name}><span>{item.group}</span><strong>{item.name}</strong></div>) : <p className="sidebar-empty">No verified configuration-item links.</p>}</section></aside>;
+  return <aside className="record-sidebar"><section><SectionLabel>RELATED ITEMS</SectionLabel>{relatedBuilds.length ? relatedBuilds.map(item => <InternalLink key={item.id} href={'/builds/' + item.slug} navigate={navigate} className="related-link"><span>{item.id}</span><strong>{item.title}</strong><ChevronRight size={13} /></InternalLink>) : <p className="sidebar-empty">No related records.</p>}</section><section><SectionLabel>CONFIGURATION ITEMS USED</SectionLabel>{relatedSkills.length ? relatedSkills.map(item => <div className="related-skill" key={item.name}><span>{item.group}</span><strong>{item.name}</strong></div>) : <p className="sidebar-empty">No configuration items linked.</p>}</section></aside>;
 }
 function RecordTabs({ active, setActive }) {
   return <div className="record-tabs" role="tablist" aria-label="Record sections">{['Overview', 'Postmortem', 'Activity', 'Links'].map(item => <button key={item} type="button" role="tab" aria-selected={active === item} className={active === item ? 'is-active' : ''} onClick={() => setActive(item)}>{item}</button>)}</div>;
@@ -404,11 +404,11 @@ function BuildDetail({ slug, navigate }) {
   const relatedBuilds = builds.filter(entry => entry.id !== item.id && entry.stack.some(tool => item.stack.includes(tool)));
   return <div className="record-detail"><InternalLink href="/builds" navigate={navigate} className="back-link"><ArrowLeft size={14} /> All builds</InternalLink>
     <div className="record-detail-header"><div><span className="record-id">{item.id}</span><h1>{item.title}</h1><p>{item.kind}</p></div><div className="record-header-status"><StatusChip status={item.status} /><span>OWNER / PARTHIV BINISH</span></div></div>
-    <div className="record-facts"><div><small>STATUS</small><StatusChip status={item.status} /></div><div><small>OWNER</small><strong>Parthiv Binish</strong></div><div><small>STACK</small><strong>{item.stack.join(' · ')}</strong></div><div><small>DATES</small><strong>Not supplied</strong></div></div>
+    <div className="record-facts"><div><small>STATUS</small><StatusChip status={item.status} /></div><div><small>OWNER</small><strong>Parthiv Binish</strong></div><div><small>STACK</small><strong>{item.stack.join(' · ')}</strong></div><div><small>DATES</small><strong>Not recorded</strong></div></div>
     <div className="record-detail-grid"><div className="record-main"><RecordTabs active={tab} setActive={setTab} />
       {tab === 'Overview' && <section className="record-tab-panel"><SectionLabel>OVERVIEW</SectionLabel><p className="record-summary">{item.summary}</p><SectionLabel>TECHNOLOGY STACK</SectionLabel><div className="stack-tags">{item.stack.map(tool => <span key={tool}>{tool}</span>)}</div><SectionLabel>PROJECT LINKS</SectionLabel>{item.links.map(link => <a key={link.url} className="external-record-link" href={link.url} target="_blank" rel="noreferrer">{link.label}<ExternalLink size={14} /></a>)}</section>}
-      {tab === 'Postmortem' && <section className="record-tab-panel"><SectionLabel>POSTMORTEM / LEARNING RECORD</SectionLabel><p className="record-summary">Project problem, challenge, implementation changes and outcome have not been supplied yet.</p>{[['Problem',item.postmortem.problem],['Challenge',item.postmortem.challenge],['Change',item.postmortem.change],['Outcome',item.postmortem.outcome]].map(([label,value]) => <div className="postmortem-row" key={label}><strong>{label}</strong><p>{value || 'Not supplied'}</p></div>)}</section>}
-      {tab === 'Activity' && <section className="record-tab-panel"><SectionLabel>ACTIVITY / TIMELINE</SectionLabel><EmptyState icon={Clock3} title="No dated milestones">This timeline will contain only real commits, dates or milestones supplied for this build.</EmptyState></section>}
+      {tab === 'Postmortem' && <section className="record-tab-panel"><SectionLabel>POSTMORTEM / LEARNING RECORD</SectionLabel><p className="record-summary">No postmortem is published for this build.</p>{[['Problem',item.postmortem.problem],['Challenge',item.postmortem.challenge],['Change',item.postmortem.change],['Outcome',item.postmortem.outcome]].map(([label,value]) => <div className="postmortem-row" key={label}><strong>{label}</strong><p>{value}</p></div>)}</section>}
+      {tab === 'Activity' && <section className="record-tab-panel"><SectionLabel>ACTIVITY / TIMELINE</SectionLabel><EmptyState icon={Clock3} title="No dated milestones">No dated activity is recorded for this build.</EmptyState></section>}
       {tab === 'Links' && <section className="record-tab-panel"><SectionLabel>LINKED RESOURCES</SectionLabel>{item.links.map(link => <a className="external-record-link" key={link.url} href={link.url} target="_blank" rel="noreferrer">{link.label}<ExternalLink size={14} /></a>)}</section>}
     </div><RecordSidebar relatedBuilds={relatedBuilds} relatedSkills={relatedSkills} navigate={navigate} /></div>
   </div>;
@@ -419,11 +419,11 @@ function ChangeDetail({ slug, navigate }) {
   if (!item) return <NotFound navigate={navigate} />;
   return <div className="record-detail"><InternalLink href="/changes" navigate={navigate} className="back-link"><ArrowLeft size={14} /> All changes</InternalLink>
     <div className="record-detail-header"><div><span className="record-id">{item.id}</span><h1>{item.title}</h1><p>{item.organisation}</p></div><div className="record-header-status"><span className="record-type">{item.type}</span><span>OWNER / PARTHIV BINISH</span></div></div>
-    <div className="record-facts"><div><small>TYPE</small><strong>{item.type}</strong></div><div><small>ORGANISATION</small><strong>{item.organisation}</strong></div><div><small>PERIOD</small><strong>{item.period || 'Not supplied'}</strong></div><div><small>OWNER</small><strong>Parthiv Binish</strong></div></div>
+    <div className="record-facts"><div><small>TYPE</small><strong>{item.type}</strong></div><div><small>ORGANISATION</small><strong>{item.organisation}</strong></div><div><small>PERIOD</small><strong>{item.period || 'Not recorded'}</strong></div><div><small>OWNER</small><strong>Parthiv Binish</strong></div></div>
     <div className="record-detail-grid"><div className="record-main"><RecordTabs active={tab} setActive={setTab} />
-      {tab === 'Overview' && <section className="record-tab-panel"><SectionLabel>RELEASE NOTES / OVERVIEW</SectionLabel><p className="record-summary">{item.summary}</p><SectionLabel>SHIPPED</SectionLabel><EmptyState icon={Layers3} title="No shipped items listed">No specific deliverables or milestones were supplied for this record.</EmptyState><SectionLabel>LEARNED</SectionLabel><EmptyState icon={BookOpen} title="No learning notes listed">Learning notes can be added when confirmed.</EmptyState></section>}
+      {tab === 'Overview' && <section className="record-tab-panel"><SectionLabel>RELEASE NOTES / OVERVIEW</SectionLabel><p className="record-summary">{item.summary}</p><SectionLabel>SHIPPED</SectionLabel><EmptyState icon={Layers3} title="No shipped items listed">No release items are published for this record.</EmptyState><SectionLabel>LEARNED</SectionLabel><EmptyState icon={BookOpen} title="No learning notes listed">No learning notes are published for this record.</EmptyState></section>}
       {tab === 'Postmortem' && <section className="record-tab-panel"><SectionLabel>POSTMORTEM</SectionLabel><EmptyState title="Not applicable yet">This is a professional history record, not a personal build. No postmortem details were supplied.</EmptyState></section>}
-      {tab === 'Activity' && <section className="record-tab-panel"><SectionLabel>ACTIVITY / TIMELINE</SectionLabel><EmptyState icon={Clock3} title="No dated milestones">The period is shown as supplied. No individual dated activities were provided.</EmptyState></section>}
+      {tab === 'Activity' && <section className="record-tab-panel"><SectionLabel>ACTIVITY / TIMELINE</SectionLabel><EmptyState icon={Clock3} title="No dated milestones">No dated activity is recorded for this entry.</EmptyState></section>}
       {tab === 'Links' && <section className="record-tab-panel"><SectionLabel>RELATED LINKS</SectionLabel><EmptyState title="No links supplied">No external links have been associated with this record.</EmptyState></section>}
     </div><RecordSidebar navigate={navigate} /></div>
   </div>;
