@@ -60,7 +60,7 @@ button, a, select { -webkit-tap-highlight-color: transparent; }
 a { color: inherit; text-decoration: none; }
 button { color: inherit; }
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-ink);
   outline-offset: 3px;
 }
 ::selection { color: #15130F; background: #FFB18F; }
@@ -108,8 +108,8 @@ kbd { display: inline-flex; align-items: center; justify-content: center; min-wi
 .nav-link { position: relative; display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 12px; border-radius: 3px; color: var(--secondary); font-size: 12px; transition: color 150ms ease, background 150ms ease; }
 .nav-link:hover { color: var(--ink); background: var(--paper); }
 .nav-link.is-active { color: var(--ink); background: var(--accent-soft); font-weight: 600; }
-.nav-link.is-active::before { position: absolute; top: 8px; bottom: 8px; left: -14px; width: 3px; background: var(--accent); content: ''; }
-.nav-link.is-active svg { color: var(--accent); }
+.nav-link.is-active::before { position: absolute; top: 8px; bottom: 8px; left: -14px; width: 3px; background: var(--accent-ink); content: ''; }
+.nav-link.is-active svg { color: var(--accent-ink); }
 .nav-count { display: inline-grid; place-items: center; width: 22px; height: 18px; margin-left: auto; border: 1px solid var(--rule); color: var(--muted); font: 9px var(--mono); }
 .sidebar-bottom { display: flex; align-items: center; gap: 8px; margin: auto 10px 0; padding-top: 18px; border-top: 1px solid var(--rule); color: var(--muted); font: 8px var(--mono); letter-spacing: .06em; }
 .sidebar-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
