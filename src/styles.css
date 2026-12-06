@@ -55,3 +55,6 @@
 :root[data-theme="dark"] .record-titlebar>div>p{color:#9aadc2}
 @media(max-width:1100px){.topbar-actions{min-width:0}}
 @media(max-width:760px){.audience-switch span{display:none}.audience-switch select{max-width:82px;padding:0 4px;font-size:9px}.theme-toggle{width:30px;height:30px}.topbar-actions{gap:6px}}
+
+.skip-link{position:fixed;top:8px;left:8px;z-index:300;transform:translateY(-160%);padding:10px 13px;border-radius:4px;background:#fff;color:#163b63;box-shadow:0 2px 12px #0b1f3425;font-size:12px;font-weight:600}.skip-link:focus{transform:translateY(0)}.offline-banner{position:relative;z-index:35;padding:8px 16px;background:#fff3d8;border-bottom:1px solid #e8c77d;color:#704b0a;text-align:center;font-size:11px}
+:root[data-theme="dark"] .offline-banner{background:#47351b;border-color:#70521d;color:#f2d49a}
