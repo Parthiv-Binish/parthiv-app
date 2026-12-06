@@ -422,9 +422,9 @@ function ChangeDetail({ slug, navigate }) {
     <div className="record-facts"><div><small>TYPE</small><strong>{item.type}</strong></div><div><small>ORGANISATION</small><strong>{item.organisation}</strong></div><div><small>PERIOD</small><strong>{item.period || 'Not recorded'}</strong></div><div><small>OWNER</small><strong>Parthiv Binish</strong></div></div>
     <div className="record-detail-grid"><div className="record-main"><RecordTabs active={tab} setActive={setTab} />
       {tab === 'Overview' && <section className="record-tab-panel"><SectionLabel>RELEASE NOTES / OVERVIEW</SectionLabel><p className="record-summary">{item.summary}</p><SectionLabel>SHIPPED</SectionLabel><EmptyState icon={Layers3} title="No shipped items listed">No release items are published for this record.</EmptyState><SectionLabel>LEARNED</SectionLabel><EmptyState icon={BookOpen} title="No learning notes listed">No learning notes are published for this record.</EmptyState></section>}
-      {tab === 'Postmortem' && <section className="record-tab-panel"><SectionLabel>POSTMORTEM</SectionLabel><EmptyState title="Not applicable yet">This is a professional history record, not a personal build. No postmortem details were supplied.</EmptyState></section>}
+      {tab === 'Postmortem' && <section className="record-tab-panel"><SectionLabel>POSTMORTEM</SectionLabel><EmptyState title="Not applicable yet">Postmortems are reserved for build records.</EmptyState></section>}
       {tab === 'Activity' && <section className="record-tab-panel"><SectionLabel>ACTIVITY / TIMELINE</SectionLabel><EmptyState icon={Clock3} title="No dated milestones">No dated activity is recorded for this entry.</EmptyState></section>}
-      {tab === 'Links' && <section className="record-tab-panel"><SectionLabel>RELATED LINKS</SectionLabel><EmptyState title="No links supplied">No external links have been associated with this record.</EmptyState></section>}
+      {tab === 'Links' && <section className="record-tab-panel"><SectionLabel>RELATED LINKS</SectionLabel><EmptyState title="No related links">No external links are published for this record.</EmptyState></section>}
     </div><RecordSidebar navigate={navigate} /></div>
   </div>;
 }
