@@ -23,7 +23,10 @@ const routes = [
   '/knowledge',
   '/resume',
   ...knowledge.map(item => '/knowledge/' + item.slug),
-  '/contact'
+  '/contact',
+  '/privacy-policy',
+  '/cookie-policy',
+  '/terms'
 ];
 
 const escapeHtml = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
