@@ -54,7 +54,7 @@ function HomePage({ onNavigate, audience }) {
       <div><div className="eyebrow">PARTHIV BINISH / PORTFOLIO</div><h1>Hi, I'm Parthiv.</h1><p>I build it, and I know how to keep it running. I work across network operations and software development, connecting reliable infrastructure with useful applications.</p>
         <div className="home-actions"><button className="primary-button" onClick={() => onNavigate('/projects')}>View projects <ArrowRight size={15}/></button><button className="outline-button" onClick={() => onNavigate('/resume')}>Download résumé <Download size={14}/></button><button className="outline-button" onClick={() => onNavigate('/contact')}>Contact me</button></div>
       </div>
-      <div className="welcome-note"><span className="online-dot"/> Open to meaningful conversations and projects</div>
+      <div className="welcome-note">NETWORK OPERATIONS · SOFTWARE DEVELOPMENT</div>
     </div>
     <div className="metric-grid">
       <div className="metric-card"><span className="metric-top">SELECTED PROJECTS</span><strong>{String(builds.length).padStart(2, '0')}</strong><small>Applications and case studies</small></div>
@@ -242,7 +242,7 @@ export default function App({ initialPath = '/' }) {
   const [splashVisible, setSplashVisible] = useState(false);
   const route = routeFor(path);
   const activeProject = route.page === 'project' ? builds.find(item => item.slug === route.slug) : null;
-  const current = NAV.find(item => item.id === route.page) || NAV[0];
+  const current = NAV.find(item => item.id === route.page) || ({ service: { label: 'Services' }, now: { label: 'Now' }, resume: { label: 'Résumé' }, project: { label: 'Projects' } }[route.page] || NAV[0]);
 
   const navigate = nextPath => {
     const next = cleanPath(nextPath);
@@ -250,7 +250,7 @@ export default function App({ initialPath = '/' }) {
     setMobileOpen(false);
     if (typeof window !== 'undefined') {
       if (window.location.pathname !== next) window.history.pushState({}, '', next);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     }
   };
 
@@ -324,7 +324,7 @@ export default function App({ initialPath = '/' }) {
       <aside className={'sidebar ' + (mobileOpen ? 'mobile-open' : '')}>
         <div className="sidebar-head"><span>PORTFOLIO NAVIGATION</span><button className="mobile-close" onClick={() => setMobileOpen(false)}><X size={16}/></button></div>
         <nav aria-label="Primary navigation">{NAV.map(item => <button key={item.id} aria-current={route.page === item.id || (route.page === 'project' && item.id === 'projects') ? 'page' : undefined} className={'nav-item ' + (route.page === item.id || (route.page === 'project' && item.id === 'projects') ? 'active' : '')} onClick={() => navigate(item.path)}>{item.label}</button>)}</nav>
-        <div className="sidebar-bottom"><div className="sidebar-presence"><span className="online-dot"/><span>Portfolio available</span></div><div className="sidebar-version">PARTHIV.APP</div></div>
+        <div className="sidebar-bottom"><div className="sidebar-presence">PERSONAL PORTFOLIO</div><div className="sidebar-version">PARTHIV.APP</div></div>
       </aside>
       <main className="main-area">
         <div className="breadcrumb"><span>Parthiv</span><ChevronRight size={13}/><b>{route.page === 'project' ? activeProject?.title || 'Project' : current.label}</b></div>
