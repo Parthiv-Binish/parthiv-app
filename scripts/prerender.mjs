@@ -17,6 +17,7 @@ const routes = [
   '/skills',
   '/services',
   '/knowledge',
+  '/resume',
   ...knowledge.map(item => '/knowledge/' + item.slug),
   '/contact'
 ];
