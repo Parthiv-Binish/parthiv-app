@@ -176,6 +176,7 @@ export default function App({ initialPath = '/' }) {
   const [path, setPath] = useState(cleanPath(initialPath));
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [theme, setTheme] = useState('light');
   const route = routeFor(path);
   const activeProject = route.page === 'project' ? builds.find(item => item.slug === route.slug) : null;
   const current = NAV.find(item => item.id === route.page) || NAV[0];
@@ -188,6 +189,20 @@ export default function App({ initialPath = '/' }) {
       if (window.location.pathname !== next) window.history.pushState({}, '', next);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+  };
+
+  useEffect(() => {
+    const saved = window.localStorage.getItem('parthiv-theme');
+    const initialTheme = saved === 'dark' || saved === 'light' ? saved : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    setTheme(initialTheme);
+    document.documentElement.dataset.theme = initialTheme;
+  }, []);
+
+  const toggleTheme = () => {
+    const nextTheme = theme === 'dark' ? 'light' : 'dark';
+    setTheme(nextTheme);
+    document.documentElement.dataset.theme = nextTheme;
+    window.localStorage.setItem('parthiv-theme', nextTheme);
   };
 
   useEffect(() => {
@@ -222,7 +237,7 @@ export default function App({ initialPath = '/' }) {
       <button className="mobile-menu" onClick={() => setMobileOpen(true)} aria-label="Open navigation"><Menu size={20}/></button>
       <a className="brand-mark" href="/" onClick={event => { event.preventDefault(); navigate('/'); }}><span className="brand-symbol">p.</span><span className="brand-name">PARTHIV<span> / PORTFOLIO</span></span></a>
       <div className="topbar-center"><button className="global-search" onClick={() => setSearchOpen(true)}><Search size={16}/><span>Search portfolio...</span><kbd>⌘ K</kbd></button></div>
-      <div className="topbar-actions"><button className="outline-button" onClick={() => navigate('/contact')}>Contact</button></div>
+      <div className="topbar-actions"><button className="theme-toggle" onClick={toggleTheme} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'} title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}>{theme === 'dark' ? <Sun size={16}/> : <Moon size={16}/>}</button><button className="outline-button" onClick={() => navigate('/contact')}>Contact</button></div>
     </header>
     <div className="app-body">
       <div className={'sidebar-backdrop ' + (mobileOpen ? 'show' : '')} onClick={() => setMobileOpen(false)}/>
