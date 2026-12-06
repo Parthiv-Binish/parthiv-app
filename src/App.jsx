@@ -446,7 +446,7 @@ function SearchPage({ path, navigate }) {
   const query = new URLSearchParams(path.split('?')[1] || '').get('q') || '';
   const [value, setValue] = useState('');
   useEffect(() => setValue(query), [query]);
-  return <><PageHeader eyebrow="SEARCH / RESULTS" title="Search records" description="Search across builds, changes, services, skills and knowledge." /><form className="search-page-form" onSubmit={event => { event.preventDefault(); navigate('/search?q=' + encodeURIComponent(value)); }}><Search size={18} /><input autoFocus value={value} onChange={event => setValue(event.target.value)} placeholder="What are you looking for?" /><button type="submit">Search</button></form><SearchResults query={query} navigate={navigate} /></>;
+  return <><PageHeader eyebrow="SEARCH / RESULTS" title="Search records" description="Search across builds, changes, services, skills and knowledge." /><form className="search-page-form" onSubmit={event => { event.preventDefault(); navigate('/search?q=' + encodeURIComponent(value)); }}><Search size={18} /><input autoFocus aria-label="Search records" value={value} onChange={event => setValue(event.target.value)} placeholder="What are you looking for?" /><button type="submit">Search</button></form><SearchResults query={query} navigate={navigate} /></>;
 }
 function NotFound({ navigate }) {
   return <div className="not-found"><span className="record-id">ERROR / 404</span><h1>This record isn't here.</h1><p>The address may have changed, or the record may not exist.</p><InternalLink href="/" navigate={navigate} className="primary-button">Return home <ArrowRight size={15} /></InternalLink></div>;
