@@ -219,16 +219,23 @@ function SearchOverlay({ onClose, onNavigate, incidents }) {
   const results=useMemo(()=>{const all=[...incidents.map(r=>({title:r.shortDescription,sub:r.number+' · Incident',page:'incidents'})),...catalog.map(r=>({title:r.title,sub:r.id+' · Service',page:'catalog'})),...builds.map(r=>({title:r.title,sub:r.id+' · Project',page:'cmdb'})),...experience.map(r=>({title:r.role+' · '+r.organisation,sub:r.period+' · Experience',page:'people'}))];return all.filter(r=>(r.title+' '+r.sub).toLowerCase().includes(query.toLowerCase())).slice(0,9);},[query,incidents]);
   return <div className="search-overlay" onMouseDown={e=>{if(e.target===e.currentTarget)onClose();}}><section className="search-box"><div className="search-box-input"><Search size={19}/><input autoFocus value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search incidents, services, projects, people..."/><kbd>ESC</kbd><button onClick={onClose}><X size={17}/></button></div><div className="search-box-results">{results.map((r,i)=><button key={i} onClick={()=>{onNavigate(r.page);onClose();}}><span><b>{r.title}</b><small>{r.sub}</small></span><ArrowUpRight size={15}/></button>)}{query&&!results.length&&<p>No matching records.</p>}{!query&&<p>Search across incidents, services, projects and people.</p>}</div><div className="search-box-foot"><span><kbd>↵</kbd> Open result</span><span><kbd>ESC</kbd> Close</span></div></section></div>;
 }
-function App() {
+const ROUTE_PAGES = {'/':'home','/catalog':'catalog','/builds':'cmdb','/changes':'changes','/knowledge':'knowledge','/skills':'cmdb','/now':'home','/contact':'people','/search':'home'};
+export function getMeta(pathname='/') {
+  const path=String(pathname).split('?')[0].replace(/\\/$/,'')||'/';
+  const titles={'/':'Parthiv Binish | Service Portal','/catalog':'Service Catalog | Parthiv Service Portal','/builds':'Configuration Items & Projects | Parthiv Service Portal','/changes':'Experience & Changes | Parthiv Service Portal','/knowledge':'Knowledge Base | Parthiv Service Portal','/skills':'Configuration Items | Parthiv Service Portal','/now':'Overview | Parthiv Service Portal','/contact':'People & Contacts | Parthiv Service Portal','/search':'Search | Parthiv Service Portal'};
+  return [titles[path]||'Parthiv Binish | Service Portal','A personal IT service portal showcasing incident management, service operations, infrastructure support and software engineering.'];
+}
+function App({initialPath='/'}) {
   const {saved,setSaved,incidents,tasks}=usePortalData();
-  const [page,setPage]=useState('home');const [activeIncident,setActiveIncident]=useState(null);
+  const [page,setPage]=useState(()=>ROUTE_PAGES[String(initialPath).split('?')[0].replace(/\\/$/,'')||'/']||'home');const [activeIncident,setActiveIncident]=useState(null);
   const [showForm,setShowForm]=useState(false);const [showSearch,setShowSearch]=useState(false);
   const [mobileOpen,setMobileOpen]=useState(false);const [toast,setToast]=useState('');
   const [notificationOpen,setNotificationOpen]=useState(false);
   const [serviceRequest,setServiceRequest]=useState(null);
   const [requestMessage,setRequestMessage]=useState('');
   useEffect(()=>{const key=e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();setShowSearch(true);}if(e.key==='Escape'){setShowSearch(false);setShowForm(false);setNotificationOpen(false);}};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key);},[]);
-  const navigate=id=>{setPage(id);setActiveIncident(null);window.scrollTo({top:0,behavior:'smooth'});};
+  const navigate=id=>{setPage(id);setActiveIncident(null);const path=Object.keys(ROUTE_PAGES).find(key=>ROUTE_PAGES[key]===id)||'/';if(typeof window!=='undefined'&&window.location.pathname!==path)window.history.pushState({},'',path);if(typeof window!=='undefined')window.scrollTo({top:0,behavior:'smooth'});};
+  useEffect(()=>{const pop=()=>{const path=window.location.pathname.replace(/\\/$/,'')||'/';setPage(ROUTE_PAGES[path]||'home');setActiveIncident(null);};window.addEventListener('popstate',pop);return()=>window.removeEventListener('popstate',pop);},[]);
   const notify=message=>{setToast(message);window.setTimeout(()=>setToast(''),2800);};
   const nextNumber='INC'+String(1001043+incidents.length-demoIncidents.length).padStart(7,'0');
   const createIncident=record=>{setSaved(p=>({...p,incidents:[record,...(p.incidents||demoIncidents)]}));setShowForm(false);setActiveIncident(record);setPage('incidents');notify('Incident '+record.number+' created successfully.');};
