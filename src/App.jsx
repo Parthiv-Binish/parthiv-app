@@ -252,7 +252,7 @@ function SearchDialog({ open, onClose, navigate }) {
 function HomePage({ navigate, audience, setAudience, onSearch, theme }) {
   const experienceRows = experience.map((item, index) => ({ ...item, index }));
   const emphasis = audience.toLowerCase();
-  const order = emphasis === 'client' ? ['catalog', 'builds', 'profile'] : emphasis === 'developer' ? ['builds', 'skills', 'profile'] : ['profile', 'experience', 'skills'];
+  const order = emphasis === 'client' ? ['catalog', 'builds', 'profile'] : emphasis === 'developer' ? ['builds', 'skills', 'profile'] : ['profile', 'experience', 'education', 'skills'];
   return <div className={'home-page audience-home-' + emphasis}>
     <section className="home-search-block">
       <p className="eyebrow">THE WORKBENCH / PERSONAL SERVICE PORTAL</p>
@@ -275,7 +275,10 @@ function HomePage({ navigate, audience, setAudience, onSearch, theme }) {
           </section>;
           if (key === 'experience') return <section className="home-panel" key={key}>
             <SectionLabel aside={<InternalLink href="/changes" navigate={navigate}>All changes <ArrowUpRight size={12} /></InternalLink>}>EXPERIENCE / RELEASE HISTORY</SectionLabel>
-            {experienceRows.map(item => <div className="mini-record" key={item.role}><span className="mini-date">{item.period}</span><div><strong>{item.role}</strong><small>{item.organisation}</small></div><ChevronRight size={14} /></div>)}
+            {experienceRows.map(item => {
+              const change = changes[item.index];
+              return <InternalLink className="mini-record" key={item.role} href={'/changes/' + change.slug} navigate={navigate}><span className="mini-date">{item.period}</span><div><strong>{item.role}</strong><small>{item.organisation}</small></div><ChevronRight size={14} /></InternalLink>;
+            })}
           </section>;
           if (key === 'catalog') return <section className="home-panel" key={key}>
             <SectionLabel aside={<InternalLink href="/catalog" navigate={navigate}>All services <ArrowUpRight size={12} /></InternalLink>}>SERVICE CATALOG</SectionLabel>
@@ -284,6 +287,11 @@ function HomePage({ navigate, audience, setAudience, onSearch, theme }) {
           if (key === 'builds') return <section className="home-panel" key={key}>
             <SectionLabel aside={<InternalLink href="/builds" navigate={navigate}>All builds <ArrowUpRight size={12} /></InternalLink>}>SELECTED BUILDS</SectionLabel>
             {builds.slice(0, 3).map(item => <RecordRow key={item.id} item={item} href={'/builds/' + item.slug} navigate={navigate} type={item.id} meta={item.stack.join(' · ')} />)}
+          </section>;
+          if (key === 'education') return <section className="home-panel" key={key}>
+            <SectionLabel aside={<InternalLink href="/changes" navigate={navigate}>Education &amp; training <ArrowUpRight size={12} /></InternalLink>}>EDUCATION / CERTIFICATION</SectionLabel>
+            <InternalLink className="mini-record" href="/changes/bachelor-of-computer-applications" navigate={navigate}><span className="mini-date">2022 — 2025</span><div><strong>{education.degree}</strong><small>{education.institution}</small></div><ChevronRight size={14} /></InternalLink>
+            <InternalLink className="mini-record" href="/changes/cyber-security-analytics-certification" navigate={navigate}><span className="mini-date">CERTIFICATION</span><div><strong>{certifications[0]}</strong><small>Certification</small></div><ChevronRight size={14} /></InternalLink>
           </section>;
           if (key === 'skills') return <section className="home-panel" key={key}>
             <SectionLabel aside={<InternalLink href="/skills" navigate={navigate}>All skills <ArrowUpRight size={12} /></InternalLink>}>CONFIGURATION ITEMS</SectionLabel>
