@@ -35,6 +35,25 @@ const pageHtml = (route, markup) => {
   html = setMeta(html, /<meta property="og:url" content="[^"]*"\s*\/>/, '<meta property="og:url" content="' + escapeHtml(canonical) + '" />');
   html = setMeta(html, /<meta property="og:title" content="[^"]*"\s*\/>/, '<meta property="og:title" content="' + escapeHtml(title) + '" />');
   html = setMeta(html, /<meta property="og:description" content="[^"]*"\s*\/>/, '<meta property="og:description" content="' + escapeHtml(description) + '" />');
+  const segments = route.split('/').filter(Boolean);
+  const breadcrumbs = [{ name: 'Home', item: 'https://parthiv.app/' }];
+  let currentPath = '';
+  segments.forEach((segment, index) => {
+    currentPath += '/' + segment;
+    const name = index === segments.length - 1 ? title.split(' — ')[0] : segment.replaceAll('-', ' ').replace(/\\b\\w/g, letter => letter.toUpperCase());
+    breadcrumbs.push({ name, item: 'https://parthiv.app' + currentPath });
+  });
+  const breadcrumbData = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbs.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      item: item.item
+    }))
+  };
+  html = html.replace('</head>', '<script type="application/ld+json">' + JSON.stringify(breadcrumbData) + '</script></head>');
   return html;
 };
 
