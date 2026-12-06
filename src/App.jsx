@@ -86,10 +86,12 @@ const NAV_GROUPS = [
   { label: 'CONFIGURATION', items: [{ id: 'cmdb', label: 'Configuration Items', icon: Database }, { id: 'groups', label: 'Assignment Groups', icon: Users }, { id: 'people', label: 'People & Contacts', icon: Contact }] }
 ];
 function Sidebar({ page, setPage, incidents, collapsed, mobileOpen, closeMobile }) {
+  const [filter,setFilter]=useState('');
+  const visibleGroups=NAV_GROUPS.map(group=>({...group,items:group.items.filter(item=>item.label.toLowerCase().includes(filter.toLowerCase()))})).filter(group=>group.items.length);
   return <><div className={'sidebar-backdrop ' + (mobileOpen ? 'show' : '')} onClick={closeMobile}/><aside className={'sidebar ' + (collapsed ? 'collapsed ' : '') + (mobileOpen ? 'mobile-open' : '')}>
     <div className="sidebar-head"><span>APPLICATION NAVIGATOR</span><button onClick={closeMobile} className="mobile-close"><X size={16}/></button></div>
-    <button className="nav-filter" onClick={() => setPage('home')}><Search size={14}/><span>Filter navigator</span><SlidersHorizontal size={13}/></button>
-    {NAV_GROUPS.map(group => <div className="nav-group" key={group.label}><div className="nav-group-label">{group.label}</div>{group.items.map(item => {
+    <div className="nav-filter"><Search size={14}/><input value={filter} onChange={e=>setFilter(e.target.value)} placeholder="Filter navigator" aria-label="Filter navigator"/><SlidersHorizontal size={13}/></div>
+    {visibleGroups.map(group => <div className="nav-group" key={group.label}><div className="nav-group-label">{group.label}</div>{group.items.map(item => {
       const Icon = item.icon; return <button key={item.id} className={'nav-item ' + (page === item.id ? 'active' : '')} onClick={() => { setPage(item.id); closeMobile(); }}><Icon size={17}/><span>{item.label}</span>{item.count && incidents.filter(x => x.state !== 'Resolved' && x.state !== 'Closed').length > 0 && <b>{incidents.filter(x => x.state !== 'Resolved' && x.state !== 'Closed').length}</b>}</button>;
     })}</div>)}
     <div className="sidebar-bottom"><div className="sidebar-presence"><span className="online-dot"/><span>Personal workspace</span></div><div className="sidebar-version">PARTHIV.APP <span>v2.0</span></div></div>
