@@ -1,21 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://parthiv.app/</loc></url>
-  <url><loc>https://parthiv.app/catalog</loc></url>
-  <url><loc>https://parthiv.app/builds</loc></url>
-  <url><loc>https://parthiv.app/builds/valo-community</loc></url>
-  <url><loc>https://parthiv.app/builds/face-detection</loc></url>
-  <url><loc>https://parthiv.app/builds/utharam-browser</loc></url>
-  <url><loc>https://parthiv.app/builds/kerala-solar-greengrid</loc></url>
-  <url><loc>https://parthiv.app/builds/chirackal-ayurveda</loc></url>
-  <url><loc>https://parthiv.app/changes</loc></url>
-  <url><loc>https://parthiv.app/changes/tcs-programmer-network-operations</loc></url>
-  <url><loc>https://parthiv.app/changes/tcs-graduate-trainee</loc></url>
-  <url><loc>https://parthiv.app/changes/software-development-trainer</loc></url>
-  <url><loc>https://parthiv.app/changes/bachelor-of-computer-applications</loc></url>
-  <url><loc>https://parthiv.app/changes/cyber-security-analytics-certification</loc></url>
-  <url><loc>https://parthiv.app/knowledge</loc></url>
+  <url><loc>https://parthiv.app/experience</loc></url>
+  <url><loc>https://parthiv.app/projects</loc></url>
+  <url><loc>https://parthiv.app/projects/valo-community</loc></url>
+  <url><loc>https://parthiv.app/projects/face-detection</loc></url>
+  <url><loc>https://parthiv.app/projects/utharam-browser</loc></url>
+  <url><loc>https://parthiv.app/projects/kerala-solar-greengrid</loc></url>
+  <url><loc>https://parthiv.app/projects/chirackal-ayurveda</loc></url>
   <url><loc>https://parthiv.app/skills</loc></url>
+  <url><loc>https://parthiv.app/services</loc></url>
+  <url><loc>https://parthiv.app/services/website-development</loc></url>
+  <url><loc>https://parthiv.app/services/full-stack-development</loc></url>
+  <url><loc>https://parthiv.app/services/api-development</loc></url>
   <url><loc>https://parthiv.app/now</loc></url>
+  <url><loc>https://parthiv.app/knowledge</loc></url>
+  <url><loc>https://parthiv.app/resume</loc></url>
   <url><loc>https://parthiv.app/contact</loc></url>
 </urlset>

@@ -1,26 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
-  <title id="title">Parthiv Binish — Service Portal</title>
-  <desc id="desc">A personal IT service portal for service operations, incident management, infrastructure support and software engineering.</desc>
-  <rect width="1200" height="630" fill="#f3f6fa"/>
-  <rect width="1200" height="86" fill="#142b4a"/>
-  <rect x="74" y="28" width="34" height="34" rx="8" fill="#ffffff"/>
-  <text x="91" y="52" text-anchor="middle" fill="#142b4a" font-family="Arial,sans-serif" font-size="24" font-weight="700">p.</text>
-  <text x="126" y="51" fill="#ffffff" font-family="Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="2">PARTHIV / SERVICE PORTAL</text>
-  <text x="76" y="170" fill="#7c8da3" font-family="monospace" font-size="16" letter-spacing="3">PERSONAL IT SERVICE MANAGEMENT INSTANCE</text>
-  <text x="76" y="276" fill="#1b2c43" font-family="Arial,sans-serif" font-size="86" font-weight="700" letter-spacing="-4">Parthiv Binish</text>
-  <text x="80" y="338" fill="#52667d" font-family="Arial,sans-serif" font-size="31">Programmer · Infrastructure Support Engineer</text>
-  <rect x="76" y="400" width="1048" height="1" fill="#d9e2ec"/>
+  <title id="title">Parthiv Binish — Portfolio</title>
+  <desc id="desc">Independent personal portfolio featuring network operations experience, software projects and case studies.</desc>
+  <rect width="1200" height="630" fill="#f4f6f9"/>
+  <rect width="1200" height="84" fill="#0f2338"/>
+  <rect x="74" y="25" width="36" height="36" rx="4" fill="#ffffff"/>
+  <text x="92" y="52" text-anchor="middle" fill="#0f2338" font-family="Arial,sans-serif" font-size="25" font-weight="700">p.</text>
+  <text x="128" y="50" fill="#ffffff" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="2">PARTHIV / PORTFOLIO</text>
+  <text x="76" y="164" fill="#6b7b8b" font-family="monospace" font-size="15" letter-spacing="3">NETWORK OPERATIONS · SOFTWARE DEVELOPMENT</text>
+  <text x="76" y="274" fill="#1b2733" font-family="Arial,sans-serif" font-size="82" font-weight="700" letter-spacing="-4">Parthiv Binish</text>
+  <text x="80" y="339" fill="#526273" font-family="Arial,sans-serif" font-size="30">Programmer · Network Operations</text>
+  <rect x="76" y="400" width="1048" height="1" fill="#d7dde5"/>
   <g font-family="monospace" font-size="17" fill="#49627e">
-    <text x="78" y="458">INCIDENT MANAGEMENT</text>
-    <text x="380" y="458">NETWORK OPERATIONS</text>
-    <text x="730" y="458">SOFTWARE ENGINEERING</text>
+    <text x="78" y="458">INFRASTRUCTURE</text>
+    <text x="380" y="458">APPLICATIONS</text>
+    <text x="680" y="458">CASE STUDIES</text>
   </g>
-  <g fill="#2b7fc3">
-    <circle cx="63" cy="452" r="5"/>
-    <circle cx="365" cy="452" r="5"/>
-    <circle cx="715" cy="452" r="5"/>
-  </g>
-  <text x="78" y="566" fill="#7b8ba0" font-family="monospace" font-size="15" letter-spacing="2">HYDERABAD, INDIA  /  PARTHIV.APP</text>
-  <rect x="1080" y="535" width="44" height="44" rx="9" fill="#e4eff9"/>
-  <path d="M1092 557h20m-10-10v20" stroke="#2878c7" stroke-width="3" stroke-linecap="round"/>
+  <g fill="#1f6feb"><circle cx="63" cy="452" r="5"/><circle cx="365" cy="452" r="5"/><circle cx="665" cy="452" r="5"/></g>
+  <text x="78" y="566" fill="#7b8998" font-family="monospace" font-size="15" letter-spacing="2">PARTHIV.APP</text>
 </svg>
