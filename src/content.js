@@ -217,11 +217,11 @@ export const changes = [
 
 const skillGroups = [
   { group: 'Monitoring', names: ['ThousandEyes', 'Datadog', 'Nagios Core', 'Liebert SiteScan Web', 'EcoStruxure IT Data Center Expert'] },
-  { group: 'Network', names: ['Cisco DNA Center (DNAC)', 'Cisco vManage', 'Infoblox', 'ServiceNow'] },
+  { group: 'Network', names: ['Cisco DNA Center (DNAC)', 'Cisco vManage', 'Infoblox', 'ServiceNow', 'Cybersecurity fundamentals', 'Cyber Security Analytics'] },
   { group: 'Backend', names: ['C', 'C++', 'Python', 'PHP', 'Node.js', 'NestJS', 'FastAPI', 'Django'] },
-  { group: 'Frontend', names: ['JavaScript', 'HTML', 'CSS', 'React', 'Flutter', 'MERN stack'] },
+  { group: 'Frontend', names: ['JavaScript', 'HTML', 'CSS', 'React', 'Flutter', 'MERN stack', 'Android Studio'] },
   { group: 'Databases', names: ['MySQL', 'MongoDB', 'PostgreSQL', 'Supabase', 'Redis'] },
-  { group: 'Cloud / Deploy', names: ['Git', 'Linux administration', 'VS Code', 'Android Studio', 'Cybersecurity fundamentals', 'Cyber Security Analytics'] }
+  { group: 'Cloud / Deploy', names: ['Git', 'Linux administration', 'VS Code'] }
 ];
 
 const allBuilds = builds;
