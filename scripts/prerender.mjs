@@ -35,12 +35,14 @@ const pageHtml = (route, markup) => {
   html = setMeta(html, /<meta property="og:url" content="[^"]*"\s*\/>/, '<meta property="og:url" content="' + escapeHtml(canonical) + '" />');
   html = setMeta(html, /<meta property="og:title" content="[^"]*"\s*\/>/, '<meta property="og:title" content="' + escapeHtml(title) + '" />');
   html = setMeta(html, /<meta property="og:description" content="[^"]*"\s*\/>/, '<meta property="og:description" content="' + escapeHtml(description) + '" />');
+  html = setMeta(html, /<meta name="twitter:title" content="[^"]*"\s*\/>/, '<meta name="twitter:title" content="' + escapeHtml(title) + '" />');
+  html = setMeta(html, /<meta name="twitter:description" content="[^"]*"\s*\/>/, '<meta name="twitter:description" content="' + escapeHtml(description) + '" />');
   const segments = route.split('/').filter(Boolean);
   const breadcrumbs = [{ name: 'Home', item: 'https://parthiv.app/' }];
   let currentPath = '';
   segments.forEach((segment, index) => {
     currentPath += '/' + segment;
-    const name = index === segments.length - 1 ? title.split(' — ')[0] : segment.replaceAll('-', ' ').replace(/\\b\\w/g, letter => letter.toUpperCase());
+    const name = index === segments.length - 1 ? title.split(' — ')[0] : segment.replaceAll('-', ' ').replace(/\b\w/g, letter => letter.toUpperCase());
     breadcrumbs.push({ name, item: 'https://parthiv.app' + currentPath });
   });
   const breadcrumbData = {
