@@ -1,0 +1,59 @@
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { builds, changes, knowledge } from '../src/content.js';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const dist = path.join(root, 'dist');
+const template = await readFile(path.join(dist, 'index.html'), 'utf8');
+const serverEntry = pathToFileURL(path.join(dist, 'server', 'entry-server.js')).href;
+const { render, getMeta } = await import(serverEntry);
+
+const routes = [
+  '/',
+  '/catalog',
+  '/builds',
+  ...builds.map(item => '/builds/' + item.slug),
+  '/changes',
+  ...changes.map(item => '/changes/' + item.slug),
+  '/knowledge',
+  ...knowledge.map(item => '/knowledge/' + item.slug),
+  '/skills',
+  '/now',
+  '/contact'
+];
+
+const escapeHtml = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+const setMeta = (html, selector, replacement) => html.replace(selector, replacement);
+const pageHtml = (route, markup) => {
+  const [title, description] = getMeta(route);
+  const canonical = 'https://parthiv.app' + route;
+  let html = template.replace('<div id="root"></div>', '<div id="root">' + markup + '</div>');
+  html = setMeta(html, /<title>[^<]*<\/title>/, '<title>' + escapeHtml(title) + '</title>');
+  html = setMeta(html, /<meta name="description" content="[^"]*"\s*\/>/, '<meta name="description" content="' + escapeHtml(description) + '" />');
+  html = setMeta(html, /<link rel="canonical" href="[^"]*"\s*\/>/, '<link rel="canonical" href="' + escapeHtml(canonical) + '" />');
+  html = setMeta(html, /<meta property="og:url" content="[^"]*"\s*\/>/, '<meta property="og:url" content="' + escapeHtml(canonical) + '" />');
+  html = setMeta(html, /<meta property="og:title" content="[^"]*"\s*\/>/, '<meta property="og:title" content="' + escapeHtml(title) + '" />');
+  html = setMeta(html, /<meta property="og:description" content="[^"]*"\s*\/>/, '<meta property="og:description" content="' + escapeHtml(description) + '" />');
+  return html;
+};
+
+for (const route of routes) {
+  const markup = render(route);
+  const output = route === '/' ? path.join(dist, 'index.html') : path.join(dist, route.slice(1), 'index.html');
+  await mkdir(path.dirname(output), { recursive: true });
+  await writeFile(output, pageHtml(route, markup), 'utf8');
+}
+
+const notFoundMarkup = render('/__not_found');
+await writeFile(path.join(dist, '404.html'), pageHtml('/__not_found', notFoundMarkup), 'utf8');
+
+const sitemap = [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  ...routes.map(route => '  <url><loc>' + escapeHtml('https://parthiv.app' + route) + '</loc></url>'),
+  '</urlset>'
+].join('\n');
+await writeFile(path.join(dist, 'sitemap.xml'), sitemap + '\n', 'utf8');
+
+console.log('Prerendered ' + routes.length + ' routes and generated sitemap.xml.');
