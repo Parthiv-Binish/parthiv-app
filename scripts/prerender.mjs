@@ -1,7 +1,9 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { builds, knowledge } from '../src/content.js';
+import { builds, knowledge, catalog } from '../src/content.js';
+
+const serviceRoutes = catalog.map(item => '/services/' + item.slug);
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
@@ -16,6 +18,8 @@ const routes = [
   ...builds.map(item => '/projects/' + item.slug),
   '/skills',
   '/services',
+  ...serviceRoutes,
+  '/now',
   '/knowledge',
   '/resume',
   ...knowledge.map(item => '/knowledge/' + item.slug),
