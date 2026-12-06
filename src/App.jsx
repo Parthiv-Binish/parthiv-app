@@ -179,7 +179,7 @@ function downloadResume() {
   document.body.appendChild(anchor);
   anchor.click();
   anchor.remove();
-  URL.revokeObjectURL(url);
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 function openEmailDraft(subject, body) {
   const address = String.fromCharCode(112,97,114,116,104,105,118,98,105,110,105,115,104,50,48,48,52,64,103,109,97,105,108,46,99,111,109);
