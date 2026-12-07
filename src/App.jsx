@@ -337,7 +337,6 @@ export default function App({ initialPath = '/' }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [theme, setTheme] = useState('light');
   const [audience, setAudience] = useState('recruiter');
-  const [splashVisible, setSplashVisible] = useState(false);
   const [isOnline, setIsOnline] = useState(true);
   const route = routeFor(path);
   const activeProject = route.page === 'project' ? builds.find(item => item.slug === route.slug) : null;
@@ -352,15 +351,6 @@ export default function App({ initialPath = '/' }) {
       window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     }
   };
-
-  useEffect(() => {
-    if (cleanPath(initialPath) !== '/' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (window.sessionStorage.getItem('parthiv-splash-seen')) return;
-    window.sessionStorage.setItem('parthiv-splash-seen', '1');
-    setSplashVisible(true);
-    const timer = window.setTimeout(() => setSplashVisible(false), 900);
-    return () => window.clearTimeout(timer);
-  }, []);
 
   useEffect(() => {
     let savedAudience = null;
@@ -458,7 +448,6 @@ export default function App({ initialPath = '/' }) {
       </main>
     </div>
     {searchOpen && <SearchOverlay onClose={() => setSearchOpen(false)} onNavigate={navigate}/>}
-    {splashVisible && <IntroSplash onSkip={() => setSplashVisible(false)}/>}
     <footer className="global-footer"><span>PARTHIV / PORTFOLIO</span><span>Independent personal portfolio</span><div className="footer-legal"><a href="/privacy-policy">Privacy</a><a href="/cookie-policy">Cookies</a><a href="/terms">Terms</a></div><a href="https://github.com/Parthiv-Binish" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={12}/></a></footer>
   </div>;
 }
