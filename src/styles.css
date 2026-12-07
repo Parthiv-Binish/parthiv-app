@@ -109,3 +109,53 @@
   .form-heading{align-items:flex-start}
   .form-heading h2{font-size:14px}
 }
+
+
+/* Quiet visual system: restrained surfaces, calmer navigation, minimal motion */
+:root{
+  --navy:#f8f9fb;
+  --navy2:#f1f3f6;
+  --blue:#426b9b;
+  --blue-hover:#34577f;
+  --bg:#f7f8fa;
+  --line:#e2e6eb;
+  --surface:#fff;
+}
+html{scroll-behavior:auto}
+.topbar{background:#fff;color:#344255;border-bottom:1px solid var(--line)}
+.brand-symbol{background:#eef1f5;color:#26384d}
+.brand-name span{color:#8290a0}
+.global-search{background:#f7f8fa;border-color:#e1e5ea;color:#687789}
+.global-search kbd{border-color:#e1e5ea;background:#fff}
+.topbar-actions .outline-button{background:#fff;color:#45566a;border-color:#dce2e8}
+.theme-toggle{background:#fff;border-color:#dce2e8;color:#536477}
+.theme-toggle:hover{background:#f4f6f8}
+.audience-switch{color:#657487}
+.audience-switch select{background:#fff;border-color:#dce2e8;color:#45566a}
+.sidebar{background:#fff}
+.nav-item.active{background:#f1f4f7;color:#31577f}
+.nav-item.active:before{background:#6d89a8}
+.primary-button{background:#426b9b;border-color:#426b9b}
+.primary-button:hover{background:#34577f}
+.metric-card,.panel,.catalog-card,.resume-sheet{border-radius:4px;box-shadow:none}
+.panel,.metric-card,.catalog-card{border-color:#e2e6eb}
+.project-tags span{border-radius:3px;background:#f7f8fa}
+.catalog-card h2,.section-title h1,.record-titlebar h1,.welcome-strip h1{letter-spacing:-.025em}
+.search-overlay{background:#17253655;backdrop-filter:none}
+.search-box{border-radius:5px;box-shadow:0 8px 28px #14223518}
+.sidebar,.mobile-bottom-nav{box-shadow:none}
+.mobile-bottom-nav{background:#fff}
+.mobile-bottom-item.active{background:transparent;color:#31577f}
+.mobile-bottom-item.active span{font-weight:600}
+.welcome-note{color:#8290a0}
+.status-in-progress i,.status-prototype i,.status-study i,.status-live i{background:#8996a5}
+.global-footer{background:#fff}
+:root[data-theme="dark"] .topbar{background:#111c29;color:#d6e0eb;border-color:var(--line)}
+:root[data-theme="dark"] .global-search{background:#172536;border-color:#34465a}
+:root[data-theme="dark"] .brand-symbol{background:#e9eef4;color:#1b2b3d}
+:root[data-theme="dark"] .theme-toggle,:root[data-theme="dark"] .audience-switch select{background:#172536;border-color:#34465a;color:#dce5ef}
+:root[data-theme="dark"] .topbar-actions .outline-button{background:#172536;border-color:#34465a;color:#dce5ef}
+:root[data-theme="dark"] .mobile-bottom-item.active{background:transparent;color:#a9c5e4}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
