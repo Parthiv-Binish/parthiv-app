@@ -4,6 +4,7 @@ import App from './App.jsx';
 import './styles.css';
 import './os/design/tokens.css';
 import './os/components/desktop-chrome.css';
+import './os/components/mobile-experience.css';
 
 const root = document.getElementById('root');
 const application = <React.StrictMode><App initialPath={window.location.pathname + window.location.search} /></React.StrictMode>;
