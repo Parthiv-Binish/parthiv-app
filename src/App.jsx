@@ -27,7 +27,7 @@ function AppIcon({ app, onOpen, small=false }) {
 function WindowFrame({ app, onClose, children, active, onFocus }) {
   const Icon=app.icon;
   return <section className={'os-window '+(active?'window-active':'')} role="dialog" aria-label={app.name} onMouseDown={onFocus}>
-    <header className="window-titlebar"><div className="window-controls"><button className="win-close" onClick={onClose} aria-label="Close window"><X size={11}/></button><button className="win-min" onClick={onClose} aria-label="Minimise window"><Minus size={11}/></button><button className="win-max" onClick={onFocus} aria-label="Focus window"><Maximize2 size={9}/></button></div><div className="window-title"><Icon size={14}/><span>{app.name}</span></div><span className="window-title-right">PARTHIV OS</span></header>
+    <header className="window-titlebar"><button className="ios-app-back" onClick={onClose} aria-label="Back to home"><ChevronRight size={17}/><span>Home</span></button><div className="window-controls"><button className="win-close" onClick={onClose} aria-label="Close window"><X size={11}/></button><button className="win-min" onClick={onClose} aria-label="Minimise window"><Minus size={11}/></button><button className="win-max" onClick={onFocus} aria-label="Focus window"><Maximize2 size={9}/></button></div><div className="window-title"><Icon size={14}/><span>{app.name}</span></div><span className="window-title-right">PARTHIV OS</span></header>
     <div className="window-content">{children}</div>
   </section>;
 }
