@@ -49,6 +49,7 @@ export default function App({ initialPath='/' }) {
  const close=id=>{setWindows(w=>w.filter(x=>x!==id));if(active===id)setActive(windows.filter(x=>x!==id).slice(-1)[0]||'');};
  const setTheme=t=>{setThemeState(t);document.documentElement.dataset.theme=t;try{localStorage.setItem('parthiv-theme',t)}catch{}};
  useEffect(()=>{try{const saved=localStorage.getItem('parthiv-theme');if(saved==='light'||saved==='dark')setTheme(saved);}catch{};const tick=()=>setClock(new Intl.DateTimeFormat('en-IN',{weekday:'short',hour:'2-digit',minute:'2-digit'}).format(new Date()));tick();const id=setInterval(tick,30000);return()=>clearInterval(id);},[]);
+ useEffect(()=>{if(clean(initialPath)==='/'&&window.matchMedia('(max-width: 760px)').matches){setWindows([]);setActive('');}},[]);
  useEffect(()=>{const key=e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();setSearch(true)}if(e.key==='Escape')setSearch(false);};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key)},[]);
  const app= id=>APPS.find(x=>x.id===id)||APPS[0];
  const results=useMemo(()=>APPS.filter(x=>(x.name+' '+x.subtitle).toLowerCase().includes(query.toLowerCase())),[query]);
