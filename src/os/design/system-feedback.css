@@ -1,0 +1,4 @@
+
+.po-setting-toggle,.po-setting-range{display:flex;align-items:center;gap:10px;margin:12px 0;color:var(--os-label);font-size:12px}
+.po-setting-toggle input{width:18px;height:18px;accent-color:var(--os-accent)}
+.po-setting-range{display:grid;grid-template-columns:70px 1fr}.po-setting-range input{width:100%;accent-color:var(--os-accent)}
