@@ -134,3 +134,15 @@
 .os-detail-row{display:flex;justify-content:space-between;gap:15px;padding:10px 0;border-bottom:1px solid var(--os-line);font-size:11px}.os-detail-row span{color:var(--os-muted)}
 .os-empty{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:9px;min-height:110px;padding:22px;text-align:center;color:var(--os-muted);font-size:11px;border:1px dashed var(--os-line);border-radius:11px;margin-top:12px}
 @media(max-width:600px){.os-toolbar{align-items:stretch;flex-direction:column}.os-toolbar .os-search-field{width:100%}.os-inline-form{align-items:stretch}.os-inline-form input{flex:1}.os-weather-facts{grid-template-columns:repeat(3,minmax(0,1fr))}.os-forecast{grid-template-columns:repeat(5,minmax(0,1fr))}.os-forecast div{padding:8px 3px}.os-forecast b{font-size:9px}.os-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.os-currency-pair{align-items:stretch;flex-direction:column}.os-currency-pair>.os-icon-button{align-self:center;transform:rotate(90deg)}}
+
+
+/* App launcher density and functional window states */
+@media(min-width:761px){
+ .desktop-icons{grid-template-columns:repeat(4,76px);gap:13px 8px;max-height:calc(100% - 105px);overflow-y:auto;align-content:start;scrollbar-width:thin;padding:5px 6px 16px}
+}
+.os-window.window-maximized{top:8px!important;left:8px!important;transform:none!important;width:calc(100% - 16px)!important;height:calc(100% - 16px)!important;max-width:none!important;max-height:none!important;border-radius:10px!important}
+.os-window.window-maximized:not(.window-active){transform:none!important}
+@media(max-width:760px){
+ .desktop-icons{max-height:calc(100% - 285px);overflow-y:auto;align-content:start;scrollbar-width:none;padding-bottom:14px}
+ .os-window.window-maximized{top:0!important;left:0!important;width:100%!important;height:100%!important;border-radius:0!important}
+}
