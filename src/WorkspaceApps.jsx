@@ -3,7 +3,7 @@ import {
   Activity, BookOpen, CalendarDays, Check, ChevronLeft, ChevronRight, Clock3,
   CloudSun, Code2, Contact, FileImage, Folder, Globe2, MapPin, Map, Plus, Search,
   Trash2, Upload, X, RefreshCw, Copy, ExternalLink, Calculator as CalculatorIcon,
-  StickyNote, ListTodo, Coins, GitBranch, Newspaper
+  StickyNote, ListTodo, Coins, GitBranch, Newspaper, Mail
 } from 'lucide-react';
 
 export const OS_APPS = [
@@ -20,7 +20,8 @@ export const OS_APPS = [
   { id:'knowledge', name:'Knowledge', icon:Newspaper, tint:'slate', subtitle:'Search Wikipedia articles' },
   { id:'github', name:'GitHub', icon:GitBranch, tint:'dark', subtitle:'Public repositories and activity' },
   { id:'photos', name:'Photos', icon:FileImage, tint:'pink', subtitle:'Browse images on this device' },
-  { id:'contacts', name:'Contacts', icon:Contact, tint:'blue', subtitle:'Contact details and public profiles' }
+  { id:'contacts', name:'Contacts', icon:Contact, tint:'blue', subtitle:'Contact details and public profiles' },
+  { id:'mail', name:'Mail', icon:Mail, tint:'pink', subtitle:'Compose a project enquiry using your mail app' }
 ];
 
 function useStoredState(key, initial) {
@@ -60,6 +61,7 @@ export function WorkspaceApp({ id, projects = [] }) {
   if (id === 'github') return <GitHubApp/>;
   if (id === 'photos') return <PhotosApp/>;
   if (id === 'contacts') return <ContactsApp/>;
+  if (id === 'mail') return <MailApp/>;
   return <Empty>Application not found.</Empty>;
 }
 
@@ -250,6 +252,17 @@ function PhotosApp() {
     <p className="os-footnote">Images are previewed locally and are not uploaded. They remain available only while this app session is open.</p>
     <div className="os-photo-grid">{photos.map(p=><figure key={p.id}><img src={p.id} alt={p.name}/><figcaption>{p.name}</figcaption></figure>)}</div>
     {!photos.length&&<Empty><FileImage size={25}/>Choose images to preview them here.</Empty>}
+  </AppFrame>;
+}
+
+
+function MailApp() {
+  const [subject,setSubject]=useStoredState('parthiv-os-mail-subject-v1','Project discussion');
+  const [body,setBody]=useStoredState('parthiv-os-mail-body-v1','Hi Parthiv,\n\nI would like to discuss a project with you.\n');
+  const href='mailto:parthivbinish2004@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  return <AppFrame title="Mail" eyebrow="COMPOSE / EMAIL HANDOFF">
+    <div className="os-mail-compose"><div className="os-mail-recipient"><span>To</span><b>parthivbinish2004@gmail.com</b></div><label>Subject<input value={subject} onChange={e=>setSubject(e.target.value)} placeholder="Email subject"/></label><label>Message<textarea rows={11} value={body} onChange={e=>setBody(e.target.value)} placeholder="Write your message…"/></label><div className="os-editor-footer"><span>Draft saved in this browser</span><a className="os-action-button" href={href}>Open in Mail <ExternalLink size={13}/></a></div></div>
+    <p className="os-footnote">This opens the visitor's configured email application. Parthiv OS does not send or store email on a server.</p>
   </AppFrame>;
 }
 
