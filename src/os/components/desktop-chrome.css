@@ -60,3 +60,10 @@
 
 .po-glyph{clip-path:inset(0 round 29%)}
 .po-lights button{min-width:12px;min-height:12px}
+
+/* Translucent macOS chrome, colourful desktop wallpaper shows through. */
+.po-menubar{background:rgba(24,30,62,.3)!important;border-bottom:1px solid rgba(255,255,255,.2)!important}
+.po-menu-dropdown{background:rgba(35,42,78,.68)!important;border:1px solid rgba(255,255,255,.24)!important;border-radius:14px!important;backdrop-filter:blur(30px) saturate(190%)!important}
+.po-status-items button:hover,.po-menu-trigger:hover,.po-menu-trigger.selected{background:rgba(255,255,255,.17)!important}
+.po-dock{background:rgba(255,255,255,.16)!important;border:1px solid rgba(255,255,255,.28)!important;backdrop-filter:blur(28px) saturate(190%)!important}
+.po-mission-control{background:rgba(16,20,48,.45)!important;backdrop-filter:blur(30px) saturate(170%)!important}

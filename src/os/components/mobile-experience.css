@@ -52,3 +52,15 @@ html,body,#root{min-height:100%;overscroll-behavior:none}
   .po-lights button{min-width:16px;min-height:16px}
   .po-controls button{min-height:64px}
 }
+
+/* iOS surfaces float over the shared aurora wallpaper. */
+.po-mobile-status{color:white;text-shadow:0 1px 8px rgba(10,15,40,.4)}
+.po-widgets>div,.po-widgets>button{background:rgba(255,255,255,.17)!important;border:1px solid rgba(255,255,255,.28)!important;backdrop-filter:blur(26px) saturate(190%)!important;box-shadow:0 16px 42px rgba(6,10,35,.24),inset 0 1px rgba(255,255,255,.25)!important}
+.po-widgets small,.po-widgets span{color:rgba(255,255,255,.72)!important}
+.po-widgets b{color:white!important}
+.po-mobile-dock{background:rgba(255,255,255,.2)!important;backdrop-filter:blur(30px) saturate(190%)!important}
+.po-home{color:white}
+.po-dots button{background:rgba(255,255,255,.42)!important}
+.po-dots button.selected{background:#fff!important}
+.po-mobile-grid .po-tile>span:last-child{color:white;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+@media(prefers-reduced-transparency:reduce){.po-widgets>div,.po-widgets>button,.po-mobile-dock{background:#26345c!important;backdrop-filter:none!important}}

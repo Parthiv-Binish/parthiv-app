@@ -153,3 +153,51 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
  .po-library{inset:3% 3% 4%;padding:16px}
 }
 @media(prefers-reduced-motion:reduce){.po-tile,.po-dock button,.po-projects button{transition:none}}
+
+
+/* Aurora wallpaper + colourful glass material refresh */
+:root{
+  --po-glass:rgba(255,255,255,.115);
+  --po-glass-strong:rgba(255,255,255,.19);
+  --po-glass-border:rgba(255,255,255,.25);
+  --po-glass-shadow:0 18px 55px rgba(7,12,32,.24),inset 0 1px 0 rgba(255,255,255,.23);
+  --po-wallpaper:radial-gradient(ellipse at 12% 18%,rgba(255,93,177,.76),transparent 34%),radial-gradient(ellipse at 82% 16%,rgba(73,164,255,.78),transparent 38%),radial-gradient(ellipse at 75% 84%,rgba(124,83,255,.72),transparent 38%),radial-gradient(ellipse at 22% 88%,rgba(40,216,190,.55),transparent 36%),linear-gradient(135deg,#10142e 0%,#172c55 48%,#271747 100%);
+}
+.parthiv-os{background:var(--po-wallpaper)!important;isolation:isolate}
+.parthiv-os:before{content:"";position:absolute;inset:-12%;z-index:-1;pointer-events:none;background:var(--po-wallpaper);filter:saturate(1.2);animation:po-aurora-drift 28s ease-in-out infinite alternate}
+.parthiv-os:after{content:"";position:absolute;inset:0;z-index:90;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");mix-blend-mode:soft-light}
+.po-desktop-area{background:transparent!important}
+.po-light{--po-glass:rgba(255,255,255,.43);--po-glass-strong:rgba(255,255,255,.62);--po-glass-border:rgba(255,255,255,.66);--po-glass-shadow:0 18px 55px rgba(42,55,105,.13),inset 0 1px 0 rgba(255,255,255,.8);--po-wallpaper:radial-gradient(ellipse at 12% 18%,rgba(255,149,205,.65),transparent 34%),radial-gradient(ellipse at 82% 16%,rgba(116,191,255,.72),transparent 38%),radial-gradient(ellipse at 75% 84%,rgba(176,145,255,.62),transparent 38%),radial-gradient(ellipse at 22% 88%,rgba(111,227,207,.48),transparent 36%),linear-gradient(135deg,#e5eaff,#e5f3ff 48%,#f6e8ff)}
+.po-light:before{background:var(--po-wallpaper)}
+.po-light:after{opacity:.055}
+.po-menubar,.po-menu-dropdown,.po-start,.po-dock,.po-panel,.po-notification-center,.po-control-center,.po-about-dialog,.po-dialog,.po-window,.po-desktop-widgets>div,.po-widgets>div,.po-widgets>button,.po-mobile-dock,.po-app-library,.po-search-overlay,.po-mission-control,.po-lock>button{
+  background:var(--po-glass)!important;
+  border:1px solid var(--po-glass-border)!important;
+  -webkit-backdrop-filter:blur(30px) saturate(185%)!important;
+  backdrop-filter:blur(30px) saturate(185%)!important;
+  box-shadow:var(--po-glass-shadow)
+}
+.po-menubar{background:rgba(20,25,55,.28)!important;border-color:rgba(255,255,255,.2)!important}
+.po-light .po-menubar{background:rgba(255,255,255,.42)!important}
+.po-window{background:rgba(20,27,54,.72)!important;border-radius:17px!important;box-shadow:0 30px 90px rgba(4,8,25,.38),inset 0 1px rgba(255,255,255,.22)!important}
+.po-light .po-window{background:rgba(255,255,255,.72)!important;box-shadow:0 30px 80px rgba(38,50,100,.2),inset 0 1px white!important}
+.po-desktop-widgets div{background:rgba(255,255,255,.13)!important;border:1px solid rgba(255,255,255,.25)!important;border-radius:16px!important;box-shadow:var(--po-glass-shadow)}
+.po-light .po-desktop-widgets div{background:rgba(255,255,255,.43)!important}
+.po-dock{background:rgba(255,255,255,.17)!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:24px!important;box-shadow:0 14px 45px rgba(3,8,28,.3),inset 0 1px rgba(255,255,255,.3)!important}
+.po-mobile-dock{background:rgba(255,255,255,.18)!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:28px!important;box-shadow:0 12px 38px rgba(3,8,28,.3),inset 0 1px rgba(255,255,255,.25)!important}
+.po-widgets>div,.po-widgets>button{border-radius:20px!important}
+.po-glyph{box-shadow:inset 0 1px 2px rgba(255,255,255,.6),0 8px 20px rgba(7,12,35,.26)!important}
+.po-tile:hover{background:rgba(255,255,255,.16)!important;backdrop-filter:blur(14px)}
+.po-menu-dropdown,.po-start,.po-panel{border-radius:16px!important}
+.po-mobile-status{ text-shadow:0 1px 8px rgba(0,0,0,.25)}
+.po-home{background:transparent!important}
+.po-mobile-app{background:transparent!important}
+.po-lock{background:var(--po-wallpaper)!important}
+.po-lock:before{content:"";position:absolute;inset:0;background:rgba(10,15,42,.12);backdrop-filter:blur(2px)}
+.po-boot{background:var(--po-wallpaper)!important}
+.po-action,.po-quiet-button,.po-icon-button{border-radius:10px}
+.po-action:hover,.po-quiet-button:hover{filter:brightness(1.12)}
+.po-design-guide section{background:var(--po-glass)!important;border-color:var(--po-glass-border)!important;backdrop-filter:blur(22px) saturate(170%)}
+@keyframes po-aurora-drift{0%{transform:translate3d(-1.5%,0,0) scale(1)}100%{transform:translate3d(1.5%,-1%,0) scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.parthiv-os:before{animation:none}}
+@media(prefers-reduced-transparency:reduce){.po-menubar,.po-menu-dropdown,.po-start,.po-dock,.po-panel,.po-window,.po-desktop-widgets>div,.po-widgets>div,.po-widgets>button,.po-mobile-dock{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:var(--po-panel)!important}}
