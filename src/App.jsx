@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Activity, AppWindow, ArrowDownToLine, ArrowUpRight, BriefcaseBusiness, Code2, Command, Folder, FolderOpen, Globe2, Mail, Monitor, Moon, Search, Settings2, Sun, Terminal, UserRound, Wifi, X, Minus, Maximize2, ChevronRight, FileText, Cpu, HardDrive, Network, Sparkles } from 'lucide-react';
 import { builds, experience, skills, education, certifications, skillItems, catalog } from './content.js';
+import { OS_APPS, WorkspaceApp } from './WorkspaceApps.jsx';
 
 const APPS = [
   { id:'about', name:'About Me', icon:UserRound, tint:'blue', subtitle:'A quick introduction' },
@@ -12,7 +13,8 @@ const APPS = [
   { id:'contact', name:'Contact', icon:Mail, tint:'pink', subtitle:'Start a conversation' },
   { id:'services', name:'Services', icon:Sparkles, tint:'amber', subtitle:'Ways we can work together' },
   { id:'legal', name:'Policies', icon:FileText, tint:'slate', subtitle:'Privacy, cookies and terms' },
-  { id:'settings', name:'System Settings', icon:Settings2, tint:'slate', subtitle:'Personalise your workspace' }
+  { id:'settings', name:'System Settings', icon:Settings2, tint:'slate', subtitle:'Personalise your workspace' },
+  ...OS_APPS
 ];
 const META = { '/':'Parthiv OS — Personal workspace','/projects':'Projects — Parthiv OS','/experience':'Experience — Parthiv OS','/skills':'Capabilities — Parthiv OS','/contact':'Contact — Parthiv OS' };
 const clean = p => (String(p||'/').split('?')[0].replace(/\/+$/,'') || '/');
@@ -55,7 +57,7 @@ export default function App({ initialPath='/' }) {
  useEffect(()=>{const key=e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();setSearch(true)}if(e.key==='Escape')setSearch(false);};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key)},[]);
  const app= id=>APPS.find(x=>x.id===id)||APPS[0];
  const results=useMemo(()=>APPS.filter(x=>(x.name+' '+x.subtitle).toLowerCase().includes(query.toLowerCase())),[query]);
- const render=id=>{if(id==='about')return <About/>;if(id==='experience')return <Experience/>;if(id==='projects')return <Projects/>;if(id==='skills')return <Skills/>;if(id==='resume')return <Resume/>;if(id==='contact')return <Contact/>;if(id==='services')return <Services/>;if(id==='legal')return <Legal/>;if(id==='terminal')return <TerminalApp open={open}/>;return <Settings theme={theme} setTheme={setTheme}/>;};
+ const render=id=>{if(id==='about')return <About/>;if(id==='experience')return <Experience/>;if(id==='projects')return <Projects/>;if(id==='skills')return <Skills/>;if(id==='resume')return <Resume/>;if(id==='contact')return <Contact/>;if(id==='services')return <Services/>;if(id==='legal')return <Legal/>;if(id==='terminal')return <TerminalApp open={open}/>;if(id==='settings')return <Settings theme={theme} setTheme={setTheme}/>;return <WorkspaceApp id={id} projects={builds}/>;};
  return <div className={'os-shell '+(theme==='light'?'os-light':'os-dark')}>
   {booting&&<div className="os-boot-screen" role="status" aria-live="polite"><div className="boot-center"><div className="boot-mark">p<span>.</span></div><div className="boot-wordmark">Parthiv <span>OS</span></div><p className="boot-subtitle">A personal workspace</p><div className="boot-progress"><span style={{width:bootProgress+'%'}}/></div><div className="boot-status"><span className="boot-spinner"/><span>{bootProgress<32?'Starting system':bootProgress<68?'Loading workspace':bootProgress<96?'Preparing your experience':'Almost there'}</span><b>{bootProgress}%</b></div></div><div className="boot-footer"><span>PARTHIV BINISH</span><span>DESIGNED TO FEEL AT HOME.</span></div></div>}
   {locked&&!booting&&<div className="ios-lock-screen"><div className="lock-status"><span>●</span><span>•••</span><span>100%</span></div><div className="lock-date">{new Intl.DateTimeFormat('en-IN',{weekday:'long',month:'long',day:'numeric'}).format(new Date())}</div><div className="lock-time">{new Intl.DateTimeFormat('en-IN',{hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date())}</div><div className="lock-greeting">Welcome back</div><button className="lock-unlock" onClick={()=>setLocked(false)}><span>↑</span> Tap to enter Parthiv OS</button><div className="lock-shortcuts"><span><Monitor size={17}/></span><span><Search size={17}/></span></div><div className="lock-home-indicator"/></div>}
