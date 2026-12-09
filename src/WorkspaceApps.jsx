@@ -3,7 +3,7 @@ import {
   Activity, BookOpen, CalendarDays, Check, ChevronLeft, ChevronRight, Clock3,
   CloudSun, Code2, Contact, FileImage, Folder, Globe2, MapPin, Plus, Search,
   Trash2, Upload, X, RefreshCw, Copy, ExternalLink, Calculator as CalculatorIcon,
-  StickyNote, ListTodo, Coins, Github, Newspaper
+  StickyNote, ListTodo, Coins, GitBranch, Newspaper
 } from 'lucide-react';
 
 export const OS_APPS = [
@@ -17,7 +17,7 @@ export const OS_APPS = [
   { id:'currency', name:'Currency', icon:Coins, tint:'green', subtitle:'Live exchange-rate converter' },
   { id:'books', name:'Books', icon:BookOpen, tint:'amber', subtitle:'Search the Open Library catalogue' },
   { id:'knowledge', name:'Knowledge', icon:Newspaper, tint:'slate', subtitle:'Search Wikipedia articles' },
-  { id:'github', name:'GitHub', icon:Github, tint:'dark', subtitle:'Public repositories and activity' },
+  { id:'github', name:'GitHub', icon:GitBranch, tint:'dark', subtitle:'Public repositories and activity' },
   { id:'photos', name:'Photos', icon:FileImage, tint:'pink', subtitle:'Browse images on this device' },
   { id:'contacts', name:'Contacts', icon:Contact, tint:'blue', subtitle:'Contact details and public profiles' }
 ];
