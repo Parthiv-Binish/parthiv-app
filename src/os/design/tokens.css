@@ -1,0 +1,197 @@
+/* Parthiv OS design system — semantic tokens only.
+   Palette values are original and are not Apple asset reproductions. */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --os-label: #f5f6f8;
+  --os-secondary-label: #b8bec8;
+  --os-tertiary-label: #858d9a;
+  --os-quaternary-label: #626b78;
+  --os-system-background: #11151d;
+  --os-secondary-background: #1b222d;
+  --os-tertiary-background: #252e3b;
+  --os-grouped-background: #0d1219;
+  --os-secondary-grouped-background: #1a222d;
+  --os-tertiary-grouped-background: #263140;
+  --os-separator: rgb(210 220 235 / 16%);
+  --os-opaque-separator: #414b59;
+  --os-fill-1: rgb(145 158 178 / 30%);
+  --os-fill-2: rgb(145 158 178 / 22%);
+  --os-fill-3: rgb(145 158 178 / 16%);
+  --os-fill-4: rgb(145 158 178 / 10%);
+  --os-blue: #78aaff;
+  --os-green: #65d69a;
+  --os-indigo: #a4a2ff;
+  --os-orange: #ffad69;
+  --os-pink: #ff91bd;
+  --os-purple: #c5a0ff;
+  --os-red: #ff777d;
+  --os-teal: #66d3d1;
+  --os-yellow: #f6d36d;
+  --os-accent: var(--os-blue);
+  --os-accent-selection: rgb(120 170 255 / 30%);
+  --os-inactive-accent: #697b98;
+  --os-inactive-selection: rgb(145 158 178 / 20%);
+  --os-inactive-control: #7d8490;
+  --os-material-tint: rgb(25 33 45 / 72%);
+  --os-material-ultra-thin: rgb(25 33 45 / 32%);
+  --os-material-thin: rgb(25 33 45 / 48%);
+  --os-material-regular: rgb(25 33 45 / 68%);
+  --os-material-thick: rgb(25 33 45 / 88%);
+  --os-highlight: rgb(255 255 255 / 9%);
+  --os-shadow-window-active: 0 22px 64px rgb(0 0 0 / 38%), 0 2px 8px rgb(0 0 0 / 24%);
+  --os-shadow-window-inactive: 0 12px 34px rgb(0 0 0 / 24%);
+  --os-shadow-popover: 0 18px 48px rgb(0 0 0 / 32%);
+  --os-shadow-dock: 0 8px 30px rgb(0 0 0 / 28%);
+  --os-shadow-tooltip: 0 4px 16px rgb(0 0 0 / 24%);
+  --os-wallpaper-base: #101b2a;
+  --os-wallpaper-glow: #344f73;
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --os-label: #171a20;
+  --os-secondary-label: #4e5662;
+  --os-tertiary-label: #747d89;
+  --os-quaternary-label: #9aa2ad;
+  --os-system-background: #f5f6f8;
+  --os-secondary-background: #ffffff;
+  --os-tertiary-background: #eef1f5;
+  --os-grouped-background: #edf0f4;
+  --os-secondary-grouped-background: #ffffff;
+  --os-tertiary-grouped-background: #e5e9ef;
+  --os-separator: rgb(35 45 60 / 14%);
+  --os-opaque-separator: #c7ced8;
+  --os-fill-1: rgb(90 104 124 / 28%);
+  --os-fill-2: rgb(90 104 124 / 20%);
+  --os-fill-3: rgb(90 104 124 / 14%);
+  --os-fill-4: rgb(90 104 124 / 9%);
+  --os-blue: #1769d2;
+  --os-green: #16834a;
+  --os-indigo: #5147c8;
+  --os-orange: #b85b0a;
+  --os-pink: #c52c70;
+  --os-purple: #7840bd;
+  --os-red: #d32f37;
+  --os-teal: #087f83;
+  --os-yellow: #8a6500;
+  --os-accent: var(--os-blue);
+  --os-accent-selection: rgb(23 105 210 / 20%);
+  --os-inactive-accent: #8794a7;
+  --os-inactive-selection: rgb(110 122 140 / 15%);
+  --os-inactive-control: #a2a8b1;
+  --os-material-tint: rgb(250 251 253 / 78%);
+  --os-material-ultra-thin: rgb(250 251 253 / 38%);
+  --os-material-thin: rgb(250 251 253 / 54%);
+  --os-material-regular: rgb(250 251 253 / 74%);
+  --os-material-thick: rgb(250 251 253 / 92%);
+  --os-highlight: rgb(255 255 255 / 72%);
+  --os-shadow-window-active: 0 22px 64px rgb(35 48 68 / 16%), 0 2px 8px rgb(35 48 68 / 10%);
+  --os-shadow-window-inactive: 0 12px 34px rgb(35 48 68 / 10%);
+  --os-shadow-popover: 0 18px 48px rgb(35 48 68 / 16%);
+  --os-shadow-dock: 0 8px 30px rgb(35 48 68 / 14%);
+  --os-shadow-tooltip: 0 4px 16px rgb(35 48 68 / 12%);
+  --os-wallpaper-base: #e8edf4;
+  --os-wallpaper-glow: #c5d7ee;
+}
+
+/* Accent selection: blue is the default; remaining independent options. */
+[data-accent="blue"] { --os-accent: var(--os-blue); }
+[data-accent="purple"] { --os-accent: var(--os-purple); }
+[data-accent="pink"] { --os-accent: var(--os-pink); }
+[data-accent="red"] { --os-accent: var(--os-red); }
+[data-accent="orange"] { --os-accent: var(--os-orange); }
+[data-accent="yellow"] { --os-accent: var(--os-yellow); }
+[data-accent="green"] { --os-accent: var(--os-green); }
+[data-accent="teal"] { --os-accent: var(--os-teal); }
+[data-accent="graphite"] { --os-accent: #8d96a4; }
+
+:root {
+  /* Typography: sizes in CSS px; use rem for user-scalable body content. */
+  --os-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", Inter, system-ui, sans-serif;
+  --os-font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --os-type-large-title: 34px;
+  --os-type-title-1: 28px;
+  --os-type-title-2: 22px;
+  --os-type-title-3: 20px;
+  --os-type-headline: 17px;
+  --os-type-body-ios: 17px;
+  --os-type-body-macos: 13px;
+  --os-type-callout: 16px;
+  --os-type-subhead: 15px;
+  --os-type-footnote: 13px;
+  --os-type-caption-1: 12px;
+  --os-type-caption-2: 11px;
+  --os-weight-regular: 400;
+  --os-weight-medium: 500;
+  --os-weight-semibold: 600;
+  --os-weight-bold: 700;
+  --os-tracking-large: -0.035em;
+  --os-tracking-title: -0.025em;
+  --os-tracking-body: -0.01em;
+  --os-tracking-small: 0.015em;
+  --os-line-height-tight: 1.12;
+  --os-line-height-body: 1.48;
+  --os-space-1: 4px;
+  --os-space-2: 8px;
+  --os-space-3: 12px;
+  --os-space-4: 16px;
+  --os-space-5: 20px;
+  --os-space-6: 24px;
+  --os-space-7: 28px;
+  --os-space-8: 32px;
+  --os-radius-window: 12px;
+  --os-radius-control: 7px;
+  --os-radius-card: 22px;
+  --os-radius-sheet-top: 38px;
+  --os-hit-pointer: 24px;
+  --os-hit-touch: 44px;
+  --os-icon-small: 16px;
+  --os-icon-medium: 20px;
+  --os-icon-large: 28px;
+  --os-z-desktop: 0;
+  --os-z-windows: 20;
+  --os-z-dock: 80;
+  --os-z-menubar: 100;
+  --os-z-popover: 140;
+  --os-z-overlay: 180;
+  --os-z-modal: 220;
+  --os-z-lock: 300;
+  --os-duration-micro: 120ms;
+  --os-duration-standard: 250ms;
+  --os-duration-large: 450ms;
+  --os-ease-standard: cubic-bezier(.2, .75, .25, 1);
+  --os-ease-snappy: cubic-bezier(.2, .85, .25, 1);
+  --os-ease-bouncy: cubic-bezier(.22, 1.25, .36, 1);
+  --os-spring-standard: linear(0, .22 12%, .68 42%, .92 72%, 1);
+  --os-spring-snappy: linear(0, .38 16%, .86 54%, 1);
+  --os-spring-bouncy: linear(0, .28 18%, 1.08 68%, 1);
+}
+.parthiv-os {
+  font-family: var(--os-font-sans);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+.po-material-ultra-thin { background: var(--os-material-ultra-thin); -webkit-backdrop-filter: blur(12px) saturate(180%); backdrop-filter: blur(12px) saturate(180%); border: .5px solid var(--os-highlight); }
+.po-material-thin { background: var(--os-material-thin); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); border: .5px solid var(--os-highlight); }
+.po-material-regular { background: var(--os-material-regular); -webkit-backdrop-filter: blur(30px) saturate(180%); backdrop-filter: blur(30px) saturate(180%); border: .5px solid var(--os-highlight); }
+.po-material-thick { background: var(--os-material-thick); -webkit-backdrop-filter: blur(40px) saturate(180%); backdrop-filter: blur(40px) saturate(180%); border: .5px solid var(--os-highlight); }
+.po-window { border-radius: var(--os-radius-window); box-shadow: var(--os-shadow-window-active); }
+.po-window:not(.active) { box-shadow: var(--os-shadow-window-inactive); }
+.po-panel, .po-library { box-shadow: var(--os-shadow-popover); }
+.po-dock { box-shadow: var(--os-shadow-dock); }
+:focus-visible { outline: 3px solid color-mix(in srgb, var(--os-accent) 50%, transparent); outline-offset: 2px; }
+::selection { background: var(--os-accent-selection); }
+@supports not ((backdrop-filter: blur(1px))) {
+  .po-material-ultra-thin, .po-material-thin, .po-material-regular, .po-material-thick { background: var(--os-material-thick); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .po-material-ultra-thin, .po-material-thin, .po-material-regular, .po-material-thick { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--os-material-thick); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --os-duration-micro: 1ms; --os-duration-standard: 1ms; --os-duration-large: 1ms; }
+}
+@media (prefers-contrast: more) {
+  :root { --os-separator: currentColor; --os-opaque-separator: currentColor; }
+  .po-material-ultra-thin, .po-material-thin, .po-material-regular, .po-material-thick { border-color: var(--os-separator); }
+}
