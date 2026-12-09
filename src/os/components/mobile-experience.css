@@ -42,3 +42,13 @@ html,body,#root{min-height:100%;overscroll-behavior:none}
 @media(max-width:380px){.po-mobile-grid{grid-auto-rows:84px}.po-mobile-grid .po-glyph{width:48px;height:48px}.po-widgets>div,.po-widgets>button{min-height:92px;padding:11px}}
 @media(prefers-reduced-transparency:reduce){.po-widgets>div,.po-widgets>button,.po-mobile-dock{background:var(--os-secondary-background);-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media(prefers-reduced-motion:reduce){.po-mobile-app{animation:none}.po-dynamic-island{transition:none}}
+/* Large touch displays retain the desktop workspace with iOS-sized hit areas. */
+@media (pointer:coarse) and (min-width:761px) {
+  .po-menubar button,.po-status-items button{min-height:44px;min-width:44px}
+  .po-menu-trigger{height:44px}
+  .po-tile{min-height:88px}
+  .po-dock button{min-width:48px;min-height:48px}
+  .po-action,.po-quiet-button,.po-icon-button{min-height:44px}
+  .po-lights button{min-width:16px;min-height:16px}
+  .po-controls button{min-height:64px}
+}

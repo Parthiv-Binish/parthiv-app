@@ -57,3 +57,6 @@
 .po-start{display:none}
 @media(max-width:760px){.po-menubar,.po-menu-dropdown,.po-mission-control{display:none}.po-dialog-scrim{padding:12px}.po-about-dialog{padding:22px}}
 @media(prefers-reduced-motion:reduce){.po-about-dialog{animation:none}.po-mission-windows button:hover{transform:none}}
+
+.po-glyph{clip-path:inset(0 round 29%)}
+.po-lights button{min-width:12px;min-height:12px}
