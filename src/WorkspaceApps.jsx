@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   Activity, BookOpen, CalendarDays, Check, ChevronLeft, ChevronRight, Clock3,
-  CloudSun, Code2, Contact, FileImage, Folder, Globe2, MapPin, Plus, Search,
+  CloudSun, Code2, Contact, FileImage, Folder, Globe2, MapPin, Map, Plus, Search,
   Trash2, Upload, X, RefreshCw, Copy, ExternalLink, Calculator as CalculatorIcon,
   StickyNote, ListTodo, Coins, GitBranch, Newspaper
 } from 'lucide-react';
@@ -14,6 +14,7 @@ export const OS_APPS = [
   { id:'calculator', name:'Calculator', icon:CalculatorIcon, tint:'slate', subtitle:'A working desktop calculator' },
   { id:'clock', name:'Clock', icon:Clock3, tint:'slate', subtitle:'World clock, stopwatch and timer' },
   { id:'weather', name:'Weather', icon:CloudSun, tint:'blue', subtitle:'Live forecasts from Open-Meteo' },
+  { id:'maps', name:'Maps', icon:Map, tint:'green', subtitle:'Explore places on OpenStreetMap' },
   { id:'currency', name:'Currency', icon:Coins, tint:'green', subtitle:'Live exchange-rate converter' },
   { id:'books', name:'Books', icon:BookOpen, tint:'amber', subtitle:'Search the Open Library catalogue' },
   { id:'knowledge', name:'Knowledge', icon:Newspaper, tint:'slate', subtitle:'Search Wikipedia articles' },
@@ -52,6 +53,7 @@ export function WorkspaceApp({ id, projects = [] }) {
   if (id === 'calculator') return <CalculatorApp/>;
   if (id === 'clock') return <ClockApp/>;
   if (id === 'weather') return <WeatherApp/>;
+  if (id === 'maps') return <MapsApp/>;
   if (id === 'currency') return <CurrencyApp/>;
   if (id === 'books') return <BooksApp/>;
   if (id === 'knowledge') return <KnowledgeApp/>;
@@ -175,6 +177,25 @@ function WeatherApp() {
     <ApiState loading={loading} error={error}/>
     {current&&<><div className="os-weather-hero"><span><CloudSun size={31}/></span><div><small>{data.place}</small><strong>{Math.round(current.temperature_2m)}°</strong><span>Feels like {Math.round(current.apparent_temperature)}°</span></div></div><div className="os-weather-facts"><div><small>Humidity</small><b>{current.relative_humidity_2m}%</b></div><div><small>Wind</small><b>{current.wind_speed_10m} km/h</b></div><div><small>Precipitation</small><b>{current.precipitation} mm</b></div></div><h3 className="os-section-heading">5-day outlook</h3><div className="os-forecast">{data.daily.time.map((day,i)=><div key={day}><span>{new Date(day+'T00:00:00').toLocaleDateString(undefined,{weekday:'short'})}</span><b>{Math.round(data.daily.temperature_2m_max[i])}° / {Math.round(data.daily.temperature_2m_min[i])}°</b><small>{data.daily.precipitation_probability_max[i]}% rain</small></div>)}</div><p className="os-footnote">Source: Open-Meteo. Forecast timestamps use the location's time zone.</p></>}
     {!current&&!loading&&<Empty>Search for a city or share your location to load a live forecast.</Empty>}
+  </AppFrame>;
+}
+
+
+function MapsApp() {
+  const [query,setQuery]=useState('');
+  const [place,setPlace]=useState(null);
+  const [loading,setLoading]=useState(false);
+  const [error,setError]=useState('');
+  const searchPlace=async e=>{e.preventDefault();if(!query.trim())return;setLoading(true);setError('');try{const r=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(query)+'&count=1&language=en&format=json');if(!r.ok)throw new Error('Place search is unavailable.');const j=await r.json();if(!j.results?.length)throw new Error('No matching place found.');setPlace(j.results[0]);}catch(e){setError(e.message);}finally{setLoading(false);}};
+  const lat=place?.latitude,lon=place?.longitude;
+  const bbox=place?[lon-0.035,lat-0.02,lon+0.035,lat+0.02].join('%2C'):null;
+  const mapUrl=place?'https://www.openstreetmap.org/export/embed.html?bbox='+bbox+'&layer=mapnik&marker='+lat+'%2C'+lon:null;
+  return <AppFrame title="Maps" eyebrow="OPENSTREETMAP / WORLD MAP">
+    <form className="os-inline-form" onSubmit={searchPlace}><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search a city, town or landmark"/><button className="os-action-button"><Search size={14}/> Find place</button></form>
+    <ApiState loading={loading} error={error}/>
+    {place&&<><div className="os-map-heading"><b>{place.name}</b><span>{[place.admin1,place.country].filter(Boolean).join(', ')}</span></div><iframe className="os-map-frame" title={'Map of '+place.name} src={mapUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade"/><a className="os-result-link" href={'https://www.openstreetmap.org/?mlat='+lat+'&mlon='+lon+'#map=13/'+lat+'/'+lon} target="_blank" rel="noreferrer">Open larger map <ExternalLink size={12}/></a></>}
+    {!place&&!loading&&<Empty>Search for a place to open its interactive OpenStreetMap map.</Empty>}
+    <p className="os-footnote">Map data © OpenStreetMap contributors. Place search uses Open-Meteo geocoding.</p>
   </AppFrame>;
 }
 
