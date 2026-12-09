@@ -224,7 +224,6 @@ function GitHubApp() {
 function PhotosApp() {
   const [photos,setPhotos]=useState([]);
   const add=e=>{const next=Array.from(e.target.files||[]).filter(f=>f.type.startsWith('image/')).map(file=>({id:URL.createObjectURL(file),name:file.name,size:file.size}));setPhotos(p=>[...p,...next]);e.target.value='';};
-  useEffect(()=>()=>photos.forEach(p=>URL.revokeObjectURL(p.id)),[photos]);
   return <AppFrame title="Photos" eyebrow="LOCAL PHOTO VIEWER">
     <label className="os-upload-button"><Upload size={15}/> Import images from this device<input type="file" accept="image/*" multiple onChange={add}/></label>
     <p className="os-footnote">Images are previewed locally and are not uploaded. They remain available only while this app session is open.</p>
