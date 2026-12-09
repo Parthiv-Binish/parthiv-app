@@ -61,3 +61,16 @@
 @keyframes ios-lock-in{from{opacity:0;transform:scale(1.02)}to{opacity:1;transform:scale(1)}}
 @media(max-width:760px){.boot-footer{bottom:calc(env(safe-area-inset-bottom,0px) + 22px);left:20px;right:20px;font-size:7px}.boot-center{width:min(270px,74vw)}}
 @media(prefers-reduced-motion:reduce){.os-boot-screen,.boot-mark,.ios-lock-screen{animation:none!important}.boot-spinner{animation:none!important}}
+
+.ios-app-back{display:none;align-items:center;gap:2px;padding:5px 8px 5px 0;border:0;background:none;color:var(--os-accent);font-size:11px}
+.ios-app-back svg{transform:rotate(180deg)}
+.window-content>.app-page,.window-content>.terminal-app{animation:app-page-in .24s ease both}
+@keyframes app-page-in{from{opacity:.65;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){
+ .window-controls{display:none}
+ .ios-app-back{display:flex;position:absolute;left:15px;top:50%;transform:translateY(-50%);z-index:2}
+ .window-title{font-weight:600;color:var(--os-text);letter-spacing:-.01em}
+ .window-titlebar{background:var(--os-panel);border-bottom:1px solid var(--os-line)}
+ .window-content>.app-page,.window-content>.terminal-app{animation:ios-page-push .28s cubic-bezier(.2,.75,.25,1) both}
+ @keyframes ios-page-push{from{opacity:.7;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
+}
