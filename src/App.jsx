@@ -26,10 +26,10 @@ function AppIcon({ app, onOpen, small=false }) {
     <span className={'app-glyph '+app.tint}><Icon size={small?19:25} strokeWidth={1.8}/></span>{!small&&<span className="desktop-app-label">{app.name}</span>}
   </button>;
 }
-function WindowFrame({ app, onClose, children, active, onFocus }) {
+function WindowFrame({ app, onClose, onMinimize, onMaximize, maximized, children, active, onFocus }) {
   const Icon=app.icon;
-  return <section className={'os-window '+(active?'window-active':'')} role="dialog" aria-label={app.name} onMouseDown={onFocus}>
-    <header className="window-titlebar"><button className="ios-app-back" onClick={onClose} aria-label="Back to home"><ChevronRight size={17}/><span>Home</span></button><div className="window-controls"><button className="win-close" onClick={onClose} aria-label="Close window"><X size={11}/></button><button className="win-min" onClick={onClose} aria-label="Minimise window"><Minus size={11}/></button><button className="win-max" onClick={onFocus} aria-label="Focus window"><Maximize2 size={9}/></button></div><div className="window-title"><Icon size={14}/><span>{app.name}</span></div><span className="window-title-right">PARTHIV OS</span></header>
+  return <section className={'os-window '+(active?'window-active ':'')+(maximized?'window-maximized':'')} role="dialog" aria-label={app.name} onMouseDown={onFocus} style={{zIndex:active?20:10}}>
+    <header className="window-titlebar"><button className="ios-app-back" onClick={onClose} aria-label="Back to home"><ChevronRight size={17}/><span>Home</span></button><div className="window-controls"><button className="win-close" onClick={onClose} aria-label="Close window"><X size={11}/></button><button className="win-min" onClick={onMinimize} aria-label="Minimise window"><Minus size={11}/></button><button className="win-max" onClick={onMaximize} aria-label={maximized?'Restore window':'Maximise window'}><Maximize2 size={9}/></button></div><div className="window-title"><Icon size={14}/><span>{app.name}</span></div><span className="window-title-right">PARTHIV OS</span></header>
     <div className="window-content">{children}</div>
   </section>;
 }
@@ -47,9 +47,11 @@ function Settings({ theme,setTheme }) { return <div className="app-page"><div cl
 export default function App({ initialPath='/' }) {
  const firstApp = initialPath.startsWith('/projects')?'projects':initialPath.startsWith('/experience')?'experience':initialPath.startsWith('/skills')?'skills':initialPath.startsWith('/contact')?'contact':initialPath.startsWith('/resume')?'resume':initialPath.startsWith('/services')?'services':initialPath.includes('policy')||initialPath==='/terms'?'legal':'about';
  const [booting,setBooting]=useState(true); const [bootProgress,setBootProgress]=useState(0); const [locked,setLocked]=useState(false);
- const [windows,setWindows]=useState([firstApp]); const [active,setActive]=useState(firstApp); const [theme,setThemeState]=useState('dark'); const [search,setSearch]=useState(false); const [query,setQuery]=useState(''); const [clock,setClock]=useState(''); const [menu,setMenu]=useState(false);
- const open=id=>{setWindows(w=>w.includes(id)?w:[...w,id]);setActive(id);setSearch(false);setMenu(false);};
- const close=id=>{setWindows(w=>w.filter(x=>x!==id));if(active===id)setActive(windows.filter(x=>x!==id).slice(-1)[0]||'');};
+ const [windows,setWindows]=useState([firstApp]); const [active,setActive]=useState(firstApp); const [minimized,setMinimized]=useState([]); const [maximized,setMaximized]=useState([]); const [theme,setThemeState]=useState('dark'); const [search,setSearch]=useState(false); const [query,setQuery]=useState(''); const [clock,setClock]=useState(''); const [menu,setMenu]=useState(false);
+ const open=id=>{setWindows(w=>w.includes(id)?w:[...w,id]);setMinimized(w=>w.filter(x=>x!==id));setActive(id);setSearch(false);setMenu(false);};
+ const close=id=>{setWindows(w=>w.filter(x=>x!==id));setMinimized(w=>w.filter(x=>x!==id));setMaximized(w=>w.filter(x=>x!==id));if(active===id)setActive(windows.filter(x=>x!==id&&!minimized.includes(x)).slice(-1)[0]||'');};
+ const minimize=id=>{setMinimized(w=>w.includes(id)?w:[...w,id]);if(active===id)setActive(windows.filter(x=>x!==id&&!minimized.includes(x)).slice(-1)[0]||'');};
+ const maximize=id=>setMaximized(w=>w.includes(id)?w.filter(x=>x!==id):[...w,id]);
  const setTheme=t=>{setThemeState(t);document.documentElement.dataset.theme=t;try{localStorage.setItem('parthiv-theme',t)}catch{}};
  useEffect(()=>{const started=Date.now();const timer=setInterval(()=>{const progress=Math.min(100,Math.round((Date.now()-started)/1850*100));setBootProgress(progress);if(progress>=100){clearInterval(timer);setTimeout(()=>{setBooting(false);if(window.matchMedia('(max-width: 760px)').matches)setLocked(true);},180);}},32);return()=>clearInterval(timer);},[]);
  useEffect(()=>{try{const saved=localStorage.getItem('parthiv-theme');if(saved==='light'||saved==='dark')setTheme(saved);}catch{};const tick=()=>setClock(new Intl.DateTimeFormat('en-IN',{weekday:'short',hour:'2-digit',minute:'2-digit'}).format(new Date()));tick();const id=setInterval(tick,30000);return()=>clearInterval(id);},[]);
@@ -70,10 +72,10 @@ export default function App({ initialPath='/' }) {
     <div className="ios-widget ios-stats-widget"><span className="ios-widget-kicker">WORKSPACE</span><div><b>{builds.length.toString().padStart(2,'0')}</b><span>Projects</span></div><div><b>{experience.length.toString().padStart(2,'0')}</b><span>Experience</span></div></div>
    </section>
    <div className="desktop-icons">{APPS.map(x=><AppIcon key={x.id} app={x} onOpen={open}/>)}</div>
-   <div className="desktop-windows">{windows.map(id=><WindowFrame key={id} app={app(id)} active={active===id} onFocus={()=>setActive(id)} onClose={()=>close(id)}>{render(id)}</WindowFrame>)}</div>
+   <div className="desktop-windows">{windows.filter(id=>!minimized.includes(id)).map(id=><WindowFrame key={id} app={app(id)} active={active===id} maximized={maximized.includes(id)} onFocus={()=>setActive(id)} onClose={()=>close(id)} onMinimize={()=>minimize(id)} onMaximize={()=>maximize(id)}>{render(id)}</WindowFrame>)}</div>
    <div className="desktop-bottom-note"><span>DESIGNED AS A WORKSPACE, NOT A TEMPLATE.</span><span>PARTHIV BINISH · DEVELOPER & ENGINEER</span></div>
   </main>
-  <nav className="os-dock" aria-label="Application dock"><div className="dock-inner">{APPS.filter(x=>['about','experience','projects','skills','services','terminal','contact','settings'].includes(x.id)).map(x=><div className={'dock-slot '+(windows.includes(x.id)?'running':'')} key={x.id}><AppIcon app={x} onOpen={open} small/></div>)}<span className="dock-divider"/><button className="dock-app dock-external" onClick={()=>window.open('https://github.com/Parthiv-Binish','_blank','noopener,noreferrer')} aria-label="GitHub"><span className="app-glyph slate"><Code2 size={19}/></span></button></div></nav>
+  <nav className="os-dock" aria-label="Application dock"><div className="dock-inner">{APPS.filter(x=>['finder','about','projects','notes','weather','github','terminal','contact','settings'].includes(x.id)).map(x=><div className={'dock-slot '+(windows.includes(x.id)?'running':'')} key={x.id}><AppIcon app={x} onOpen={open} small/></div>)}<span className="dock-divider"/><button className="dock-app dock-external" onClick={()=>window.open('https://github.com/Parthiv-Binish','_blank','noopener,noreferrer')} aria-label="GitHub"><span className="app-glyph slate"><Code2 size={19}/></span></button></div></nav>
   {search&&<div className="os-search-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)setSearch(false)}}><section className="os-search"><div className="os-search-input"><Search size={18}/><input autoFocus value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search applications..."/><kbd>ESC</kbd></div>{results.map(x=><button key={x.id} onClick={()=>open(x.id)}><span className={'app-glyph '+x.tint}><x.icon size={17}/></span><span><b>{x.name}</b><small>{x.subtitle}</small></span><ChevronRight size={15}/></button>)}</section></div>}
   <nav className="os-mobile-launcher" aria-label="iPhone navigation">
    <button onClick={()=>{setWindows([]);setActive('');setSearch(false);}}><Monitor size={18}/><span>Home</span></button>
