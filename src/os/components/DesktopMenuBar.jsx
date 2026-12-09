@@ -47,7 +47,7 @@ export default function DesktopMenuBar({
     'p.': [
       { label:'About Parthiv OS…', action:onAbout }, { separator:true },
       { label:'System Settings…', action:() => onOpenApp('settings') },
-      { label:'Recent Items', submenu:windows.slice(-5).reverse().map(id => ({ label:appNames[id] || id, action:() => onOpenApp(id) })) },
+      ...windows.slice(-5).reverse().map(id => ({ label:'Recent: ' + (appNames[id] || id), action:() => onOpenApp(id) })),
       { label:'Force Quit…', shortcut:'⌥⌘⎋', action:onCloseActive, disabled:!active }, { separator:true },
       { label:'Sleep', action:onLock, note:'Web simulation' },
       { label:'Restart…', action:onLock, note:'Web simulation' },

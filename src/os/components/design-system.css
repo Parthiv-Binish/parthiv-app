@@ -32,7 +32,7 @@
 
 /* Scaled iPhone preview for desktop pointer devices. */
 #root:has(.po-device-preview){height:100dvh;min-height:100dvh;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#29384d,#0c111a 76%)}
-.parthiv-os.po-device-preview{position:relative;width:min(393px,calc(100vw - 48px));height:min(852px,calc(100dvh - 48px));min-height:0;max-height:calc(100dvh - 48px);box-sizing:border-box;border:9px solid #8994a4;border-radius:62px;overflow:hidden;box-shadow:0 30px 90px rgb(0 0 0 / 48%),inset 0 0 0 1px rgb(255 255 255 / 48%);background:var(--os-system-background)}
+.parthiv-os.po-device-preview{position:relative;width:min(393px,calc(100vw - 48px),calc((100dvh - 48px) * .4613));height:auto;aspect-ratio:393 / 852;min-height:0;max-height:calc(100dvh - 48px);box-sizing:border-box;border:9px solid #8994a4;border-radius:62px;overflow:hidden;box-shadow:0 30px 90px rgb(0 0 0 / 48%),inset 0 0 0 1px rgb(255 255 255 / 48%);background:var(--os-system-background)}
 .parthiv-os.po-device-preview:before,.parthiv-os.po-device-preview:after{content:"";position:absolute;z-index:500;left:-11px;width:3px;border-radius:3px;background:#687383;pointer-events:none}
 .parthiv-os.po-device-preview:before{top:120px;height:48px;box-shadow:0 68px 0 #687383}
 .parthiv-os.po-device-preview:after{right:-11px;left:auto;top:160px;height:70px}
