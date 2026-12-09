@@ -58,12 +58,22 @@ export default function App({ initialPath='/' }) {
   {menu&&<div className="os-start-menu"><div className="start-menu-head"><span className="os-brand-mark">p.</span><div><b>Parthiv OS</b><small>Personal workspace</small></div></div><div className="start-menu-grid">{APPS.map(x=><AppIcon key={x.id} app={x} onOpen={open}/>)}</div><button className="start-menu-contact" onClick={()=>open('contact')}>Start a conversation <ArrowUpRight size={14}/></button></div>}
   <main className="os-desktop" onClick={()=>menu&&setMenu(false)}>
    <div className="desktop-copy"><div className="desktop-kicker"><span className="live-dot"/> PERSONAL WORKSPACE / ONLINE</div><h1>Good to see you.</h1><p>Explore my work, experience and the systems I build.</p></div>
-   <div className="desktop-icons">{APPS.slice(0,6).map(x=><AppIcon key={x.id} app={x} onOpen={open}/>)}</div>
+   <section className="ios-widgets" aria-label="At a glance">
+    <div className="ios-widget ios-profile-widget"><span className="ios-widget-kicker">YOUR HOST</span><b>Parthiv Binish</b><span>Developer · Engineer</span><small>Building useful things, keeping systems reliable.</small></div>
+    <div className="ios-widget ios-stats-widget"><span className="ios-widget-kicker">WORKSPACE</span><div><b>{builds.length.toString().padStart(2,'0')}</b><span>Projects</span></div><div><b>{experience.length.toString().padStart(2,'0')}</b><span>Experience</span></div></div>
+   </section>
+   <div className="desktop-icons">{APPS.map(x=><AppIcon key={x.id} app={x} onOpen={open}/>)}</div>
    <div className="desktop-windows">{windows.map(id=><WindowFrame key={id} app={app(id)} active={active===id} onFocus={()=>setActive(id)} onClose={()=>close(id)}>{render(id)}</WindowFrame>)}</div>
    <div className="desktop-bottom-note"><span>DESIGNED AS A WORKSPACE, NOT A TEMPLATE.</span><span>PARTHIV BINISH · DEVELOPER & ENGINEER</span></div>
   </main>
   <nav className="os-dock" aria-label="Application dock"><div className="dock-inner">{APPS.filter(x=>['about','experience','projects','skills','services','terminal','contact','settings'].includes(x.id)).map(x=><div className={'dock-slot '+(windows.includes(x.id)?'running':'')} key={x.id}><AppIcon app={x} onOpen={open} small/></div>)}<span className="dock-divider"/><button className="dock-app dock-external" onClick={()=>window.open('https://github.com/Parthiv-Binish','_blank','noopener,noreferrer')} aria-label="GitHub"><span className="app-glyph slate"><Code2 size={19}/></span></button></div></nav>
   {search&&<div className="os-search-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)setSearch(false)}}><section className="os-search"><div className="os-search-input"><Search size={18}/><input autoFocus value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search applications..."/><kbd>ESC</kbd></div>{results.map(x=><button key={x.id} onClick={()=>open(x.id)}><span className={'app-glyph '+x.tint}><x.icon size={17}/></span><span><b>{x.name}</b><small>{x.subtitle}</small></span><ChevronRight size={15}/></button>)}</section></div>}
-  <div className="os-mobile-launcher"><button onClick={()=>setMenu(v=>!v)}><Command size={17}/> Apps</button><button onClick={()=>setSearch(true)}><Search size={17}/> Search</button><button onClick={()=>setTheme(theme==='dark'?'light':'dark')}>{theme==='dark'?<Sun size={17}/>:<Moon size={17}/>} Theme</button></div>
+  <nav className="os-mobile-launcher" aria-label="iPhone navigation">
+   <button onClick={()=>{setWindows([]);setActive('');setSearch(false);}}><Monitor size={18}/><span>Home</span></button>
+   <button onClick={()=>open('projects')}><FolderOpen size={18}/><span>Projects</span></button>
+   <button onClick={()=>open('experience')}><BriefcaseBusiness size={18}/><span>Career</span></button>
+   <button onClick={()=>open('contact')}><Mail size={18}/><span>Contact</span></button>
+  </nav>
+  <div className="ios-home-indicator" aria-hidden="true"><span/></div>
  </div>;
 }
