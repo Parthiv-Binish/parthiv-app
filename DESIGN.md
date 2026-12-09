@@ -42,3 +42,36 @@ Independent portfolio interface inspired by familiar desktop and mobile interact
 ## Verification
 
 The repository build is defined as `npm run build`. Visual QA targets are 1440×900 light/dark, 1024×768, and 390×844. Browser screenshot capture is not available through the GitHub file-editing connection; screenshots must be captured in a browser preview during QA.
+
+
+## Manual QA checklist
+
+- [ ] Boot screen appears without blocking semantic page content.
+- [ ] Desktop pointer device defaults to MacBook view.
+- [ ] Compact touch device defaults to iPhone view.
+- [ ] iPad/large touch device retains desktop layout with touch-sized controls.
+- [ ] View-as switch changes modes without closing open applications.
+- [ ] iPhone preview fits the available desktop viewport and retains its frame.
+- [ ] Menu bar opens and switches menus on hover and click.
+- [ ] Menu items are keyboard reachable; Escape closes open menus.
+- [ ] Command/Control shortcuts open Spotlight and manage windows.
+- [ ] About dialog reports browser-exposed hardware data only.
+- [ ] Control Centre clearly distinguishes simulated controls.
+- [ ] Notification Centre opens from the clock/status area.
+- [ ] Mission Control focuses the selected open window.
+- [ ] Dock opens apps and marks running applications.
+- [ ] Window close, minimize, maximize and resize controls respond.
+- [ ] Mobile Dynamic Island expands on app launch.
+- [ ] Mobile home indicator returns to Home from an open app.
+- [ ] Mobile top-edge gestures open Notification/Control Centre.
+- [ ] Camera permission is requested only after the visitor chooses Enable.
+- [ ] Gallery imports and local notes/reminders remain browser-local.
+- [ ] Light and dark themes preserve text and control contrast.
+- [ ] Small, default and large text settings update mobile app content.
+- [ ] Sound remains off until explicitly enabled.
+- [ ] Reduced-motion preference suppresses nonessential movement.
+- [ ] Reduced-transparency and high-contrast preferences remain legible.
+
+## Delivery limitations
+
+The browser preview is not a physical MacBook or iPhone. The device frame is a visual preview; OS hardware controls, real cellular signal, Face ID, hardware haptics and system power actions cannot be controlled by a web page. Lighthouse and multi-viewport screenshot comparisons require a browser QA session and are not claimed as completed by the repository build alone.
