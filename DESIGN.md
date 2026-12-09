@@ -75,3 +75,22 @@ The repository build is defined as `npm run build`. Visual QA targets are 1440×
 ## Delivery limitations
 
 The browser preview is not a physical MacBook or iPhone. The device frame is a visual preview; OS hardware controls, real cellular signal, Face ID, hardware haptics and system power actions cannot be controlled by a web page. Lighthouse and multi-viewport screenshot comparisons require a browser QA session and are not claimed as completed by the repository build alone.
+
+
+## Remaining deviations from the full product brief
+
+The delivered pass establishes the design foundation and adds the core desktop/mobile shell improvements, but it is not a full browser-level recreation of macOS or iOS. The following items remain intentionally incomplete rather than being represented as working features:
+
+- Full hierarchical app menus with submenu hover intent, complete native accelerators, and app-specific menu commands.
+- The MacBook notch preference, desktop stacks and drag-to-grid persistence, hot corners, wallpaper picker, and dynamic time-of-day wallpaper.
+- Full Dock magnification across five neighbours, minimized-window thumbnails, Trash workflows, and auto-hide/edge positioning.
+- Spotlight result groups, keyboard-selected result lists, Quick Look, calculator parsing, and currency/unit hints. Current Spotlight remains an application search overlay.
+- Mission Control Spaces and a full Launchpad pagination/search model. The current overview focuses open windows and the app library lists registered apps.
+- Full Finder column/gallery/Quick Look modes, three-pane Notes, Calendar week/day views, native Settings sidebars, and reusable app-specific toolbar patterns.
+- Full iOS icon rearrangement, folders, widgets with live data, App Library categories, lock-screen widgets, Face ID animation, and finger-tracked shared-element dismissal.
+- Full notification grouping and actions, real system hardware toggles, and synthesized notification/trash/keyboard sounds. Browser security prevents control of OS-level settings and power actions.
+- Legacy styles in the original OSExperience.css and WorkspaceApps.css have not all been migrated to semantic tokens; new design-system surfaces use the new tokens.
+- Inter is not bundled in this pass. Apple system fonts are used on Apple devices and platform fallbacks elsewhere; no proprietary Apple font files are shipped.
+- Automated visual screenshots, Lighthouse scores, and physical-device QA were not produced in this repository session. The checklist above is a manual verification plan, not a claim that each interaction was physically tested.
+
+These are known scope deviations. Existing portfolio content, app registry, window manager, browser-local storage, and public/free API integrations remain in place.
