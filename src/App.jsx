@@ -1,3 +1,3 @@
-import App,{getMeta} from './OSExperience.jsx';
-export {getMeta};
+import App, { getMeta } from './TraceExperience.jsx';
+export { getMeta };
 export default App;
