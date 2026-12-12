@@ -240,3 +240,11 @@ body{overflow-y:auto!important;overscroll-behavior-y:auto!important}
  .trace-hero{padding-left:max(42px,12vw)}
  .trace-section{padding-left:max(42px,12vw)}
 }
+
+/* Fixes: sticky pinning, clipped project cards */
+html,body,#root{overflow:visible!important}
+.trace-site{overflow-x:clip!important}
+.trace-project-card{justify-content:safe center;overflow-x:hidden;overflow-y:auto}
+.trace-project-card>*{flex-shrink:0}
+.trace-project-details{max-height:none;overflow:visible}
+@media(max-width:700px),(max-height:760px){.trace-project-heading{display:none}.trace-projects-section .trace-section-label{margin-bottom:0}}
