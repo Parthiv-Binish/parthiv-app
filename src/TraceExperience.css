@@ -386,3 +386,22 @@ html,body,#root{overflow:visible!important}
  .trace-marquee div{animation:none}
  .trace-hop{opacity:1;transform:none}
 }
+
+
+/* Keep native scrolling and touch gestures, but remove visible scrollbar tracks. */
+html, body, #root, .trace-site, .trace-project-window, .trace-project-track {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+#root::-webkit-scrollbar,
+.trace-site::-webkit-scrollbar,
+.trace-project-window::-webkit-scrollbar,
+.trace-project-track::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+}
