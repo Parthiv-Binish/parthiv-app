@@ -20,7 +20,7 @@ function NetworkField(){
   const resize=()=>{const r=el.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;el.width=w*d;el.height=h*d;ctx.setTransform(d,0,0,d,0,0);nodes=Array.from({length:w<700?35:70},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4}));draw();};
   const draw=()=>{ctx.clearRect(0,0,w,h);nodes.forEach((a,i)=>{a.x=(a.x+a.vx+w)%w;a.y=(a.y+a.vy+h)%h;ctx.fillStyle='#a99dff';ctx.fillRect(a.x-1.7,a.y-1.7,3.4,3.4);for(let j=i+1;j<nodes.length;j++){const b=nodes[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<112){ctx.strokeStyle='#a99dff';ctx.globalAlpha=(1-d/112)*.4;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}}const d=Math.hypot(a.x-pointer.x,a.y-pointer.y);if(d<200){ctx.strokeStyle='#c8f560';ctx.globalAlpha=(1-d/200)*.7;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(pointer.x,pointer.y);ctx.stroke();}});ctx.globalAlpha=1;raf=requestAnimationFrame(draw);};
   const move=e=>{const r=el.getBoundingClientRect();pointer.x=e.clientX-r.left;pointer.y=e.clientY-r.top;};const leave=()=>{pointer.x=-999;pointer.y=-999;};
-  resize();if(!reduce)raf=requestAnimationFrame(draw);el.addEventListener('pointermove',move);el.addEventListener('pointerleave',leave);window.addEventListener('resize',resize);
+  resize();raf=requestAnimationFrame(draw);el.addEventListener('pointermove',move);el.addEventListener('pointerleave',leave);window.addEventListener('resize',resize);
   return()=>{cancelAnimationFrame(raf);el.removeEventListener('pointermove',move);el.removeEventListener('pointerleave',leave);window.removeEventListener('resize',resize);};
  },[]);
  return <canvas className="trace-network" ref={canvas} aria-hidden="true"/>;
