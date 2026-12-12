@@ -7,182 +7,47 @@ export function getMeta(path = '/') {
   const title = p.includes('projects') ? 'Projects' : p.includes('experience') ? 'Experience' : p.includes('contact') ? 'Contact' : 'Trace';
   return [title + ' — Parthiv Binish', 'A network-inspired portfolio of Parthiv Binish: software projects, professional experience and network operations.'];
 }
-
 const roles = {
-  Recruiter: [
-    ['Current role', 'Programmer · Network Operations'],
-    ['Organisation', 'Tata Consultancy Services'],
-    ['Education', education.degree],
-    ['Certification', certifications.join(', ')]
-  ],
-  Client: [
-    ['Websites', 'Design and build'],
-    ['Web applications', 'Frontend and backend'],
-    ['APIs', 'Plan and integrate'],
-    ['Discovery', 'Workflow and requirements planning']
-  ],
-  Developer: [
-    ['Frontend', 'React, JavaScript, HTML, CSS'],
-    ['Backend', 'Python, FastAPI, Node.js'],
-    ['Data', 'PostgreSQL, Supabase, MySQL'],
-    ['Operations', 'Monitoring and incident workflows']
-  ]
+  Recruiter: [['Current role','Programmer · Network Operations'],['Organisation','Tata Consultancy Services'],['Education',education.degree],['Certification',certifications.join(', ')]],
+  Client: [['Websites','Design and build'],['Web applications','Frontend and backend'],['APIs','Plan and integrate'],['Discovery','Workflow and requirements planning']],
+  Developer: [['Frontend','React, JavaScript, HTML, CSS'],['Backend','Python, FastAPI, Node.js'],['Data','PostgreSQL, Supabase, MySQL'],['Operations','Monitoring and incident workflows']]
 };
-
-function NetworkField() {
-  const canvas = useRef(null);
-  useEffect(() => {
-    const el = canvas.current;
-    if (!el) return;
-    const ctx = el.getContext('2d');
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let width = 0, height = 0, frame = 0;
-    let nodes = [];
-    const resize = () => {
-      const box = el.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = box.width; height = box.height;
-      el.width = Math.round(width * dpr); el.height = Math.round(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      nodes = Array.from({ length: width < 650 ? 34 : 66 }, () => ({
-        x: Math.random() * width, y: Math.random() * height,
-        vx: (Math.random() - .5) * .24, vy: (Math.random() - .5) * .24
-      }));
-      draw();
-    };
-    const draw = () => {
-      ctx.clearRect(0, 0, width, height);
-      nodes.forEach((n, i) => {
-        if (!reduce) { n.x = (n.x + n.vx + width) % width; n.y = (n.y + n.vy + height) % height; }
-        ctx.fillStyle = '#b7a9ff'; ctx.fillRect(n.x - 1.5, n.y - 1.5, 3, 3);
-        for (let j = i + 1; j < nodes.length; j++) {
-          const b = nodes[j], d = Math.hypot(n.x - b.x, n.y - b.y);
-          if (d < 112) {
-            ctx.strokeStyle = '#9d91ec'; ctx.globalAlpha = (1 - d / 112) * .34;
-            ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-          }
-        }
-      });
-      ctx.globalAlpha = 1;
-      if (!reduce) frame = requestAnimationFrame(draw);
-    };
-    resize();
-    window.addEventListener('resize', resize);
-    return () => { cancelAnimationFrame(frame); window.removeEventListener('resize', resize); };
-  }, []);
-  return <canvas className="trace-network" ref={canvas} aria-hidden="true" />;
+function NetworkField(){
+ const canvas=useRef(null);
+ useEffect(()=>{
+  const el=canvas.current;if(!el)return;const ctx=el.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let w=0,h=0,raf=0,nodes=[];const pointer={x:-999,y:-999};
+  const resize=()=>{const r=el.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;el.width=w*d;el.height=h*d;ctx.setTransform(d,0,0,d,0,0);nodes=Array.from({length:w<700?35:70},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4}));if(reduce)draw();};
+  const draw=()=>{ctx.clearRect(0,0,w,h);nodes.forEach((a,i)=>{if(!reduce){a.x=(a.x+a.vx+w)%w;a.y=(a.y+a.vy+h)%h;}ctx.fillStyle='#a99dff';ctx.fillRect(a.x-1.7,a.y-1.7,3.4,3.4);for(let j=i+1;j<nodes.length;j++){const b=nodes[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<112){ctx.strokeStyle='#a99dff';ctx.globalAlpha=(1-d/112)*.4;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}}const d=Math.hypot(a.x-pointer.x,a.y-pointer.y);if(d<200){ctx.strokeStyle='#c8f560';ctx.globalAlpha=(1-d/200)*.7;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(pointer.x,pointer.y);ctx.stroke();}});ctx.globalAlpha=1;if(!reduce)raf=requestAnimationFrame(draw);};
+  const move=e=>{const r=el.getBoundingClientRect();pointer.x=e.clientX-r.left;pointer.y=e.clientY-r.top;};const leave=()=>{pointer.x=-999;pointer.y=-999;};
+  resize();if(!reduce)raf=requestAnimationFrame(draw);el.addEventListener('pointermove',move);el.addEventListener('pointerleave',leave);window.addEventListener('resize',resize);
+  return()=>{cancelAnimationFrame(raf);el.removeEventListener('pointermove',move);el.removeEventListener('pointerleave',leave);window.removeEventListener('resize',resize);};
+ },[]);
+ return <canvas className="trace-network" ref={canvas} aria-hidden="true"/>;
 }
-
-function ProjectCard({ project, index }) {
-  const [expanded, setExpanded] = useState(false);
-  return <article className={'trace-project-card tone-' + (index % 2)}>
-    <div className="trace-project-orbit" aria-hidden="true" />
-    <div className="trace-project-meta"><span>HOP {project.number}</span><span>{project.status}</span></div>
-    <small>{project.kind}</small>
-    <h3>{project.title}</h3>
-    <p>{project.summary}</p>
-    <div className="trace-tags">{project.stack.map(tag => <span key={tag}>{tag}</span>)}</div>
-    <button className="trace-text-button" onClick={() => setExpanded(v => !v)} aria-expanded={expanded}>{expanded ? 'Close details −' : 'Explore project +'}</button>
-    {expanded && <div className="trace-project-details">
-      <p>{project.description}</p>
-      {project.purpose && <p><b>Purpose:</b> {project.purpose}</p>}
-      <h4>Documented scope</h4><ul>{project.features.map(x => <li key={x}>{x}</li>)}</ul>
-      <h4>Project notes</h4><ul>{project.notes.map(x => <li key={x}>{x}</li>)}</ul>
-    </div>}
-    <div className="trace-project-links">{project.links.map(link => <a key={link.url} href={link.url} target="_blank" rel="noreferrer">{link.label} ↗</a>)}</div>
-  </article>;
-}
-
-export default function TraceExperience() {
-  const [audience, setAudience] = useState('Recruiter');
-  const [selectedSkill, setSelectedSkill] = useState(null);
-  const [progress, setProgress] = useState(0);
-  const projectRail = useRef(null);
-  const allSkills = useMemo(() => [...skills.operations, ...skills.engineering], []);
-  const skillMatches = selectedSkill ? skillItems.find(x => x.name === selectedSkill) : null;
-
-  useEffect(() => {
-    const update = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(max > 0 ? Math.min(100, Math.max(0, window.scrollY / max * 100)) : 0);
-    };
-    update();
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
-    return () => { window.removeEventListener('scroll', update); window.removeEventListener('resize', update); };
-  }, []);
-
-  const scrollProjects = direction => {
-    if (projectRail.current) projectRail.current.scrollBy({ left: direction * projectRail.current.clientWidth * .82, behavior: 'smooth' });
-  };
-
-  return <main className="trace-site">
-    <div className="trace-rail" aria-hidden="true"><span style={{ height: progress + '%' }} /><i style={{ top: progress + '%' }} /></div>
-    <header className="trace-hero">
-      <NetworkField />
-      <div className="trace-topline"><a href="#top" className="trace-mark">PB<span>.</span></a><span>PERSONAL TRACE / 2026</span><a href="#contact">CONNECT ↗</a></div>
-      <div className="trace-hero-content" id="top">
-        <p className="trace-eyebrow"><i /> ROUTE FOUND · INDIA</p>
-        <h1><span>Parthiv</span><span>Binish<span className="trace-period">.</span></span></h1>
-        <div className="trace-hero-bottom"><p>I build software, and I help keep networks running.</p><a href="#intro">SCROLL TO TRACE <span>↓</span></a></div>
-      </div>
-      <div className="trace-coordinate">17° 29' N&nbsp; / &nbsp;78° 24' E</div>
-    </header>
-
-    <div className="trace-marquee" aria-hidden="true"><div>BUILD IT · RUN IT · TRACE IT · BUILD IT · RUN IT · TRACE IT · </div></div>
-
-    <section className="trace-section trace-intro" id="intro">
-      <div className="trace-section-label"><span>01 / SIGNAL</span><span>ABOUT THE OPERATOR</span></div>
-      <p className="trace-intro-copy">Programmer at <em>Tata Consultancy Services</em>, working in network operations. Outside that role, I build web and desktop projects — connecting reliable infrastructure with useful applications.</p>
-      <div className="trace-intro-foot"><span>NETWORK OPERATIONS</span><span>SOFTWARE DEVELOPMENT</span><span>APPLICATION ENGINEERING</span></div>
-    </section>
-
-    <section className="trace-section trace-numbers">
-      <div className="trace-section-label"><span>02 / METRICS</span><span>THE ROUTE IN NUMBERS</span></div>
-      <div className="trace-number-grid">
-        <div><strong>{builds.length}</strong><span>PROJECTS &amp; STUDIES</span></div>
-        <div><strong>{experience.length}</strong><span>PROFESSIONAL ROLES</span></div>
-        <div><strong>{allSkills.length}</strong><span>TOOLS &amp; CAPABILITIES</span></div>
-      </div>
-    </section>
-
-    <section className="trace-section trace-experience">
-      <div className="trace-section-label"><span>03 / ROUTE HISTORY</span><span>PROFESSIONAL EXPERIENCE</span></div>
-      <h2>Three hops.<br/><i>One direction.</i></h2>
-      <div className="trace-hop-list">
-        {experience.map((item, index) => <article className="trace-hop" key={item.role + item.organisation}>
-          <div className="trace-hop-index"><span>0{index + 1}</span><i /></div>
-          <div className="trace-hop-content"><small>{item.period}</small><h3>{item.role}</h3><h4>{item.organisation}</h4><p>{item.detail}</p><div className="trace-tags">{item.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div>
-        </article>)}
-      </div>
-      <div className="trace-education"><small>ACADEMIC ROUTE</small><h3>{education.degree}</h3><p>{education.institution}</p><p>{education.university} · {education.period}</p><span>{certifications.join(' · ')}</span></div>
-    </section>
-
-    <section className="trace-projects-section" id="projects">
-      <div className="trace-section-label"><span>04 / BUILDS</span><span>SELECTED WORK &amp; CASE STUDIES</span></div>
-      <div className="trace-project-heading"><h2>Things in<br/><i>motion.</i></h2><div><p>Projects, experiments and discovery studies — with status and scope kept honest.</p><div className="trace-arrows"><button onClick={() => scrollProjects(-1)} aria-label="Previous projects">←</button><button onClick={() => scrollProjects(1)} aria-label="Next projects">→</button></div></div></div>
-      <div className="trace-project-rail" ref={projectRail}>{builds.map((project, index) => <ProjectCard key={project.id} project={project} index={index} />)}</div>
-      <p className="trace-swipe-hint">DRAG OR SWIPE TO EXPLORE <span>↔</span></p>
-    </section>
-
-    <section className="trace-section trace-toolkit">
-      <div className="trace-section-label"><span>05 / TOOLKIT</span><span>TECHNOLOGIES &amp; SYSTEMS</span></div>
-      <h2>Pick a tool.<br/><i>Trace its use.</i></h2>
-      <p className="trace-section-lead">Select a capability to see its documented project association.</p>
-      <div className="trace-skill-groups">
-        <div><small>OPERATIONS</small><div className="trace-skill-list">{skills.operations.map(name => <button key={name} className={selectedSkill === name ? 'active' : ''} onClick={() => setSelectedSkill(name)}>{name}</button>)}</div></div>
-        <div><small>ENGINEERING</small><div className="trace-skill-list">{skills.engineering.map(name => <button key={name} className={selectedSkill === name ? 'active' : ''} onClick={() => setSelectedSkill(name)}>{name}</button>)}</div></div>
-      </div>
-      <div className="trace-skill-result" aria-live="polite"><span>SELECTED TOOL</span><strong>{selectedSkill || 'Choose a capability'}</strong><p>{selectedSkill ? (skillMatches?.usedIn?.length ? 'Associated with: ' + skillMatches.usedIn.join(', ') : 'Listed in the portfolio toolkit; no project association is currently recorded in the content data.') : 'The toolkit is drawn from the existing portfolio data.'}</p></div>
-    </section>
-
-    <section className="trace-section trace-contact" id="contact">
-      <div className="trace-section-label"><span>06 / DESTINATION</span><span>TRACE COMPLETE</span></div>
-      <h2>Who’s<br/><i>looking?</i></h2>
-      <div className="trace-audience-tabs" role="group" aria-label="Choose a portfolio summary">{Object.keys(roles).map(name => <button key={name} className={audience === name ? 'active' : ''} onClick={() => setAudience(name)} aria-pressed={audience === name}>{name}</button>)}</div>
-      <div className="trace-report"><div className="trace-report-head"><div><small>TRACE REPORT / PB-001</small><h3>Parthiv Binish</h3></div><span>● COMPLETE</span></div>{roles[audience].map(([label, value]) => <div className="trace-report-row" key={label}><span>{label}</span><b>{value}</b></div>)}<div className="trace-report-foot">SUMMARY FOR: {audience.toUpperCase()}</div></div>
-      <div className="trace-contact-links">{contactLinks.map(link => <a key={link.href} href={link.href} target="_blank" rel="noreferrer">{link.label} ↗</a>)}</div>
-      <footer className="trace-footer"><span>PARTHIV BINISH · PERSONAL PORTFOLIO</span><a href="#top">BACK TO SOURCE ↑</a><span>END OF TRACE / 2026</span></footer>
-    </section>
-  </main>;
+function AnimatedNumber({value}){const ref=useRef(null);const [count,setCount]=useState(0);useEffect(()=>{const el=ref.current;if(!el)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){setCount(value);return;}let raf=0,start=0;const observer=new IntersectionObserver(entries=>{if(!entries[0].isIntersecting)return;observer.disconnect();const step=now=>{if(!start)start=now;const p=Math.min(1,(now-start)/1100);setCount(Math.round(value*(1-Math.pow(1-p,3))));if(p<1)raf=requestAnimationFrame(step);};raf=requestAnimationFrame(step);},{threshold:.35});observer.observe(el);return()=>{observer.disconnect();cancelAnimationFrame(raf);};},[value]);return <strong ref={ref}>{count}</strong>;}
+function ProjectCard({project,index}){const [expanded,setExpanded]=useState(false);return <article className={'trace-project-card tone-'+(index%2)}><div className="trace-project-orbit" aria-hidden="true"/><div className="trace-project-meta"><span>HOP {project.number}</span><span>{project.status}</span></div><small>{project.kind}</small><h3>{project.title}</h3><p>{project.summary}</p><div className="trace-tags">{project.stack.map(tag=><span key={tag}>{tag}</span>)}</div><button className="trace-text-button" onClick={()=>setExpanded(v=>!v)} aria-expanded={expanded}>{expanded?'Close details −':'Explore project +'}</button>{expanded&&<div className="trace-project-details"><p>{project.description}</p>{project.purpose&&<p><b>Purpose:</b> {project.purpose}</p>}<h4>Documented scope</h4><ul>{project.features.map(x=><li key={x}>{x}</li>)}</ul><h4>Project notes</h4><ul>{project.notes.map(x=><li key={x}>{x}</li>)}</ul></div>}<div className="trace-project-links">{project.links.map(link=><a key={link.url} href={link.url} target="_blank" rel="noreferrer">{link.label} ↗</a>)}</div></article>;}
+export default function TraceExperience(){
+ const [audience,setAudience]=useState('Recruiter'),[selectedSkill,setSelectedSkill]=useState(null),[progress,setProgress]=useState(0),[projectProgress,setProjectProgress]=useState(0);
+ const projectSection=useRef(null),report=useRef(null),allSkills=useMemo(()=>[...skills.operations,...skills.engineering],[]),skillMatches=selectedSkill?skillItems.find(x=>x.name===selectedSkill):null;
+ useEffect(()=>{
+  let raf=0;const update=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const max=document.documentElement.scrollHeight-innerHeight;setProgress(max>0?Math.min(100,Math.max(0,scrollY/max*100)):0);const section=projectSection.current;if(section&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const travel=section.offsetHeight-innerHeight;setProjectProgress(travel>0?Math.min(1,Math.max(0,-section.getBoundingClientRect().top/travel)):0);}else setProjectProgress(0);
+   const intro=document.querySelector('.trace-intro-copy');if(intro){const words=intro.querySelectorAll('[data-trace-word]'),r=intro.getBoundingClientRect(),k=(innerHeight*.85-r.top)/(r.height+innerHeight*.35);words.forEach((word,i)=>word.classList.toggle('on',i/words.length<k));}
+   document.querySelectorAll('.trace-hop').forEach(h=>{if(h.getBoundingClientRect().top<innerHeight*.82)h.classList.add('on');});
+   const marquee=document.querySelector('.trace-marquee div');if(marquee&&!matchMedia('(prefers-reduced-motion: reduce)').matches)marquee.style.transform='translateX('+(-scrollY*.32)+'px)';
+  });};
+  const intro=document.querySelector('.trace-intro-copy');if(intro&&!intro.dataset.split){intro.innerHTML=intro.textContent.split(/\s+/).map(w=>'<span data-trace-word>'+w+'</span>').join(' ');intro.dataset.split='true';}
+  update();addEventListener('scroll',update,{passive:true});addEventListener('resize',update);return()=>{cancelAnimationFrame(raf);removeEventListener('scroll',update);removeEventListener('resize',update);};
+ },[]);
+ useEffect(()=>{const el=report.current;if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const move=e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform='perspective(900px) rotateY('+(x*9)+'deg) rotateX('+(-y*7)+'deg)';},leave=()=>{el.style.transform='perspective(900px) rotateY(0) rotateX(0)';};el.addEventListener('pointermove',move);el.addEventListener('pointerleave',leave);return()=>{el.removeEventListener('pointermove',move);el.removeEventListener('pointerleave',leave);};},[]);
+ const scrollProjects=direction=>{const s=projectSection.current;if(s){const max=s.offsetHeight-innerHeight;window.scrollTo({top:scrollY+direction*Math.max(320,max/Math.max(1,builds.length-1)),behavior:'smooth'});}};
+ return <main className="trace-site"><div className="trace-rail" aria-hidden="true"><span style={{height:progress+'%'}}/><i style={{top:progress+'%'}}/></div>
+ <header className="trace-hero" id="top"><NetworkField/><div className="trace-topline"><a href="#top" className="trace-mark">PB<span>.</span></a><span>PERSONAL TRACE / 2026</span><a href="#contact">CONNECT ↗</a></div><div className="trace-hero-content"><p className="trace-eyebrow"><i/> ROUTE FOUND · INDIA</p><h1 aria-label="Parthiv Binish"><span>{[...'Parthiv'].map((c,i)=><span key={i} style={{animationDelay:i*.06+'s'}}>{c}</span>)}</span><span>{[...'Binish'].map((c,i)=><span key={i} style={{animationDelay:(.42+i*.06)+'s'}}>{c}</span>)}<span className="trace-period">.</span></span></h1><div className="trace-hero-bottom"><p>I build software, and I help keep networks running.<br/>Scroll to trace the route.</p><a href="#intro">SCROLL TO TRACE <span>↓</span></a></div></div><div className="trace-coordinate">17° 29' N&nbsp; / &nbsp;78° 24' E</div></header>
+ <div className="trace-marquee" aria-hidden="true"><div>BUILD IT · RUN IT · TRACE IT · BUILD IT · RUN IT · TRACE IT · </div></div>
+ <section className="trace-section trace-intro" id="intro"><div className="trace-section-label"><span>01 / SIGNAL</span><span>ABOUT THE OPERATOR</span></div><p className="trace-intro-copy">Programmer at Tata Consultancy Services, working in network operations. Outside that role, I build web and desktop projects — connecting reliable infrastructure with useful applications.</p><div className="trace-intro-foot"><span>NETWORK OPERATIONS</span><span>SOFTWARE DEVELOPMENT</span><span>APPLICATION ENGINEERING</span></div></section>
+ <section className="trace-section trace-numbers"><div className="trace-section-label"><span>02 / METRICS</span><span>THE ROUTE IN NUMBERS</span></div><div className="trace-number-grid"><div><AnimatedNumber value={builds.length}/><span>PROJECTS &amp; STUDIES</span></div><div><AnimatedNumber value={experience.length}/><span>PROFESSIONAL ROLES</span></div><div><AnimatedNumber value={allSkills.length}/><span>TOOLS &amp; CAPABILITIES</span></div></div></section>
+ <section className="trace-section trace-experience"><div className="trace-section-label"><span>03 / ROUTE HISTORY</span><span>PROFESSIONAL EXPERIENCE</span></div><h2>Three hops.<br/><i>One direction.</i></h2><div className="trace-hop-list">{experience.map((item,index)=><article className="trace-hop" key={item.role+item.organisation}><div className="trace-hop-index"><span>0{index+1}</span><i/></div><div className="trace-hop-content"><small>{item.period}</small><h3>{item.role}</h3><h4>{item.organisation}</h4><p>{item.detail}</p><div className="trace-tags">{item.tags.map(tag=><span key={tag}>{tag}</span>)}</div></div></article>)}</div><div className="trace-education"><small>ACADEMIC ROUTE</small><h3>{education.degree}</h3><p>{education.institution}</p><p>{education.university} · {education.period}</p><span>{certifications.join(' · ')}</span></div></section>
+ <section className="trace-projects-section" id="projects" ref={projectSection}><div className="trace-project-pin"><div className="trace-project-top"><div className="trace-section-label"><span>04 / BUILDS</span><span>SELECTED WORK &amp; CASE STUDIES</span></div><div className="trace-project-heading"><h2>Things in<br/><i>motion.</i></h2><div><p>Projects, experiments and discovery studies — with status and scope kept honest.</p><div className="trace-arrows"><button onClick={()=>scrollProjects(-1)} aria-label="Previous project">←</button><button onClick={()=>scrollProjects(1)} aria-label="Next project">→</button></div></div></div></div><div className="trace-project-window"><div className="trace-project-track" style={{transform:'translate3d(-'+(projectProgress*Math.max(0,builds.length-1)*100)+'vw,0,0)'}}>{builds.map((project,index)=><ProjectCard key={project.id} project={project} index={index}/>)}</div></div><p className="trace-swipe-hint">SCROLL TO TRACE PROJECTS <span>↔</span></p></div></section>
+ <section className="trace-section trace-toolkit"><div className="trace-section-label"><span>05 / TOOLKIT</span><span>TECHNOLOGIES &amp; SYSTEMS</span></div><h2>Pick a tool.<br/><i>Trace its use.</i></h2><p className="trace-section-lead">Select a capability to see its documented project association.</p><div className="trace-skill-groups"><div><small>OPERATIONS</small><div className="trace-skill-list">{skills.operations.map(name=><button key={name} className={selectedSkill===name?'active':''} onClick={()=>setSelectedSkill(name)}>{name}</button>)}</div></div><div><small>ENGINEERING</small><div className="trace-skill-list">{skills.engineering.map(name=><button key={name} className={selectedSkill===name?'active':''} onClick={()=>setSelectedSkill(name)}>{name}</button>)}</div></div></div><div className="trace-skill-result" aria-live="polite"><span>SELECTED TOOL</span><strong>{selectedSkill||'Choose a capability'}</strong><p>{selectedSkill?(skillMatches?.usedIn?.length?'Associated with: '+skillMatches.usedIn.join(', '):'Listed in the portfolio toolkit; no project association is currently recorded in the content data.'):'The toolkit is drawn from the existing portfolio data.'}</p></div></section>
+ <section className="trace-section trace-contact" id="contact"><div className="trace-section-label"><span>06 / DESTINATION</span><span>TRACE COMPLETE</span></div><h2>Who’s<br/><i>looking?</i></h2><div className="trace-audience-tabs" role="group" aria-label="Choose a portfolio summary">{Object.keys(roles).map(name=><button key={name} className={audience===name?'active':''} onClick={()=>setAudience(name)} aria-pressed={audience===name}>{name}</button>)}</div><div className="trace-report" ref={report}><div className="trace-report-head"><div><small>TRACE REPORT / PB-001</small><h3>Parthiv Binish</h3></div><span>● COMPLETE</span></div>{roles[audience].map(([label,value])=><div className="trace-report-row" key={label}><span>{label}</span><b>{value}</b></div>)}<div className="trace-report-foot">SUMMARY FOR: {audience.toUpperCase()}</div></div><div className="trace-contact-links">{contactLinks.map(link=><a key={link.href} href={link.href} target="_blank" rel="noreferrer">{link.label} ↗</a>)}</div><footer className="trace-footer"><span>PARTHIV BINISH · PERSONAL PORTFOLIO</span><a href="#top">BACK TO SOURCE ↑</a><span>END OF TRACE / 2026</span></footer></section></main>;
 }
