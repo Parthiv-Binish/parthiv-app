@@ -242,3 +242,69 @@ html,body,#root{overflow:visible!important}
 .trace-project-card>*{flex-shrink:0}
 .trace-project-details{max-height:none;overflow:visible}
 @media(max-width:700px),(max-height:760px){.trace-project-heading{display:none}.trace-projects-section .trace-section-label{margin-bottom:0}}
+
+
+/* Mobile layout: switch the pinned desktop project carousel to readable vertical cards */
+@media (max-width: 700px) {
+  html, body, #root { width:100%; max-width:100%; overflow-x:hidden!important; }
+  .trace-site { width:100%; max-width:100%; overflow-x:clip!important; }
+  .trace-rail { left:8px; top:7vh; bottom:7vh; opacity:.65; }
+  .trace-hero { min-height:100svh; padding:20px 22px 58px 30px; }
+  .trace-topline { gap:8px; font-size:8px; letter-spacing:.06em; }
+  .trace-topline > span:last-child { display:none; }
+  .trace-hero-content { padding:9vh 0 7vh; }
+  .trace-hero h1 { font-size:clamp(3.5rem,15.5vw,6.5rem); overflow-wrap:anywhere; margin-bottom:30px; }
+  .trace-hero-bottom { display:flex; flex-direction:column; align-items:flex-start; gap:22px; }
+  .trace-hero-bottom p { font-size:clamp(19px,5.5vw,24px); }
+  .trace-scroll-cue { white-space:normal; }
+  .trace-coordinate { right:20px; bottom:20px; font-size:8px; }
+  .trace-marquee { padding:28px 0; font-size:clamp(3.4rem,14vw,6rem); }
+  .trace-section { width:100%; min-height:auto; padding:76px 22px 82px 30px; }
+  .trace-section-label { align-items:flex-start; gap:12px; margin-bottom:38px; font-size:8px; letter-spacing:.08em; }
+  .trace-section-label span:last-child { max-width:48%; }
+  .trace-intro-copy { font-size:clamp(29px,8.2vw,43px); line-height:1.18; }
+  .trace-intro-foot { margin-top:34px; }
+  .trace-number-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px 18px; }
+  .trace-number-grid>div:last-child { grid-column:1/-1; }
+  .trace-number-grid strong { font-size:clamp(4.5rem,19vw,7rem); }
+  .trace-experience h2,.trace-toolkit h2,.trace-contact h2 { font-size:clamp(3.4rem,14vw,5.2rem); margin-bottom:42px; }
+  .trace-hop { width:100%; max-width:none; clip-path:none; padding:20px 18px; border-radius:4px 20px 4px 4px; }
+  .trace-hop-content h3 { font-size:24px; line-height:1.05; }
+  .trace-hop-content p { font-size:14px; line-height:1.55; }
+  .trace-education { width:100%; padding:18px; }
+  .trace-projects-section { height:auto!important; min-height:0!important; padding:0; }
+  .trace-project-pin { position:relative; top:auto; height:auto; min-height:0; overflow:visible; padding:68px 0 28px; }
+  .trace-project-top { padding:0 22px 24px 30px; }
+  .trace-projects-section .trace-section-label { margin-bottom:28px!important; }
+  .trace-project-heading { display:block!important; }
+  .trace-project-heading h2 { font-size:clamp(3rem,12vw,4.5rem); margin:0 0 12px; }
+  .trace-project-heading p { max-width:100%; font-size:13px; }
+  .trace-project-window { flex:none; min-height:0; overflow:visible; }
+  .trace-project-track { display:flex; flex-direction:column; width:100%; height:auto; transform:none!important; transition:none; }
+  .trace-project-card { flex:0 0 auto; width:100%; min-height:0; height:auto; overflow:visible; padding:38px 22px 42px 30px; gap:12px; justify-content:flex-start; }
+  .trace-project-card h3 { font-size:clamp(2rem,8.5vw,3rem); line-height:1.02; overflow-wrap:anywhere; }
+  .trace-project-card>p { max-width:100%; font-size:14px; line-height:1.55; margin:0; }
+  .trace-project-card .trace-tags { margin:8px 0; }
+  .trace-project-details { max-height:none; overflow:visible; font-size:12px; line-height:1.5; }
+  .trace-project-details ul { padding-left:18px; }
+  .trace-project-links { gap:14px; }
+  .trace-project-links a { font-size:12px; }
+  .trace-swipe-hint { padding:18px 22px 0 30px; font-size:8px; }
+  .trace-section-lead { margin:-22px 0 30px; }
+  .trace-skill-groups { grid-template-columns:minmax(0,1fr); gap:26px; }
+  .trace-skill-list { gap:8px; }
+  .trace-skill-list button,.trace-audience-tabs button { min-height:40px; padding:9px 12px; }
+  .trace-skill-result { grid-template-columns:1fr; gap:8px; margin-top:30px; padding:18px; }
+  .trace-skill-result>span { grid-row:auto; }
+  .trace-audience-tabs { margin:0 0 18px; gap:8px; }
+  .trace-report { width:100%; padding:22px 18px; border-radius:4px 24px 4px 4px; transform:none!important; }
+  .trace-report-row { align-items:flex-start; font-size:12px; }
+  .trace-report-row b { max-width:62%; overflow-wrap:anywhere; }
+  .trace-contact-links a { min-height:42px; display:inline-flex; align-items:center; }
+  .trace-footer { margin-top:55px; padding-top:18px; }
+}
+@media (max-width:380px) {
+  .trace-hero h1 { font-size:clamp(3.1rem,15vw,4.2rem); }
+  .trace-section-label { font-size:7px; }
+  .trace-project-card { padding-right:18px; }
+}
