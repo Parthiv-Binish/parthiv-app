@@ -163,15 +163,9 @@ html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0)}
  .trace-footer{margin-top:65px;align-items:flex-start;flex-direction:column;gap:10px}
 }
 @media(prefers-reduced-motion:reduce){
- .trace-site *{scroll-behavior:auto!important;animation:none!important;transition:none!important}
- .trace-projects-section{height:auto;min-height:0}
- .trace-project-pin{position:static;height:auto;overflow:visible}
- .trace-project-window{overflow:visible}
- .trace-project-track{display:block;width:auto;height:auto;transform:none!important}
- .trace-project-card{width:auto;min-height:75svh;height:auto}
- .trace-intro-copy span{opacity:1}
- .trace-hop{clip-path:none}
- .trace-marquee div{transform:none!important}
+ /* Keep short, meaningful portfolio reveals; avoid only large continuous motion. */
+ .trace-rail i,.trace-scroll-cue span{animation:none!important}
+ .trace-project-orbit{will-change:auto}
 }
 
 
