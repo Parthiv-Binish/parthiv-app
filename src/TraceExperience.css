@@ -25,8 +25,8 @@ html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0)}
 @keyframes trace-letter-in{from{opacity:0;transform:translateY(.6em) rotate(8deg)}to{opacity:1;transform:none}}
 .trace-hero-bottom{max-width:780px;align-items:end}
 .trace-hero-bottom p{font-size:clamp(20px,3vw,32px);line-height:1.25;max-width:470px;margin:0}
-.trace-hero-bottom a{color:var(--tr-lime);text-decoration:none;font-size:10px;letter-spacing:.14em;font-weight:700;white-space:nowrap}
-.trace-hero-bottom a span{font-size:18px;margin-left:12px}
+.trace-scroll-cue{color:var(--tr-lime);font-size:10px;letter-spacing:.14em;font-weight:700;white-space:nowrap}.trace-scroll-cue span{font-size:18px;margin-left:12px;display:inline-block;animation:trace-cue 1.4s ease-in-out infinite alternate}@keyframes trace-cue{to{transform:translateY(7px)}}
+
 .trace-coordinate{position:absolute;right:clamp(28px,8vw,120px);bottom:30px;opacity:.65}
 .trace-marquee{overflow:hidden;border-block:1px solid var(--tr-line);padding:4vh 0;color:transparent;-webkit-text-stroke:1.5px var(--tr-lav);font:800 clamp(4rem,13vw,10rem)/1 'Bricolage Grotesque',sans-serif;white-space:nowrap}
 .trace-marquee div{display:inline-block;width:max-content;will-change:transform}
@@ -67,9 +67,7 @@ html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0)}
 .trace-project-heading h2 i{color:#7569c4}
 .trace-project-heading>div{max-width:300px}
 .trace-project-heading p{font-size:14px;color:#5c5a65}
-.trace-arrows{display:flex;gap:8px;margin-top:18px}
-.trace-arrows button{width:42px;height:42px;border:1px solid #aaa5b0;border-radius:50%;background:transparent;color:#111638;font-size:20px;cursor:pointer}
-.trace-arrows button:hover{background:#111638;color:white}
+
 .trace-project-window{flex:1;min-height:0;overflow:hidden}
 .trace-project-track{display:flex;width:max-content;height:100%;will-change:transform;transition:transform .04s linear}
 .trace-project-card{flex:0 0 100vw;height:100%;min-height:0;padding:5vh clamp(56px,12vw,180px) 6vh;position:relative;overflow:hidden;background:#171d48;color:#f2eee3;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.8rem}
