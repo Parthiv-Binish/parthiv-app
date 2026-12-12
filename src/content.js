@@ -130,32 +130,6 @@ export const projects = [
   },
   {
     number: '04',
-    slug: 'kerala-solar-greengrid',
-    title: 'Kerala Solar — GreenGrid',
-    kind: 'BUSINESS CASE STUDY / SOLUTION DESIGN',
-    status: 'Study',
-    shortDescription: 'A research and solution-design study for a proposed solar operations platform, covering business workflows, architecture, data, monitoring and mobile experiences.',
-    description: 'GreenGrid Solar is documented as a feasibility and solution-design study for a solar solutions business. The repository contains business workflows, regulatory and compliance research, device-monitoring considerations, platform architecture, a proposed application suite, data design, security planning and a delivery roadmap.',
-    purpose: 'Map the operational lifecycle of a solar solutions business and define a modular platform direction before implementation commitments are made.',
-    features: [
-      'Business workflow and project-lifecycle analysis',
-      'Regulatory and compliance research areas requiring verification',
-      'Proposed staff portal, customer experience and technician workflows',
-      'Platform architecture, access-control and data-model planning',
-      'Device monitoring, telemetry and external integration considerations',
-      'Roadmap, cost assumptions and stakeholder questions'
-    ],
-    notes: [
-      'This is a study and proposed solution design, not evidence of a deployed production platform.',
-      'The repository explicitly states that integrations, regulations, provider access, costs and technical requirements require validation.',
-      'The case-study recommendation proposes a React and TypeScript frontend, FastAPI, PostgreSQL, Redis and ARQ workers, with React Native for mobile workflows. These are proposed technologies, not a claim of completed implementation.'
-    ],
-    stack: ['Research', 'Business workflows', 'Solution architecture', 'Requirements planning'],
-    proposedStack: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Redis', 'ARQ', 'React Native'],
-    href: 'https://github.com/Parthiv-Binish/Kerala-Solar'
-  },
-  {
-    number: '05',
     slug: 'chirackal-ayurveda',
     title: 'Chirackal Ayurveda Hospital & Pharmacy',
     kind: 'CLIENT DISCOVERY / DIGITAL TRANSFORMATION STUDY',
